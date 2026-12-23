@@ -44,6 +44,14 @@ T = {
         "ha_start": "Home Assistant starts",
         "ha_stop": "Home Assistant shuts down",
         "event": "the event “{event}” happens",
+        "ev_button": "someone taps a button in a phone message",
+        "ev_cleared": "a phone message is swiped away",
+        "ev_received": "a phone message arrives",
+        "ev_tag": "an NFC tag is scanned",
+        "ev_ha_start": "Home Assistant starts",
+        "ev_ios_action": "someone runs an action on their iPhone",
+        "ev_zha": "a Zigbee button is pressed",
+        "ev_reload": "automations are reloaded",
         "say": "someone says “{text}”",
         "custom_rule": "a custom rule becomes true",
         "other_trigger": "something else happens",
@@ -134,6 +142,14 @@ T = {
         "ha_start": "Home Assistant starter",
         "ha_stop": "Home Assistant slås av",
         "event": "hendelsen «{event}» skjer",
+        "ev_button": "noen trykker på en knapp i en telefonmelding",
+        "ev_cleared": "en telefonmelding blir sveipet bort",
+        "ev_received": "en telefonmelding kommer fram",
+        "ev_tag": "en NFC-brikke blir skannet",
+        "ev_ha_start": "Home Assistant starter",
+        "ev_ios_action": "noen kjører en handling på iPhonen sin",
+        "ev_zha": "en Zigbee-knapp blir trykket",
+        "ev_reload": "automasjonene lastes inn på nytt",
         "say": "noen sier «{text}»",
         "custom_rule": "en egen regel blir sann",
         "other_trigger": "noe annet skjer",
@@ -200,6 +216,18 @@ T = {
 }
 
 _DAY_KEYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+
+# Events Home Assistant and its apps send, in plain words.
+_KNOWN_EVENTS = {
+    "mobile_app_notification_action": "ev_button",
+    "mobile_app_notification_cleared": "ev_cleared",
+    "mobile_app_notification_received": "ev_received",
+    "tag_scanned": "ev_tag",
+    "homeassistant_start": "ev_ha_start",
+    "ios.action_fired": "ev_ios_action",
+    "zha_event": "ev_zha",
+    "automation_reloaded": "ev_reload",
+}
 _TEMPLATE = re.compile(r"\{\{|\{%")
 
 
@@ -415,6 +443,8 @@ def trigger_text(lk: Lookup, trig: Any) -> str:
         return lk.raw("ha_stop" if trig.get("event") == "shutdown" else "ha_start")
     if kind == "event":
         event = trig.get("event_type")
+        if isinstance(event, str) and event in _KNOWN_EVENTS:
+            return lk.raw(_KNOWN_EVENTS[event])
         if isinstance(event, str) and not _is_template(event):
             return lk.t("event", event=event.replace("_", " "))
         return lk.raw("other_trigger")

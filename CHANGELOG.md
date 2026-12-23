@@ -1,0 +1,28 @@
+# Changelog
+
+## 0.3.2 — first release
+
+The first public release. Houselore explains your house to everyone who lives in it.
+
+**Manual card**
+- One topic per label. Every automation in it is explained from its real setup: **When / Only if / Then**, in English or Norwegian, with your own names, units and Home Assistant's state words.
+- About 90 % of steps in real houses are put into words. The rest show as "does something else"; Houselore never guesses.
+- Common app events read as plain words ("someone taps a button in a phone message").
+- Your own description is optional and shows on top. Text below a line with only `---` is for admins and never shown.
+- On/off, when it last ran, the next time-based check, and the newest diary line it caused.
+
+**Diary card**
+- What the house did, day by day, with an icon per line.
+- Quick repeats are merged ("7° → 8°", "8° → 9°" becomes "7° → 9°"); changes that end where they started disappear; identical lines close together are skipped.
+- Tap a line to see why it happened: the automation behind it, explained, or the person who did it.
+- Collects `logbook.log` lines, the new `houselore.add_entry` action and, optionally, every automation run.
+
+**Both cards**
+- Work for every signed-in user, admin or not, on any dashboard.
+- Visual editors; follow the user's language and 12/24-hour setting; use the dashboard's theme.
+- New cards load by themselves after an update and a restart.
+
+**Known limits**
+- Steps written as templates show as "a custom rule" or "does something else".
+- The setup checker (descriptions that disagree with the setup, missing entities) is planned for 0.4.
+- The diary starts when Houselore is installed; it does not import older logbook history.

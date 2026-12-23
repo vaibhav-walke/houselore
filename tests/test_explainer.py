@@ -102,3 +102,13 @@ def test_norwegian():
     })
     assert out["when"] == ["15 minutter etter solnedgang"]
     assert out["then"] == ["lukker Garage door"]
+
+
+def test_known_events_in_plain_words():
+    out = explain(lk(), {
+        "triggers": [{"trigger": "event", "event_type": "mobile_app_notification_action", "event_data": {"action": "LOCK"}}],
+        "actions": [{"action": "lock.lock", "target": {"entity_id": "lock.front_door"}}],
+    })
+    assert out["when"] == ["someone taps a button in a phone message"]
+    nb = explain(lk("nb"), {"triggers": [{"trigger": "event", "event_type": "mobile_app_notification_action"}]})
+    assert nb["when"] == ["noen trykker på en knapp i en telefonmelding"]
