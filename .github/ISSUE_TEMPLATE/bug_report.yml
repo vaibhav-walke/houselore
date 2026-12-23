@@ -1,0 +1,43 @@
+name: Bug report
+description: Something in Houselore doesn't work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting. Please don't paste passwords, tokens or anything private; replace names if you like.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen?
+      description: Steps, and if it's about the manual, the automation (YAML) with private parts removed.
+  - type: input
+    id: houselore
+    attributes:
+      label: Houselore version
+      placeholder: "0.4.0"
+    validations:
+      required: true
+  - type: input
+    id: ha
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.12.1"
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Home Assistant language
+      placeholder: English
+  - type: textarea
+    id: logs
+    attributes:
+      label: Debug log
+      description: Settings → Devices & services → Houselore → ⋮ → Enable debug logging, reproduce, then disable it to download the log.
+      render: text

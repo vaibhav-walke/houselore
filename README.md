@@ -1,5 +1,11 @@
 # Houselore
 
+[![Release](https://img.shields.io/github/v/release/vaibhav-walke/houselore)](https://github.com/vaibhav-walke/houselore/releases)
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
+[![Tests](https://github.com/vaibhav-walke/houselore/actions/workflows/tests.yml/badge.svg)](https://github.com/vaibhav-walke/houselore/actions/workflows/tests.yml)
+[![Validate](https://github.com/vaibhav-walke/houselore/actions/workflows/validate.yml/badge.svg)](https://github.com/vaibhav-walke/houselore/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/github/license/vaibhav-walke/houselore)](LICENSE)
+
 **Your house explains itself.**
 
 Houselore is a Home Assistant integration for the people who live with your automations, not only the person who wrote them.
@@ -12,15 +18,29 @@ Both cards work for **every user, admin or not**.
 
 **What everyone in the house can see:** the cards show automation names, descriptions, the devices they use (by name) and times. Home Assistant has no per-person permissions, so signed-in users can already see all of this elsewhere in Home Assistant; Houselore just puts it in plain words. It never sends an automation's raw configuration to the browser, and keep private notes below `---` in a description.
 
-![Houselore manual and diary cards](docs/images/houselore-cards.png)
+<img src="docs/images/houselore-manual.png" alt="The Houselore manual card: topics Garage, Laundry and Safety, each automation with a plain-words description and What it actually does" width="420">
 
 > **Status:** early (0.4). Feedback and issues are welcome.
 
 ## Install
 
-1. In HACS, open the menu → **Custom repositories**, add `https://github.com/vaibhav-walke/houselore` as an **Integration**.
+You need Home Assistant 2025.1 or newer and [HACS](https://hacs.xyz).
+
+[![Open your Home Assistant instance and open Houselore in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=vaibhav-walke&repository=houselore&category=integration)
+
+1. Click the button above, or in HACS open the menu → **Custom repositories** and add `https://github.com/vaibhav-walke/houselore` as an **Integration**.
 2. Download **Houselore** and restart Home Assistant.
-3. Go to **Settings → Devices & services → Add integration → Houselore**.
+3. Add the integration:
+
+   [![Open your Home Assistant instance and start setting up Houselore.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=houselore)
+
+   or go to **Settings → Devices & services → Add integration → Houselore**.
+
+<details>
+<summary>Without HACS</summary>
+
+Copy the folder `custom_components/houselore` from the [latest release](https://github.com/vaibhav-walke/houselore/releases/latest) into `custom_components/` in your Home Assistant configuration folder, restart Home Assistant and add the integration as in step 3. You then have to update by hand.
+</details>
 
 The cards are loaded by the integration itself; no dashboard resource is needed. After an update and a Home Assistant restart, the new cards load by themselves.
 
@@ -106,6 +126,33 @@ For every automation with a label, Houselore checks:
 
 **What the checker is not:** a clean-up tool for the whole house. It only checks the automations your family sees in the manual (the ones with a label) and asks one question: *can the family trust what the manual says?* For house-wide clean-up (unknown entities in every automation, script and dashboard, unused helpers and so on), use [Spook](https://github.com/frenck/spook). The two work well together. Spook also reports missing entities in every automation, so for a labelled one you may see that warning from both; the description and naming warnings are Houselore's own.
 
+## Known limitations
+
+- **The manual explains automations only**, and only the ones with a label. Scripts and scenes they run show by name.
+- **The diary starts when you install Houselore** and holds what automations write with `logbook.log` or `houselore.add_entry` (and runs, if you turn that on). It is not a log of every state change; Home Assistant's own Logbook and History are for that.
+- **Some steps can't be put in words**, usually templates. They show the step's name if it has one, otherwise "does something else"; the checker lists them.
+- **No per-person views.** Everyone signed in to Home Assistant sees the same cards (see above).
+- Houselore's own texts are in English and Norwegian for now; see [Languages](#languages).
+
+## Troubleshooting
+
+| Problem | Try this |
+| --- | --- |
+| The card says *Custom element doesn't exist* | Check that the integration is added (step 3) and Home Assistant was restarted after downloading. Then reload the page without cache (Ctrl+Shift+R, or Cmd+Shift+R on a Mac). In the phone app: Settings → Companion app → Debugging → Reset frontend cache. |
+| The card still looks like the old version after an update | Restart Home Assistant, then do the same reload without cache. |
+| The manual is empty | Give some automations a label (Settings → Automations → ⋮ → Labels). Each label becomes a topic. |
+| The diary is empty | Your automations need to write lines with `logbook.log`, or turn on *Write a line every time an automation runs* in the options. |
+| Times show as 12-hour (or 24-hour) | The cards follow the time format in your Home Assistant profile. |
+| Something else is wrong | Turn on debug logging (Settings → Devices & services → Houselore → ⋮ → Enable debug logging), reproduce the problem, and [open an issue](https://github.com/vaibhav-walke/houselore/issues/new/choose) with the log and your Home Assistant and Houselore versions. |
+
+## Removing Houselore
+
+1. Remove the Houselore cards from your dashboards.
+2. Settings → Devices & services → Houselore → ⋮ → **Delete**. Its Repairs warnings go with it.
+3. In HACS, remove Houselore, then restart Home Assistant.
+
+The diary's saved days stay in Home Assistant's storage folder (`.storage/houselore.diary`) until you delete that file; a future version removes it for you.
+
 ## Roadmap
 
 | Release | Adds |
@@ -135,7 +182,11 @@ pip install -r requirements_test.txt && pytest          # integration + merge te
 cd frontend && npm ci && npm run build                  # rebuilds the card bundle
 ```
 
-The built bundle in `custom_components/houselore/frontend/` is committed; CI checks it matches the source.
+The built bundle in `custom_components/houselore/frontend/` is committed; CI checks it matches the source. Using an AI coding agent? [AGENTS.md](AGENTS.md) has the project's rules.
+
+## Contributing
+
+Issues, ideas and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Security
 
@@ -147,4 +198,6 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
-MIT
+MIT. Houselore is a community project and is not affiliated with or endorsed by Home Assistant or Nabu Casa.
+
+Made by [Vaibhav Walke](https://vaibhavwalke.com) in Oslo.
