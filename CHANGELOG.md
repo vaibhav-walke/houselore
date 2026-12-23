@@ -9,9 +9,11 @@
 - **Uses something that no longer exists:** a step points at an entity Home Assistant no longer has. The warning lists the usual fixes, and is calmer when the automation is switched off.
 - **Steps that can't be explained:** template steps without a name, with a hint to name them.
 
-Warnings open the automation with *Learn more*, disappear by themselves once fixed, and are checked at start-up, after automations are reloaded or relabelled, and every 6 hours. **Coming next (0.5):** Swedish, Danish, German, Dutch, French and Spanish, with every text in one file per language so native speakers can easily review or add languages.
+Warnings open the automation with *Learn more*, disappear by themselves once fixed, and are checked at start-up, after automations are reloaded or relabelled, and every 6 hours.
 
 Turn the checker off under Houselore → Configure. It only checks what the family sees; for house-wide clean-up, Houselore points to [Spook](https://github.com/frenck/spook).
+
+**Coming next (0.5):** Swedish, Danish, German, Dutch, French and Spanish, with every text in one file per language so native speakers can easily review or add languages.
 
 ## 0.3.3
 
