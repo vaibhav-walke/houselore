@@ -172,3 +172,50 @@ async def test_missing_entity_warning_is_calmer_when_switched_off(hass: HomeAssi
     await checker.async_run()
     issue = ir.async_get(hass).async_get_issue(DOMAIN, "missing_entities.broken")
     assert issue.translation_key == "missing_entities_off"
+
+
+async def test_cause_names_people_only(hass: HomeAssistant, hass_admin_user) -> None:
+    await _setup(hass)
+    diary = hass.data[DOMAIN]["diary"]
+    # A user that is not a person (a tool account) is not shown as "by".
+    await hass.services.async_call(
+        DOMAIN, "add_entry", {"name": "Garage", "message": "closed"},
+        blocking=True, context=Context(user_id=hass_admin_user.id),
+    )
+    assert diary.entries()[0].get("cause") is None
+    # Linked to a person: named by the person.
+    hass.states.async_set("person.kari", "home", {"user_id": hass_admin_user.id, "friendly_name": "Kari"})
+    await hass.services.async_call(
+        DOMAIN, "add_entry", {"name": "Front door", "message": "locked"},
+        blocking=True, context=Context(user_id=hass_admin_user.id),
+    )
+    assert diary.entries()[0]["cause"]["name"] == "Kari"
+
+
+async def test_diagnostics_has_counts_not_content(hass: HomeAssistant, hass_client) -> None:
+    from pytest_homeassistant_custom_component.components.diagnostics import (
+        get_diagnostics_for_config_entry,
+    )
+
+    assert await async_setup_component(hass, "diagnostics", {})
+    entry = await _setup(hass)
+    await hass.services.async_call(
+        DOMAIN, "add_entry", {"name": "Secret room", "message": "private words"}, blocking=True
+    )
+    result = await get_diagnostics_for_config_entry(hass, hass_client, entry)
+    assert result["diary"]["lines_per_day"] == [1]
+    assert result["automations"]["total"] == 1
+    text = str(result)
+    assert "Secret room" not in text and "private words" not in text and "Office" not in text
+
+
+async def test_removing_deletes_the_diary(hass: HomeAssistant, hass_storage) -> None:
+    entry = await _setup(hass)
+    await hass.services.async_call(
+        DOMAIN, "add_entry", {"name": "Garage", "message": "closed"}, blocking=True
+    )
+    await hass.data[DOMAIN]["diary"].async_stop()
+    assert f"{DOMAIN}.diary" in hass_storage
+    await hass.config_entries.async_remove(entry.entry_id)
+    await hass.async_block_till_done()
+    assert f"{DOMAIN}.diary" not in hass_storage
