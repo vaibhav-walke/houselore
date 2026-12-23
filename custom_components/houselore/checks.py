@@ -124,6 +124,9 @@ def check_admin_words(family_text: str) -> dict[str, str] | None:
     return {"words": ", ".join(found[:5])}
 
 
+_SCRIPT_ACTIONS = {"script.turn_on", "script.turn_off", "script.toggle", "script.reload"}
+
+
 def referenced_entities(config: dict[str, Any]) -> set[str]:
     """Entity ids the automation names directly (not inside templates)."""
     found: set[str] = set()
@@ -139,7 +142,9 @@ def referenced_entities(config: dict[str, Any]) -> set[str]:
             if "{" in value:
                 return
             if key in ("action", "service"):
-                if value.startswith("script."):
+                # "script.good_night" runs that script; "script.turn_on" and the
+                # other script actions are the domain's own actions, not scripts.
+                if value.startswith("script.") and value not in _SCRIPT_ACTIONS:
                     found.add(value)
                 return
             if _ENTITY_ID.fullmatch(value):

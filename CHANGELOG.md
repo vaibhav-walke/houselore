@@ -10,6 +10,8 @@
 
 **"By" names people only.** A diary line shows who did it only when that Home Assistant user belongs to a person (Settings → People). Lines from tool and add-on accounts, such as Supervisor, no longer show "by Supervisor".
 
+**Checker fix.** `script.turn_on` (and turn off, toggle, reload) was reported as a missing script; only the scripts they start are checked now.
+
 **Removing Houselore cleans up.** Deleting the integration now also deletes the saved diary.
 
 **One file per language.** Every text has moved out of the code into JSON files, so a new language or a fix needs no programming: see [TRANSLATING.md](TRANSLATING.md). Any key a file lacks shows in English. The tests check that every file has the same keys and placeholders as English.
