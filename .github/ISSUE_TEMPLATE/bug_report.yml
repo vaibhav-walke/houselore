@@ -38,6 +38,6 @@ body:
   - type: textarea
     id: logs
     attributes:
-      label: Debug log
-      description: Settings → Devices & services → Houselore → ⋮ → Enable debug logging, reproduce, then disable it to download the log.
+      label: Diagnostics and debug log
+      description: Attach the file from Settings → Devices & services → Houselore → ⋮ → Download diagnostics (no names or texts in it). For a debug log, Settings → Devices & services → Houselore → ⋮ → Enable debug logging, reproduce, then disable it to download the log.
       render: text

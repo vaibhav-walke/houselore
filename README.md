@@ -132,7 +132,7 @@ For every automation with a label, Houselore checks:
 - **The diary starts when you install Houselore** and holds what automations write with `logbook.log` or `houselore.add_entry` (and runs, if you turn that on). It is not a log of every state change; Home Assistant's own Logbook and History are for that.
 - **Some steps can't be put in words**, usually templates. They show the step's name if it has one, otherwise "does something else"; the checker lists them.
 - **No per-person views.** Everyone signed in to Home Assistant sees the same cards (see above).
-- Houselore's own texts are in English and Norwegian for now; see [Languages](#languages).
+- The six newest languages wait for a native speaker's check; see [Languages](#languages).
 
 ## Troubleshooting
 
@@ -143,7 +143,7 @@ For every automation with a label, Houselore checks:
 | The manual is empty | Give some automations a label (Settings → Automations → ⋮ → Labels). Each label becomes a topic. |
 | The diary is empty | Your automations need to write lines with `logbook.log`, or turn on *Write a line every time an automation runs* in the options. |
 | Times show as 12-hour (or 24-hour) | The cards follow the time format in your Home Assistant profile. |
-| Something else is wrong | Turn on debug logging (Settings → Devices & services → Houselore → ⋮ → Enable debug logging), reproduce the problem, and [open an issue](https://github.com/vaibhav-walke/houselore/issues/new/choose) with the log and your Home Assistant and Houselore versions. |
+| Something else is wrong | Download diagnostics (Settings → Devices & services → Houselore → ⋮ → Download diagnostics; it holds versions, settings and counts, no names or texts) and turn on debug logging (Settings → Devices & services → Houselore → ⋮ → Enable debug logging), reproduce the problem, and [open an issue](https://github.com/vaibhav-walke/houselore/issues/new/choose) with both files. |
 
 ## Removing Houselore
 
@@ -151,7 +151,7 @@ For every automation with a label, Houselore checks:
 2. Settings → Devices & services → Houselore → ⋮ → **Delete**. Its Repairs warnings go with it.
 3. In HACS, remove Houselore, then restart Home Assistant.
 
-The diary's saved days stay in Home Assistant's storage folder (`.storage/houselore.diary`) until you delete that file; a future version removes it for you.
+Deleting the integration also deletes the diary's saved days.
 
 ## Roadmap
 
