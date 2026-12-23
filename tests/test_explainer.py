@@ -130,3 +130,13 @@ def test_step_names_fill_only_the_gaps():
     assert out["when"] == ["the car is almost empty"]
     assert out["only_if"] == ["nobody tapped Keep open", "Vacation mode is off"]
     assert out["then"] == ["the door has closed", "flashes the hallway light"]
+
+
+def test_purpose_specific_trigger_and_wait_timeout():
+    out = explain(lk(), {
+        "triggers": [{"trigger": "door.opened", "target": {"entity_id": "cover.garage_door"}, "options": {"for": {"minutes": 5}}}],
+        "actions": [{"wait_for_trigger": [{"trigger": "state", "entity_id": "lock.front_door", "to": "unlocked"}], "timeout": {"minutes": 60}}],
+    })
+    assert out["when"] == ["Garage door has been open for 5 minutes"]
+    assert out["then"] == ["waits up to 1 hour until Front door lock becomes unlocked"]
+    assert explain(lk(), {"triggers": [{"trigger": "light.turned_on", "target": {"label_id": "outdoor_lights"}}]})["when"] == ["Outdoor lights turns on"]

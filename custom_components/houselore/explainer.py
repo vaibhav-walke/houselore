@@ -94,6 +94,17 @@ T = {
         "fire_event": "sends the signal “{event}”",
         "wait": "waits {dur}",
         "wait_until": "waits until {what}",
+        "wait_until_max": "waits up to {dur} until {what}",
+        "pt_event": "{names} {verb}",
+        "pt_for": "{names} has been {state} for {dur}",
+        "pt_opened": ("opens", "open"),
+        "pt_closed": ("closes", "closed"),
+        "pt_turned_on": ("turns on", "on"),
+        "pt_turned_off": ("turns off", "off"),
+        "pt_locked": ("locks", "locked"),
+        "pt_unlocked": ("unlocks", "unlocked"),
+        "pt_detected": ("detects something", "detecting"),
+        "pt_cleared": ("clears", "clear"),
         "if_then": "if {cond}: {then}",
         "if_then_else": "if {cond}: {then}; otherwise {otherwise}",
         "choose": "depending on the situation: {items}",
@@ -192,6 +203,17 @@ T = {
         "fire_event": "sender signalet «{event}»",
         "wait": "venter {dur}",
         "wait_until": "venter til {what}",
+        "wait_until_max": "venter opptil {dur} til {what}",
+        "pt_event": "{names} {verb}",
+        "pt_for": "{names} har vært {state} i {dur}",
+        "pt_opened": ("åpnes", "åpen"),
+        "pt_closed": ("lukkes", "lukket"),
+        "pt_turned_on": ("slås på", "på"),
+        "pt_turned_off": ("slås av", "av"),
+        "pt_locked": ("låses", "låst"),
+        "pt_unlocked": ("låses opp", "ulåst"),
+        "pt_detected": ("oppdager noe", "aktiv"),
+        "pt_cleared": ("blir klar", "klar"),
         "if_then": "hvis {cond}: {then}",
         "if_then_else": "hvis {cond}: {then}; ellers {otherwise}",
         "choose": "avhengig av situasjonen: {items}",
@@ -494,7 +516,29 @@ def _trigger_text(lk: Lookup, trig: Any) -> str:
         return lk.t("say", text=commands[0]) if commands else lk.raw("other_trigger")
     if kind == "template":
         return lk.raw("custom_rule")
+    if isinstance(kind, str) and "." in kind and not _is_template(kind):
+        return _purpose_trigger(lk, kind, trig)
     return lk.raw("other_trigger")
+
+
+def _purpose_trigger(lk: Lookup, kind: str, trig: dict) -> str:
+    """Newer purpose-specific triggers, e.g. trigger: door.opened with a target."""
+    name = kind.split(".", 1)[1]
+    target = trig.get("target") or {}
+    entity_ids = target.get("entity_id")
+    area_ids, label_ids = target.get("area_id"), target.get("label_id")
+    if not (entity_ids or area_ids or label_ids):
+        return lk.raw("other_trigger")
+    names = _names(lk, entity_ids, area_ids, word="or", label_ids=label_ids)
+    key = f"pt_{name}"
+    words = lk._t.get(key)
+    options = trig.get("options") or {}
+    dur = _duration(lk, options.get("for")) if options.get("for") is not None else None
+    if words and dur:
+        return lk.t("pt_for", names=names, state=words[1], dur=dur)
+    if words:
+        return lk.t("pt_event", names=names, verb=words[0])
+    return lk.t("pt_event", names=names, verb=name.replace("_", " "))
 
 
 # ---- conditions ----------------------------------------------------------
@@ -620,7 +664,9 @@ def _action_text(lk: Lookup, step: Any, depth: int = 0) -> str | None:
         return lk.t("wait", dur=dur) if dur else lk.raw("do_other")
     if "wait_for_trigger" in step:
         triggers = [trigger_text(lk, tr) for tr in _list(step["wait_for_trigger"])]
-        return lk.t("wait_until", what=_join(lk, triggers))
+        what = _join(lk, triggers, "or")
+        dur = _duration(lk, step["timeout"]) if step.get("timeout") is not None else None
+        return lk.t("wait_until_max", dur=dur, what=what) if dur else lk.t("wait_until", what=what)
     if "wait_template" in step:
         return lk.t("wait_until", what=lk.raw("custom_rule"))
     if "condition" in step and "action" not in step and "service" not in step:

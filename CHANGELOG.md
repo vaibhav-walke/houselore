@@ -3,6 +3,8 @@
 ## 0.3.3
 
 - **Step names fill the gaps.** A step Houselore can't put in words (a template, an unusual action) now shows the name its author gave it in the automation editor (⋮ → Rename), e.g. "Only if: nobody tapped Keep open". Steps Houselore can explain keep its own wording, and descriptions are never used to fill gaps.
+- Understands Home Assistant's newer purpose-specific triggers ("door.opened", "light.turned_on" with a target): "Front door has been open for 5 minutes".
+- Waits with a time limit read as "waits up to 1 hour until the dryer or the washer starts".
 
 ## 0.3.2 — first release
 
