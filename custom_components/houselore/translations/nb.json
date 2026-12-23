@@ -1,0 +1,25 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Legg til Houselore",
+        "description": "Houselore forklarer huset for alle som bor der: en bruksanvisning laget fra automasjonsbeskrivelsene, en lettlest dagbok og en sjekk av oppsettet."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Houselore er allerede lagt til."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Innstillinger for dagboken",
+        "data": {
+          "days_kept": "Antall dager å ta vare på",
+          "merge_window": "Slå sammen gjentakelser av samme ting innen",
+          "duplicate_window": "Hopp over like linjer innen"
+        }
+      }
+    }
+  }
+}

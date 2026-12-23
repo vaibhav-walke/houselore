@@ -1,0 +1,25 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add Houselore",
+        "description": "Houselore explains your house to everyone who lives in it: a manual built from your automation descriptions, a readable diary and a setup checker."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Houselore is already added."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Diary settings",
+        "data": {
+          "days_kept": "Days to keep",
+          "merge_window": "Merge repeats of the same item within",
+          "duplicate_window": "Skip identical lines within"
+        }
+      }
+    }
+  }
+}

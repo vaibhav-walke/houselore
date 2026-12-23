@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+node_modules/
+frontend/dist/
+.DS_Store
+.env
+secrets.yaml
