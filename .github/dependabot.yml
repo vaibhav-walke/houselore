@@ -8,6 +8,11 @@ updates:
     directory: /frontend
     schedule:
       interval: weekly
+    # Major versions of the build tools change how the card bundle is built;
+    # those are updated by hand and tested on a real dashboard first.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       build-tools:
         patterns: ["*"]
