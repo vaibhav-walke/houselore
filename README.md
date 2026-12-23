@@ -6,7 +6,7 @@ Houselore is a Home Assistant integration for the people who live with your auto
 
 - **Manual card:** one topic per **label**. Every automation is explained **from its real setup** (When / Only if / Then, in plain English or Norwegian), so the manual can't drift from what the house actually does. Your own description, if you wrote one, sits on top as a friendly summary.
 - **Diary card:** a readable timeline of what the house did. Quick repeats are merged ("7° → 8°", "8° → 9°" becomes "7° → 9°"), changes that end where they started disappear, and each line says which automation or person did it.
-- **Checker** *(coming in v0.4)*: flags gaps and drift under Settings → Repairs.
+- **Checker:** warns under **Settings → Repairs** when the manual can't be trusted: a description that disagrees with the setup, technical words in a family text, a step using something that no longer exists, or steps nobody named.
 
 Both cards work for **every user, admin or not**.
 
@@ -14,7 +14,7 @@ Both cards work for **every user, admin or not**.
 
 ![Houselore manual and diary cards](docs/images/houselore-cards.png)
 
-> **Status:** early (0.3). Feedback and issues are welcome.
+> **Status:** early (0.4). Feedback and issues are welcome.
 
 ## Install
 
@@ -87,8 +87,22 @@ Settings → Devices & services → Houselore → **Configure**:
 | Merge repeats within | 120 s | The same item changed again becomes one line |
 | Skip identical lines within | 600 s | Drops exact repeats |
 | Write a line every time an automation runs | off | Noisy for automations that run often |
+| Show warnings in Settings → Repairs | on | The checker, see below |
 
 The diary is stored in Home Assistant's own storage and survives restarts.
+
+## Checker
+
+For every automation with a label, Houselore checks:
+
+| Warning | When |
+| --- | --- |
+| Description may be out of date | The family description mentions a number or time (10 minutes, 7°, 23:00) that the setup doesn't contain |
+| Technical words in the family description | Entity ids or template code above the `---` line |
+| Uses something that no longer exists | A step points at an entity Home Assistant no longer has |
+| Steps can't be explained | Template steps without a name (⋮ → Rename in the editor) |
+
+*Learn more* opens the automation. Warnings disappear by themselves once fixed. Checks run at start-up, after automations are reloaded or relabelled, and every 6 hours.
 
 ## Roadmap
 
@@ -97,8 +111,8 @@ The diary is stored in Home Assistant's own storage and survives restarts.
 | v0.1 | Manual card and diary card |
 | v0.2 | Tap a diary line for why; icons; "last did" in the manual; `---` for admin notes; visual editors |
 | v0.3 | Explanations from the real setup (When / Only if / Then), English and Norwegian |
-| v0.4 | Checker: descriptions that disagree with the setup, unlabelled automations, missing entities |
-| v0.5 | Checker: dashboard style rules |
+| v0.4 | Checker in Repairs: out-of-date descriptions, technical words, missing entities, unnamed steps |
+| v0.5 | Checker: dashboard style rules; a card listing the warnings |
 
 ## Development
 

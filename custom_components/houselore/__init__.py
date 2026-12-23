@@ -18,7 +18,8 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.loader import async_get_integration
 
 from . import websocket_api
-from .const import CARD_URL, DOMAIN, SERVICE_ADD_ENTRY
+from .checker import Checker, async_clear
+from .const import CARD_URL, CONF_CHECKER, DEFAULT_CHECKER, DOMAIN, SERVICE_ADD_ENTRY
 from .diary import Diary
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
@@ -51,6 +52,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await diary.async_start()
     data["diary"] = diary
 
+    if entry.options.get(CONF_CHECKER, DEFAULT_CHECKER):
+        checker = Checker(hass)
+        await checker.async_start()
+        data["checker"] = checker
+    else:
+        async_clear(hass)
+
     async def handle_add_entry(call: ServiceCall) -> None:
         cause = None
         if call.context.user_id:
@@ -70,6 +78,9 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     diary: Diary | None = data.pop("diary", None)
     if diary is not None:
         await diary.async_stop()
+    checker: Checker | None = data.pop("checker", None)
+    if checker is not None:
+        await checker.async_stop()
     hass.services.async_remove(DOMAIN, SERVICE_ADD_ENTRY)
     return True
 
@@ -77,3 +88,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 async def _async_reload(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Reload when the options change."""
     await hass.config_entries.async_reload(entry.entry_id)
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Removing Houselore also removes its Repairs warnings."""
+    async_clear(hass)

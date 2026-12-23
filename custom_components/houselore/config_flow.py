@@ -16,10 +16,12 @@ from homeassistant.core import callback
 from homeassistant.helpers import selector
 
 from .const import (
+    CONF_CHECKER,
     CONF_DAYS_KEPT,
     CONF_DUPLICATE_WINDOW,
     CONF_LOG_RUNS,
     CONF_MERGE_WINDOW,
+    DEFAULT_CHECKER,
     DEFAULT_DAYS_KEPT,
     DEFAULT_DUPLICATE_WINDOW,
     DEFAULT_LOG_RUNS,
@@ -80,6 +82,9 @@ class HouseloreOptionsFlow(OptionsFlow):
                 ): number(0, 3600, "s"),
                 vol.Required(
                     CONF_LOG_RUNS, default=opts.get(CONF_LOG_RUNS, DEFAULT_LOG_RUNS)
+                ): selector.BooleanSelector(),
+                vol.Required(
+                    CONF_CHECKER, default=opts.get(CONF_CHECKER, DEFAULT_CHECKER)
                 ): selector.BooleanSelector(),
             }
         )

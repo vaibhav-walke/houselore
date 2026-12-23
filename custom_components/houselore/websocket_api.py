@@ -21,6 +21,7 @@ def async_register(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_explain)
     websocket_api.async_register_command(hass, ws_diary)
     websocket_api.async_register_command(hass, ws_diary_subscribe)
+    websocket_api.async_register_command(hass, ws_checks)
 
 
 def _diary(hass: HomeAssistant):
@@ -90,3 +91,12 @@ def ws_diary_subscribe(hass: HomeAssistant, connection: websocket_api.ActiveConn
         hass, SIGNAL_DIARY_UPDATED, forward
     )
     connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command({vol.Required("type"): "houselore/checks"})
+@websocket_api.require_admin
+@callback
+def ws_checks(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """The checker's current findings (admins only)."""
+    checker = hass.data.get(DOMAIN, {}).get("checker")
+    connection.send_result(msg["id"], {"enabled": checker is not None, "findings": checker.findings if checker else {}})

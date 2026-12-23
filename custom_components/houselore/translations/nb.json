@@ -18,7 +18,8 @@
           "days_kept": "Antall dager å ta vare på",
           "merge_window": "Slå sammen gjentakelser av samme ting innen",
           "duplicate_window": "Hopp over like linjer innen",
-          "log_runs": "Skriv en linje hver gang en automasjon kjører"
+          "log_runs": "Skriv en linje hver gang en automasjon kjører",
+          "checker": "Vis varsler under Innstillinger → Reparasjoner (sjekk)"
         }
       }
     }
@@ -41,6 +42,24 @@
           "description": "Valgfritt; velges ut fra ordene hvis det mangler."
         }
       }
+    }
+  },
+  "issues": {
+    "description_numbers": {
+      "title": "«{name}»: beskrivelsen kan være utdatert",
+      "description": "Familiebeskrivelsen av **{name}** nevner **{values}**, men oppsettet til automasjonen inneholder ikke det. Hvis automasjonen er endret, oppdater beskrivelsen så bruksanvisningen stemmer.\n\nÅpne automasjonen med *Les mer*. Varselet forsvinner av seg selv når de stemmer overens."
+    },
+    "description_admin_words": {
+      "title": "«{name}»: tekniske ord i familiebeskrivelsen",
+      "description": "Delen av beskrivelsen til **{name}** som familien ser, inneholder **{words}**. Skriv det med hverdagsord, eller flytt tekniske notater under en linje med bare `---`; Houselore viser aldri den delen."
+    },
+    "missing_entities": {
+      "title": "«{name}» bruker noe som ikke finnes lenger",
+      "description": "**{name}** er med i bruksanvisningen, men bruker **{entities}**, som Home Assistant ikke har lenger. Automasjonen virker kanskje ikke slik bruksanvisningen sier. Rett opp eller fjern de stegene."
+    },
+    "unnamed_steps": {
+      "title": "«{name}»: {count} steg kan ikke forklares",
+      "description": "Houselore kan ikke forklare {count} steg i **{name}** med vanlige ord (som regel maler), så bruksanvisningen viser «en egen regel» eller «gjør noe annet» der. Gi stegene et navn i automasjonsredigeringen (⋮ → Gi nytt navn), så viser Houselore navnet i stedet."
     }
   }
 }

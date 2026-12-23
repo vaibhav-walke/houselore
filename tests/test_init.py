@@ -108,3 +108,42 @@ async def test_unload(hass: HomeAssistant) -> None:
     assert await hass.config_entries.async_unload(entry.entry_id)
     assert "diary" not in hass.data[DOMAIN]
     assert not hass.services.has_service(DOMAIN, "add_entry")
+
+
+async def test_checker_creates_and_clears_repairs(hass: HomeAssistant) -> None:
+    from homeassistant.helpers import issue_registry as ir
+
+    await _setup(hass)
+    label = lr.async_get(hass).async_create("Heating")
+    er.async_get(hass).async_update_entity("automation.office_to_10_at_20_00", labels={label.label_id})
+    checker = hass.data[DOMAIN]["checker"]
+    await checker.async_run()
+
+    # The description says 10 °C and 20:00, and the setup agrees: no number warning.
+    issues = ir.async_get(hass).issues
+    assert (DOMAIN, "description_numbers.office_to_10_at_20_00") not in issues
+
+    # Remove the label: the automation leaves the manual, so nothing is checked.
+    er.async_get(hass).async_update_entity("automation.office_to_10_at_20_00", labels=set())
+    await checker.async_run()
+    assert not [i for (d, i) in ir.async_get(hass).issues if d == DOMAIN]
+
+
+async def test_checker_flags_out_of_date_description(hass: HomeAssistant) -> None:
+    from homeassistant.helpers import issue_registry as ir
+
+    stale = dict(AUTOMATION, id="stale", alias="Stale", description="Every evening at 20:00 the office goes back to 7 °C.")
+    assert await async_setup_component(hass, "automation", {"automation": [stale]})
+    entry = MockConfigEntry(domain=DOMAIN, title="Houselore", data={})
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    label = lr.async_get(hass).async_create("Heating")
+    er.async_get(hass).async_update_entity("automation.stale", labels={label.label_id})
+    await hass.data[DOMAIN]["checker"].async_run()
+
+    issue = ir.async_get(hass).async_get_issue(DOMAIN, "description_numbers.stale")
+    assert issue is not None
+    assert issue.translation_placeholders["values"] == "7"
+    assert issue.translation_placeholders["name"] == "Stale"
+    assert issue.learn_more_url == "/config/automation/edit/stale"
