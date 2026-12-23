@@ -198,3 +198,5 @@ See [CHANGELOG.md](CHANGELOG.md).
 ## Licence
 
 MIT. Houselore is a community project and is not affiliated with or endorsed by Home Assistant or Nabu Casa.
+
+Made by [Vaibhav Walke](https://vaibhavwalke.com) in Oslo.
