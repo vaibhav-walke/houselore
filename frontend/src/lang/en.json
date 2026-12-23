@@ -8,7 +8,7 @@
   "never": "not yet",
   "today": "Today",
   "yesterday": "Yesterday",
-  "empty_manual": "No topics yet. Add a label to some automations (Settings → Automations → ⋮ → Labels); each label becomes a topic.",
+  "empty_manual": "No topics yet. Give some automations a label: Settings → Automations & scenes → select them → Add label. Each label becomes a topic.",
   "empty_diary": "Nothing happened on this day.",
   "by": "by",
   "not_loaded": "Houselore is not set up. Add it under Settings → Devices & services.",

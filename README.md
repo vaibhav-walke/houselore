@@ -44,11 +44,24 @@ You need Home Assistant 2025.1 or newer and [HACS](https://hacs.xyz).
 Copy the folder `custom_components/houselore` from the [latest release](https://github.com/vaibhav-walke/houselore/releases/latest) into `custom_components/` in your Home Assistant configuration folder, restart Home Assistant and add the integration as in step 3. You then have to update by hand.
 </details>
 
+### First step: give your automations labels
+
+The manual and the checker only show automations that have a **label**, and each label becomes one topic (Heating, Garage, Safety …). That's on purpose: automations you don't label (updates, backups, admin tools) never show up for the family. The diary needs no labels.
+
+The quickest way, a few automations at a time:
+
+1. Go to **Settings → Automations & scenes**.
+2. Click the **select** button (the tick-box icon at the top of the list) and tick the automations that belong together, for example everything about heating.
+3. Click **Add label** at the top → **Create label**, give it a name and an icon (the icon shows in the manual). Next time, pick the existing label.
+4. Repeat for the next topic. Then add the manual card to a dashboard.
+
+Optional but worth it: write a short **description** for each labelled automation, in words the family uses. It sits on top in the manual. Anything below a line with only `---` stays hidden, so you can keep admin notes there.
+
 The cards are loaded by the integration itself; no dashboard resource is needed. After an update and a Home Assistant restart, the new cards load by themselves.
 
 ## Manual card
 
-Give automations one or more **labels** (Settings → Automations → ⋮ → Labels). Each label becomes a topic, and each automation in it is explained from its triggers, conditions and actions, for example:
+Give automations one or more **labels** (see [First step](#first-step-give-your-automations-labels)). Each label becomes a topic, and each automation in it is explained from its triggers, conditions and actions, for example:
 
 > **When** Garage door becomes open for 10 minutes · **Then** sends a message to Vaibhav
 
@@ -142,7 +155,7 @@ For every automation with a label, Houselore checks:
 | --- | --- |
 | The card says *Custom element doesn't exist* | Check that the integration is added (step 3) and Home Assistant was restarted after downloading. Then reload the page without cache (Ctrl+Shift+R, or Cmd+Shift+R on a Mac). In the phone app: Settings → Companion app → Debugging → Reset frontend cache. |
 | The card still looks like the old version after an update | Restart Home Assistant, then do the same reload without cache. |
-| The manual is empty | Give some automations a label (Settings → Automations → ⋮ → Labels). Each label becomes a topic. |
+| The manual is empty | Give some automations a label; see [First step](#first-step-give-your-automations-labels). Each label becomes a topic. |
 | The diary is empty | Your automations need to write lines with `logbook.log`, or turn on *Write a line every time an automation runs* in the options. |
 | Times show as 12-hour (or 24-hour) | The cards follow the time format in your Home Assistant profile. |
 | Something else is wrong | Download diagnostics (Settings → Devices & services → Houselore → ⋮ → Download diagnostics; it holds versions, settings and counts, no names or texts) and turn on debug logging (Settings → Devices & services → Houselore → ⋮ → Enable debug logging), reproduce the problem, and [open an issue](https://github.com/vaibhav-walke/houselore/issues/new/choose) with both files. |
