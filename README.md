@@ -12,7 +12,7 @@ Both cards work for **every user, admin or not**.
 
 **What everyone in the house can see:** the cards show automation names, descriptions, the devices they use (by name) and times. Home Assistant has no per-person permissions, so signed-in users can already see all of this elsewhere in Home Assistant; Houselore just puts it in plain words. It never sends an automation's raw configuration to the browser, and keep private notes below `---` in a description.
 
-![Houselore manual and diary cards](docs/images/houselore-cards.png)
+<img src="docs/images/houselore-manual.png" alt="The Houselore manual card: topics Garage, Laundry and Safety, each automation with a plain-words description and What it actually does" width="420">
 
 > **Status:** early (0.4). Feedback and issues are welcome.
 
