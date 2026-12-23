@@ -8,9 +8,13 @@ Houselore is a Home Assistant integration for the people who live with your auto
 - **Diary card:** a readable timeline of what the house did. Quick repeats are merged ("7° → 8°", "8° → 9°" becomes "7° → 9°"), changes that end where they started disappear, and each line says which automation or person did it.
 - **Checker** *(coming in v0.4)*: flags gaps and drift under Settings → Repairs.
 
-Both cards work for **every user, admin or not**. Houselore only sends names, descriptions, on/off and times to the browser, never an automation's triggers or actions.
+Both cards work for **every user, admin or not**.
 
-> **Status:** v0.1, early. Feedback welcome.
+**What everyone in the house can see:** the cards show automation names, descriptions, the devices they use (by name) and times. Home Assistant has no per-person permissions, so signed-in users can already see all of this elsewhere in Home Assistant; Houselore just puts it in plain words. It never sends an automation's raw configuration to the browser, and keep private notes below `---` in a description.
+
+![Houselore manual and diary cards](docs/images/houselore-cards.png)
+
+> **Status:** early (0.3). Feedback and issues are welcome.
 
 ## Install
 
@@ -108,6 +112,10 @@ The built bundle in `custom_components/houselore/frontend/` is committed; CI che
 ## Security
 
 See [SECURITY.md](SECURITY.md). Please report problems privately.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
