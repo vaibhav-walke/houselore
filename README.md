@@ -18,7 +18,7 @@ Both cards work for **every user, admin or not**. Houselore only sends names, de
 2. Download **Houselore** and restart Home Assistant.
 3. Go to **Settings → Devices & services → Add integration → Houselore**.
 
-The cards are loaded by the integration itself; no dashboard resource is needed. After an update, refresh the browser (or clear the app's cache) to load the new cards.
+The cards are loaded by the integration itself; no dashboard resource is needed. After an update and a Home Assistant restart, the new cards load by themselves.
 
 ## Manual card
 

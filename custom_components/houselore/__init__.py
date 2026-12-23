@@ -15,6 +15,7 @@ from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.helpers import config_validation as cv
+from homeassistant.loader import async_get_integration
 
 from . import websocket_api
 from .const import CARD_URL, DOMAIN, SERVICE_ADD_ENTRY
@@ -40,7 +41,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         await hass.http.async_register_static_paths(
             [StaticPathConfig(CARD_URL, str(bundle), cache_headers=False)]
         )
-        add_extra_js_url(hass, CARD_URL)
+        # The version in the address makes browsers load new cards after an update.
+        integration = await async_get_integration(hass, DOMAIN)
+        add_extra_js_url(hass, f"{CARD_URL}?v={integration.version}")
         websocket_api.async_register(hass)
         data["registered"] = True
 
