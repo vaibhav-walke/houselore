@@ -18,9 +18,17 @@ Both cards work for **every user, admin or not**.
 
 ## Install
 
-1. In HACS, open the menu → **Custom repositories**, add `https://github.com/vaibhav-walke/houselore` as an **Integration**.
+You need Home Assistant 2025.1 or newer and [HACS](https://hacs.xyz).
+
+[![Open your Home Assistant instance and open Houselore in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=vaibhav-walke&repository=houselore&category=integration)
+
+1. Click the button above, or in HACS open the menu → **Custom repositories** and add `https://github.com/vaibhav-walke/houselore` as an **Integration**.
 2. Download **Houselore** and restart Home Assistant.
-3. Go to **Settings → Devices & services → Add integration → Houselore**.
+3. Add the integration:
+
+   [![Open your Home Assistant instance and start setting up Houselore.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=houselore)
+
+   or go to **Settings → Devices & services → Add integration → Houselore**.
 
 The cards are loaded by the integration itself; no dashboard resource is needed. After an update and a Home Assistant restart, the new cards load by themselves.
 
@@ -134,7 +142,7 @@ pip install -r requirements_test.txt && pytest          # integration + merge te
 cd frontend && npm ci && npm run build                  # rebuilds the card bundle
 ```
 
-The built bundle in `custom_components/houselore/frontend/` is committed; CI checks it matches the source.
+The built bundle in `custom_components/houselore/frontend/` is committed; CI checks it matches the source. Using an AI coding agent? [AGENTS.md](AGENTS.md) has the project's rules.
 
 ## Security
 
