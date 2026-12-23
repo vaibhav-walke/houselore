@@ -88,6 +88,8 @@ async def test_manual_and_diary_websocket(hass: HomeAssistant, hass_ws_client, h
     assert item["on"] is True
     assert item["next_run"] is not None and "T20:00:00" in item["next_run"]
     assert "triggers" not in item and "actions" not in item
+    assert item["explained"]["when"] == ["every day at 20:00"]
+    assert item["explained"]["then"] == ["writes in the diary"]
 
     await client.send_json_auto_id({"type": "houselore/diary"})
     msg = await client.receive_json()

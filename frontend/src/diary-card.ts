@@ -1,5 +1,5 @@
 import { LitElement, css, html, nothing } from "lit";
-import { Hass, clock, dayLabel, makeEditor, t } from "./common";
+import { Hass, clock, dayLabel, haLanguage, makeEditor, t } from "./common";
 
 interface Entry {
   ts: number;
@@ -143,8 +143,13 @@ export class HouseloreDiaryCard extends LitElement {
     const id = e.cause?.type === "automation" ? e.cause.entity_id : undefined;
     if (this._openTs !== undefined && id && this._why[id] === undefined && this._hass) {
       try {
-        const res = await this._hass.callWS<{ description: string }>({ type: "houselore/explain", entity_id: id });
-        this._why = { ...this._why, [id]: res.description || t(this._hass, "no_description") };
+        const res = await this._hass.callWS<{ description: string; explained?: { then: string[] } | null }>({
+          type: "houselore/explain",
+          entity_id: id,
+          ...(haLanguage(this._hass) ? { language: haLanguage(this._hass) } : {}),
+        });
+        const fromSetup = res.explained?.then?.length ? res.explained.then.map((l) => `• ${l}`).join("\n") : "";
+        this._why = { ...this._why, [id]: res.description || fromSetup || t(this._hass, "no_description") };
       } catch (err) {
         this._why = { ...this._why, [id]: t(this._hass, "no_description") };
       }

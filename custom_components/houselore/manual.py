@@ -11,9 +11,16 @@ from datetime import datetime, time, timedelta
 from typing import Any
 
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import label_registry as lr
+from homeassistant.helpers.translation import (
+    async_get_cached_translations,
+    async_get_translations,
+)
 from homeassistant.util import dt as dt_util
+
+from .explainer import Lookup, explain
 
 _WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 
@@ -40,13 +47,71 @@ def family_text(description: str) -> str:
     return "\n".join(lines).strip()
 
 
-def describe(hass: HomeAssistant, entity_id: str) -> dict[str, Any] | None:
+def phrase_language(language: str | None) -> str:
+    """Houselore's own phrases exist in English and Norwegian."""
+    lang = (language or "en").lower()
+    return "nb" if lang.startswith(("nb", "no", "nn")) else "en"
+
+
+async def async_prepare(hass: HomeAssistant, language: str | None) -> str:
+    """Load Home Assistant's state words for the language; returns the language used."""
+    lang = language or hass.config.language or "en"
+    domains = sorted({s.domain for s in hass.states.async_all()})
+    await async_get_translations(hass, lang, "entity_component", domains)
+    return lang
+
+
+def make_lookup(hass: HomeAssistant, language: str) -> Lookup:
+    """Names and words from this house, in the user's language."""
+    area_reg = ar.async_get(hass)
+    label_reg = lr.async_get(hass)
+
+    def name(entity_id: str) -> str:
+        state = hass.states.get(entity_id)
+        if state is not None:
+            return state.attributes.get("friendly_name") or entity_id
+        return entity_id.split(".", 1)[-1].replace("_", " ")
+
+    def state_word(entity_id: str, value: str) -> str:
+        if not entity_id or "." not in entity_id:
+            return value
+        domain = entity_id.split(".", 1)[0]
+        state = hass.states.get(entity_id)
+        device_class = (state.attributes.get("device_class") if state else None) or "_"
+        words = async_get_cached_translations(hass, language, "entity_component", domain)
+        for cls in (device_class, "_"):
+            word = words.get(f"component.{domain}.entity_component.{cls}.state.{value}")
+            if word:
+                return word.lower()
+        return value.replace("_", " ")
+
+    def unit(entity_id: str) -> str:
+        state = hass.states.get(entity_id)
+        return (state.attributes.get("unit_of_measurement") or "") if state else ""
+
+    def area(area_id: str) -> str:
+        entry = area_reg.async_get_area(area_id)
+        return entry.name if entry else area_id.replace("_", " ")
+
+    def label(label_id: str) -> str:
+        entry = label_reg.async_get_label(label_id)
+        return entry.name if entry else label_id.replace("_", " ")
+
+    return Lookup(
+        name=name, state_word=state_word, unit=unit, area=area, label=label,
+        lang=phrase_language(language),
+    )
+
+
+def describe(hass: HomeAssistant, entity_id: str, language: str | None = None) -> dict[str, Any] | None:
     """One automation as the family sees it."""
     state = hass.states.get(entity_id)
     if state is None:
         return None
     config = _raw_config(hass, entity_id) or {}
+    lang = language or hass.config.language or "en"
     return {
+        "explained": explain(make_lookup(hass, lang), config) if config else None,
         "entity_id": entity_id,
         "name": state.attributes.get("friendly_name", entity_id),
         "description": family_text(config.get("description") or ""),
@@ -57,7 +122,9 @@ def describe(hass: HomeAssistant, entity_id: str) -> dict[str, Any] | None:
     }
 
 
-def build_manual(hass: HomeAssistant, labels: list[str] | None = None) -> list[dict[str, Any]]:
+def build_manual(
+    hass: HomeAssistant, labels: list[str] | None = None, language: str | None = None
+) -> list[dict[str, Any]]:
     """Topics, one per label, each with its described automations."""
     ent_reg = er.async_get(hass)
     label_reg = lr.async_get(hass)
@@ -66,8 +133,8 @@ def build_manual(hass: HomeAssistant, labels: list[str] | None = None) -> list[d
     for entry in ent_reg.entities.values():
         if entry.domain != "automation" or entry.disabled_by or not entry.labels:
             continue
-        item = describe(hass, entry.entity_id)
-        if item is None or not item["description"]:
+        item = describe(hass, entry.entity_id, language)
+        if item is None:
             continue
         for label_id in entry.labels:
             if labels and label_id not in labels:

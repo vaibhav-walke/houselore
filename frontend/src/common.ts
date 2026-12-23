@@ -25,6 +25,11 @@ const TEXT = {
     by: "by",
     not_loaded: "Houselore is not set up. Add it under Settings → Devices & services.",
     last_did: "Last did",
+    actual: "What it actually does",
+    from_setup: "Explained from the setup",
+    when_h: "When",
+    only_if_h: "Only if",
+    then_h: "Then",
     why: "Why",
     by_hand: "Done by",
     no_cause: "No automation or person was recorded for this line.",
@@ -49,6 +54,11 @@ const TEXT = {
     by: "av",
     not_loaded: "Houselore er ikke satt opp. Legg det til under Innstillinger → Enheter og tjenester.",
     last_did: "Sist gjort",
+    actual: "Hva den faktisk gjør",
+    from_setup: "Forklart ut fra oppsettet",
+    when_h: "Når",
+    only_if_h: "Bare hvis",
+    then_h: "Så",
     why: "Hvorfor",
     by_hand: "Gjort av",
     no_cause: "Ingen automasjon eller person ble registrert for denne linjen.",
@@ -66,6 +76,9 @@ export const lang = (hass?: Hass): "en" | "nb" => {
   const l = (hass?.locale?.language || hass?.language || "en").toLowerCase();
   return l.startsWith("nb") || l.startsWith("no") || l.startsWith("nn") ? "nb" : "en";
 };
+
+/** The user's Home Assistant language, for words the server translates. */
+export const haLanguage = (hass?: Hass): string | undefined => hass?.locale?.language || hass?.language;
 
 export const t = (hass: Hass | undefined, key: TextKey): string => TEXT[lang(hass)][key];
 

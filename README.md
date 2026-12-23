@@ -4,7 +4,7 @@
 
 Houselore is a Home Assistant integration for the people who live with your automations, not only the person who wrote them.
 
-- **Manual card:** plain-language topics built from your automation **descriptions** and **labels**, with on/off, when it last ran and when it runs next.
+- **Manual card:** one topic per **label**. Every automation is explained **from its real setup** (When / Only if / Then, in plain English or Norwegian), so the manual can't drift from what the house actually does. Your own description, if you wrote one, sits on top as a friendly summary.
 - **Diary card:** a readable timeline of what the house did. Quick repeats are merged ("7° → 8°", "8° → 9°" becomes "7° → 9°"), changes that end where they started disappear, and each line says which automation or person did it.
 - **Checker** *(coming in v0.3)*: flags gaps and drift under Settings → Repairs.
 
@@ -22,7 +22,11 @@ The cards are loaded by the integration itself; no dashboard resource is needed.
 
 ## Manual card
 
-Give an automation a **description** written for your family and one or more **labels** (Settings → Automations → ⋮ → Labels). Each label becomes a topic.
+Give automations one or more **labels** (Settings → Automations → ⋮ → Labels). Each label becomes a topic, and each automation in it is explained from its triggers, conditions and actions, for example:
+
+> **When** Garage door becomes open for 10 minutes · **Then** sends a message to Vaibhav
+
+Names, units and state words come from your own Home Assistant, in the user's language. Steps it can't put in words show as "does something else"; it never guesses. A **description** written for your family is optional and shows above it.
 
 ```yaml
 type: custom:houselore-manual-card
@@ -30,8 +34,6 @@ title: How the house works      # optional; "" hides the title
 labels: [heating, garage]        # optional: only these labels, in this order
 open: false                      # optional: start with all topics open
 ```
-
-Automations without a description are left out.
 
 **Keep admin notes in the same description.** Everything below a line with only `---` is for admins and never shown on the cards:
 
@@ -90,8 +92,9 @@ The diary is stored in Home Assistant's own storage and survives restarts.
 | --- | --- |
 | v0.1 | Manual card and diary card |
 | v0.2 | Tap a diary line for why; icons; "last did" in the manual; `---` for admin notes; visual editors |
-| v0.3 | Checker: missing descriptions, unlabelled automations, missing entities |
-| v0.4 | Checker: dashboard style rules |
+| v0.3 | Explanations from the real setup (When / Only if / Then), English and Norwegian |
+| v0.4 | Checker: descriptions that disagree with the setup, unlabelled automations, missing entities |
+| v0.5 | Checker: dashboard style rules |
 
 ## Development
 

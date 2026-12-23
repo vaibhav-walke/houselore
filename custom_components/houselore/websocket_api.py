@@ -11,7 +11,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 
 from .const import DOMAIN, SIGNAL_DIARY_UPDATED
-from .manual import build_manual, describe
+from .manual import async_prepare, build_manual, describe
 
 
 @callback
@@ -28,24 +28,34 @@ def _diary(hass: HomeAssistant):
 
 
 @websocket_api.websocket_command(
-    {vol.Required("type"): "houselore/manual", vol.Optional("labels"): [str]}
+    {
+        vol.Required("type"): "houselore/manual",
+        vol.Optional("labels"): [str],
+        vol.Optional("language"): str,
+    }
 )
-@callback
-def ws_manual(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+@websocket_api.async_response
+async def ws_manual(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """Manual topics."""
-    connection.send_result(msg["id"], {"topics": build_manual(hass, msg.get("labels"))})
+    lang = await async_prepare(hass, msg.get("language"))
+    connection.send_result(msg["id"], {"topics": build_manual(hass, msg.get("labels"), lang)})
 
 
 @websocket_api.websocket_command(
-    {vol.Required("type"): "houselore/explain", vol.Required("entity_id"): str}
+    {
+        vol.Required("type"): "houselore/explain",
+        vol.Required("entity_id"): str,
+        vol.Optional("language"): str,
+    }
 )
-@callback
-def ws_explain(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+@websocket_api.async_response
+async def ws_explain(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """One automation's explanation."""
     if not msg["entity_id"].startswith("automation."):
         connection.send_error(msg["id"], "not_found", "Not an automation")
         return
-    item = describe(hass, msg["entity_id"])
+    lang = await async_prepare(hass, msg.get("language"))
+    item = describe(hass, msg["entity_id"], lang)
     if item is None:
         connection.send_error(msg["id"], "not_found", "Automation not found")
         return
