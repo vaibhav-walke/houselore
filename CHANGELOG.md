@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3
+
+- **Step names fill the gaps.** A step Houselore can't put in words (a template, an unusual action) now shows the name its author gave it in the automation editor (⋮ → Rename), e.g. "Only if: nobody tapped Keep open". Steps Houselore can explain keep its own wording, and descriptions are never used to fill gaps.
+
 ## 0.3.2 — first release
 
 The first public release. Houselore explains your house to everyone who lives in it.

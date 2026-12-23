@@ -361,10 +361,51 @@ def _with_for(lk: Lookup, text: str, conf: dict) -> str:
     return lk.t("for", what=text, dur=dur) if dur else text
 
 
-# ---- triggers ------------------------------------------------------------
+# ---- step names ----------------------------------------------------------
+# A step Houselore cannot put in words may have a name the author gave it in
+# the editor ("alias"). That name belongs to the step itself, so it is used
+# for those steps only; descriptions are never used to fill gaps.
+
+_FALLBACKS = ("other_trigger", "custom_cond", "custom_rule", "do_other")
+
+
+def _named(lk: Lookup, step: Any, text: str | None) -> str | None:
+    if not isinstance(step, dict):
+        return text
+    alias = step.get("alias")
+    if not isinstance(alias, str) or not alias.strip():
+        return text
+    fallbacks = {lk.raw(k) for k in _FALLBACKS}
+    if text is None or text in fallbacks:
+        return alias.strip()
+    waiting = lk.t("wait_until", what=lk.raw("custom_rule"))
+    if text == waiting:
+        return alias.strip()
+    return text
 
 
 def trigger_text(lk: Lookup, trig: Any) -> str:
+    return _named(lk, trig, _trigger_text(lk, trig)) or lk.raw("other_trigger")
+
+
+def condition_text(lk: Lookup, cond: Any, depth: int = 0) -> str | None:
+    text = _condition_text(lk, cond, depth)
+    if text is None and isinstance(cond, dict) and cond.get("condition") == "trigger":
+        return None  # "which trigger fired" checks stay out even when named
+    return _named(lk, cond, text)
+
+
+def action_text(lk: Lookup, step: Any, depth: int = 0) -> str | None:
+    text = _action_text(lk, step, depth)
+    if text is None:
+        return None  # variables and the like stay out even when named
+    return _named(lk, step, text)
+
+
+# ---- triggers ------------------------------------------------------------
+
+
+def _trigger_text(lk: Lookup, trig: Any) -> str:
     if not isinstance(trig, dict):
         return lk.raw("other_trigger")
     kind = trig.get("trigger") or trig.get("platform")
@@ -459,7 +500,7 @@ def trigger_text(lk: Lookup, trig: Any) -> str:
 # ---- conditions ----------------------------------------------------------
 
 
-def condition_text(lk: Lookup, cond: Any, depth: int = 0) -> str | None:
+def _condition_text(lk: Lookup, cond: Any, depth: int = 0) -> str | None:
     """None means: leave it out (e.g. "which trigger fired" checks)."""
     if isinstance(cond, str):
         return lk.raw("custom_cond")
@@ -568,7 +609,7 @@ def _target(step: dict) -> tuple[Any, Any, Any]:
     return entity_ids, area_ids, label_ids
 
 
-def action_text(lk: Lookup, step: Any, depth: int = 0) -> str | None:
+def _action_text(lk: Lookup, step: Any, depth: int = 0) -> str | None:
     """None means: leave it out (variables and the like)."""
     if not isinstance(step, dict) or depth > MAX_DEPTH:
         return lk.raw("do_other")

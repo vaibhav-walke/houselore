@@ -112,3 +112,21 @@ def test_known_events_in_plain_words():
     assert out["when"] == ["someone taps a button in a phone message"]
     nb = explain(lk("nb"), {"triggers": [{"trigger": "event", "event_type": "mobile_app_notification_action"}]})
     assert nb["when"] == ["noen trykker på en knapp i en telefonmelding"]
+
+
+def test_step_names_fill_only_the_gaps():
+    out = explain(lk(), {
+        "triggers": [{"trigger": "template", "value_template": "{{ x }}", "alias": "the car is almost empty"}],
+        "conditions": [
+            {"condition": "template", "value_template": "{{ y }}", "alias": "nobody tapped Keep open"},
+            {"condition": "state", "entity_id": "input_boolean.vacation_mode", "state": "off", "alias": "ignored: explained already"},
+        ],
+        "actions": [
+            {"wait_template": "{{ z }}", "alias": "the door has closed"},
+            {"action": "fancy.thing", "alias": "flashes the hallway light"},
+            {"variables": {"a": 1}, "alias": "set things up"},
+        ],
+    })
+    assert out["when"] == ["the car is almost empty"]
+    assert out["only_if"] == ["nobody tapped Keep open", "Vacation mode is off"]
+    assert out["then"] == ["the door has closed", "flashes the hallway light"]

@@ -30,7 +30,7 @@ Give automations one or more **labels** (Settings → Automations → ⋮ → La
 
 > **When** Garage door becomes open for 10 minutes · **Then** sends a message to Vaibhav
 
-Names, units and state words come from your own Home Assistant, in the user's language. Steps it can't put in words show as "does something else"; it never guesses. A **description** written for your family is optional and shows above it.
+Names, units and state words come from your own Home Assistant, in the user's language. Steps it can't put in words (templates, unusual actions) show the **name you gave that step** in the automation editor (⋮ → Rename), or else "does something else"; it never guesses. A **description** written for your family is optional and shows above it.
 
 ```yaml
 type: custom:houselore-manual-card
