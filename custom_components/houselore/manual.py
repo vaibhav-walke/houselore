@@ -27,6 +27,19 @@ def _raw_config(hass: HomeAssistant, entity_id: str) -> dict[str, Any] | None:
     return config if isinstance(config, dict) else None
 
 
+ADMIN_SEPARATOR = "---"
+
+
+def family_text(description: str) -> str:
+    """The part of a description meant for the family: everything above a line "---"."""
+    lines = []
+    for line in (description or "").splitlines():
+        if line.strip() == ADMIN_SEPARATOR:
+            break
+        lines.append(line)
+    return "\n".join(lines).strip()
+
+
 def describe(hass: HomeAssistant, entity_id: str) -> dict[str, Any] | None:
     """One automation as the family sees it."""
     state = hass.states.get(entity_id)
@@ -36,7 +49,8 @@ def describe(hass: HomeAssistant, entity_id: str) -> dict[str, Any] | None:
     return {
         "entity_id": entity_id,
         "name": state.attributes.get("friendly_name", entity_id),
-        "description": (config.get("description") or "").strip(),
+        "description": family_text(config.get("description") or ""),
+        "last_line": _last_lines(hass).get(entity_id),
         "on": state.state == "on",
         "last_run": state.attributes.get("last_triggered"),
         "next_run": _next_run(hass, config),
@@ -81,6 +95,11 @@ def build_manual(hass: HomeAssistant, labels: list[str] | None = None) -> list[d
     for topic in ordered:
         topic["automations"].sort(key=lambda a: a["name"].lower())
     return ordered
+
+
+def _last_lines(hass: HomeAssistant) -> dict[str, dict[str, Any]]:
+    diary = hass.data.get("houselore", {}).get("diary")
+    return diary.last_by_automation() if diary else {}
 
 
 # ---- next run for simple time triggers ---------------------------------

@@ -35,6 +35,10 @@
         "message": {
           "name": "Message",
           "description": "What happened, e.g. set 17° → 10°."
+        },
+        "icon": {
+          "name": "Icon",
+          "description": "Optional; picked from the words when left out."
         }
       }
     }

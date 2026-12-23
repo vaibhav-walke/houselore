@@ -7,6 +7,7 @@ A day's diary is a list of entry dicts, oldest first:
      "name": "Office heater",     # what it is about
      "message": "set 17° → 10°",  # what happened
      "cause": {...} | None,       # automation or person behind it
+     "icon": "mdi:radiator",      # what the card shows beside it
      "count": 1}                  # how many events were merged into it
 
 Rules (see README):
@@ -79,6 +80,8 @@ def add_entry(
             prev["count"] = prev.get("count", 1) + 1
             if entry.get("cause"):
                 prev["cause"] = entry["cause"]
+            if entry.get("icon"):
+                prev["icon"] = entry["icon"]
             # Keep the list in time order: the merged line moves to the end.
             entries.append(entries.pop(index))
             return "merged"
@@ -90,6 +93,7 @@ def add_entry(
             "name": name,
             "message": message,
             "cause": entry.get("cause"),
+            "icon": entry.get("icon"),
             "count": 1,
         }
     )

@@ -1,5 +1,5 @@
-import { HouseloreDiaryCard } from "./diary-card";
-import { HouseloreManualCard } from "./manual-card";
+import { HouseloreDiaryCard, HouseloreDiaryCardEditor } from "./diary-card";
+import { HouseloreManualCard, HouseloreManualCardEditor } from "./manual-card";
 
 declare global {
   interface Window {
@@ -12,6 +12,13 @@ const cards: [string, CustomElementConstructor, string, string][] = [
   ["houselore-diary-card", HouseloreDiaryCard, "Houselore diary", "What the house did, day by day"],
 ];
 
+for (const [tag, cls] of [
+  ["houselore-manual-card-editor", HouseloreManualCardEditor],
+  ["houselore-diary-card-editor", HouseloreDiaryCardEditor],
+] as [string, CustomElementConstructor][]) {
+  if (!customElements.get(tag)) customElements.define(tag, cls);
+}
+
 window.customCards = window.customCards || [];
 for (const [tag, cls, name, description] of cards) {
   if (!customElements.get(tag)) customElements.define(tag, cls);
@@ -19,4 +26,4 @@ for (const [tag, cls, name, description] of cards) {
     window.customCards.push({ type: tag, name, description, preview: true });
 }
 
-console.info("%c HOUSELORE %c v0.1.2 ", "background:#378ADD;color:#fff", "");
+console.info("%c HOUSELORE %c v0.2.0 ", "background:#378ADD;color:#fff", "");

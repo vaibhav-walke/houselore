@@ -1,5 +1,5 @@
 import { LitElement, css, html, nothing } from "lit";
-import { Hass, clock, dayLabel, t } from "./common";
+import { Hass, clock, dayLabel, makeEditor, t } from "./common";
 
 interface Entry {
   ts: number;
@@ -7,6 +7,7 @@ interface Entry {
   name: string;
   message: string;
   count: number;
+  icon?: string | null;
   cause: { type: "automation" | "user"; name?: string | null; entity_id?: string } | null;
 }
 
@@ -22,6 +23,8 @@ export class HouseloreDiaryCard extends LitElement {
     _day: { state: true },
     _entries: { state: true },
     _error: { state: true },
+    _openTs: { state: true },
+    _why: { state: true },
   };
 
   private _hass?: Hass;
@@ -31,9 +34,15 @@ export class HouseloreDiaryCard extends LitElement {
   private _entries?: Entry[];
   private _error?: string;
   private _unsub?: Promise<() => void>;
+  private _openTs?: number;
+  private _why: Record<string, string> = {};
 
   static getStubConfig() {
     return {};
+  }
+
+  static getConfigElement() {
+    return document.createElement("houselore-diary-card-editor");
   }
 
   setConfig(config: Config) {
@@ -129,15 +138,46 @@ export class HouseloreDiaryCard extends LitElement {
     </ha-card>`;
   }
 
+  private async _toggle(e: Entry) {
+    this._openTs = this._openTs === e.ts ? undefined : e.ts;
+    const id = e.cause?.type === "automation" ? e.cause.entity_id : undefined;
+    if (this._openTs !== undefined && id && this._why[id] === undefined && this._hass) {
+      try {
+        const res = await this._hass.callWS<{ description: string }>({ type: "houselore/explain", entity_id: id });
+        this._why = { ...this._why, [id]: res.description || t(this._hass, "no_description") };
+      } catch (err) {
+        this._why = { ...this._why, [id]: t(this._hass, "no_description") };
+      }
+    }
+  }
+
+  private _explain(e: Entry) {
+    const hass = this._hass;
+    if (e.cause?.type === "automation" && e.cause.entity_id) {
+      const text = this._why[e.cause.entity_id];
+      return html`<div class="why">
+        <div class="why-title"><ha-icon .icon=${"mdi:robot-happy-outline"}></ha-icon>${e.cause.name}</div>
+        <div class="why-text">${text ?? "…"}</div>
+      </div>`;
+    }
+    if (e.cause?.name) return html`<div class="why"><div class="why-text">${t(hass, "by_hand")} ${e.cause.name}.</div></div>`;
+    return html`<div class="why"><div class="why-text">${t(hass, "no_cause")}</div></div>`;
+  }
+
   private _line(e: Entry) {
     const hass = this._hass;
+    const open = this._openTs === e.ts;
     const cause = e.cause?.name ? html`<div class="cause">${t(hass, "by")} ${e.cause.name}</div>` : nothing;
     return html`<div class="line">
-      <div class="time">${clock(hass, e.ts * 1000)}</div>
-      <div class="text">
-        <div><span class="name">${e.name}</span> ${e.message}</div>
-        ${cause}
-      </div>
+      <button class="row" aria-expanded=${open} @click=${() => this._toggle(e)}>
+        <span class="ico"><ha-icon .icon=${e.icon || "mdi:information-outline"}></ha-icon></span>
+        <span class="text">
+          <span class="top"><span class="name">${e.name}</span><span class="time">${clock(hass, e.ts * 1000)}</span></span>
+          <span class="msg">${e.message}</span>
+          ${cause}
+        </span>
+      </button>
+      ${open ? this._explain(e) : nothing}
     </div>`;
   }
 
@@ -154,11 +194,27 @@ export class HouseloreDiaryCard extends LitElement {
     .day.sel { color: var(--text-primary-color, #fff); background: var(--primary-color); }
     .day:focus-visible { outline: 2px solid var(--primary-color); }
     .list { overflow-y: auto; padding: 0 16px 12px; }
-    .line { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; padding: 6px 0; border-top: 1px solid var(--divider-color); }
+    .line { border-top: 1px solid var(--divider-color); }
     .line:first-child { border-top: none; }
-    .time { white-space: nowrap; min-width: 40px; color: var(--secondary-text-color); font-size: 13px; font-variant-numeric: tabular-nums; padding-top: 1px; }
-    .text { color: var(--primary-text-color); line-height: 1.4; overflow-wrap: anywhere; }
+    .row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid;
+      grid-template-columns: 36px minmax(0, 1fr); gap: 12px; padding: 8px 0; }
+    .row:focus-visible { outline: 2px solid var(--primary-color); border-radius: 8px; }
+    .ico { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+      color: var(--primary-color); background: color-mix(in srgb, var(--primary-color) 16%, transparent); --mdc-icon-size: 20px; }
+    .text { display: block; color: var(--primary-text-color); line-height: 1.4; overflow-wrap: anywhere; }
+    .top { display: flex; gap: 8px; justify-content: space-between; align-items: baseline; }
     .name { font-weight: 500; }
+    .time { white-space: nowrap; color: var(--secondary-text-color); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .msg { display: block; }
     .cause { color: var(--secondary-text-color); font-size: 12px; }
+    .why { margin: 0 0 10px 48px; padding: 10px 12px; border-radius: 12px;
+      background: color-mix(in srgb, var(--primary-color) 12%, transparent); }
+    .why-title { display: flex; gap: 6px; align-items: center; font-weight: 500; font-size: 13px; margin-bottom: 4px; --mdc-icon-size: 16px; }
+    .why-text { white-space: pre-wrap; font-size: 13px; line-height: 1.45; color: var(--primary-text-color); }
   `;
 }
+
+export const HouseloreDiaryCardEditor = makeEditor(() => [
+  { name: "title", selector: { text: {} } },
+  { name: "max_height", selector: { text: {} } },
+]);

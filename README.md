@@ -33,6 +33,20 @@ open: false                      # optional: start with all topics open
 
 Automations without a description are left out.
 
+**Keep admin notes in the same description.** Everything below a line with only `---` is for admins and never shown on the cards:
+
+```text
+When Vaibhav drives away in the Tesla and the garage is open, his phone
+shows Keep open for 30 seconds. If he doesn't tap it, the garage closes.
+
+---
+Uses cover.garage_garage_door and the high-importance "Garage" channel.
+```
+
+Each automation also shows the newest diary line it caused ("Last did 20:00: Office heater set 17° → 10°").
+
+Both cards have a visual editor (title, labels, height), so no YAML is needed.
+
 ## Diary card
 
 ```yaml
@@ -47,11 +61,14 @@ The diary collects:
 - lines from the `houselore.add_entry` action,
 - optionally one line per automation run (off by default, see options).
 
+Each line gets an icon from its words (heater, garage, lock, lamp, vacation …, in English and Norwegian), or from the entity it is about. **Tap a line to see why it happened:** the explanation of the automation that caused it, or the person who did it.
+
 ```yaml
 action: houselore.add_entry
 data:
   name: Garage
   message: closed after 10 minutes
+  icon: mdi:garage          # optional
 ```
 
 ### Options
@@ -72,7 +89,7 @@ The diary is stored in Home Assistant's own storage and survives restarts.
 | Release | Adds |
 | --- | --- |
 | v0.1 | Manual card and diary card |
-| v0.2 | Tap a diary line to see the explanation of the automation behind it; "last did this" in the manual |
+| v0.2 | Tap a diary line for why; icons; "last did" in the manual; `---` for admin notes; visual editors |
 | v0.3 | Checker: missing descriptions, unlabelled automations, missing entities |
 | v0.4 | Checker: dashboard style rules |
 

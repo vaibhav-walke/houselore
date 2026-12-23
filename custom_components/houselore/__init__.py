@@ -23,7 +23,11 @@ from .diary import Diary
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 ADD_ENTRY_SCHEMA = vol.Schema(
-    {vol.Required("name"): cv.string, vol.Required("message"): cv.string}
+    {
+        vol.Required("name"): cv.string,
+        vol.Required("message"): cv.string,
+        vol.Optional("icon"): cv.icon,
+    }
 )
 
 
@@ -50,7 +54,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             user = await hass.auth.async_get_user(call.context.user_id)
             if user and not user.system_generated:
                 cause = {"type": "user", "name": user.name}
-        diary.async_add(call.data["name"], call.data["message"], cause)
+        diary.async_add(call.data["name"], call.data["message"], cause, icon=call.data.get("icon"))
 
     hass.services.async_register(DOMAIN, SERVICE_ADD_ENTRY, handle_add_entry, ADD_ENTRY_SCHEMA)
     entry.async_on_unload(entry.add_update_listener(_async_reload))

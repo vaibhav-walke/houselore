@@ -1,5 +1,5 @@
 import { LitElement, css, html, nothing } from "lit";
-import { Hass, t, when } from "./common";
+import { Hass, makeEditor, t, when } from "./common";
 
 interface Automation {
   entity_id: string;
@@ -8,6 +8,7 @@ interface Automation {
   on: boolean;
   last_run: string | null;
   next_run: string | null;
+  last_line?: { ts: number; name: string; message: string } | null;
 }
 
 interface Topic {
@@ -42,6 +43,10 @@ export class HouseloreManualCard extends LitElement {
 
   static getStubConfig() {
     return {};
+  }
+
+  static getConfigElement() {
+    return document.createElement("houselore-manual-card-editor");
   }
 
   setConfig(config: Config) {
@@ -128,6 +133,10 @@ export class HouseloreManualCard extends LitElement {
         <span class="chip ${a.on ? "on" : "off"}">${a.on ? t(hass, "on") : t(hass, "off")}</span>
       </div>
       <div class="desc">${a.description}</div>
+      ${a.last_line
+        ? html`<div class="did">${t(hass, "last_did")} ${when(hass, new Date(a.last_line.ts * 1000).toISOString())}:
+            <b>${a.last_line.name}</b> ${a.last_line.message}</div>`
+        : nothing}
       <div class="meta">
         ${t(hass, "last")}: ${when(hass, a.last_run)}
         ${a.next_run ? html` · ${t(hass, "next")}: ${when(hass, a.next_run)}` : nothing}
@@ -159,8 +168,16 @@ export class HouseloreManualCard extends LitElement {
     .title { font-weight: 500; color: var(--primary-text-color); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .desc { white-space: pre-wrap; color: var(--primary-text-color); margin: 4px 0; line-height: 1.45; }
     .meta { color: var(--secondary-text-color); font-size: 12px; }
+    .did { font-size: 13px; color: var(--primary-text-color); margin: 2px 0 4px; padding: 6px 10px; border-radius: 10px;
+      background: color-mix(in srgb, var(--primary-color) 12%, transparent); }
     .chip { font-size: 11px; padding: 1px 8px; border-radius: 10px; font-weight: 500; }
     .chip.on { background: color-mix(in srgb, var(--success-color, #4caf50) 20%, transparent); color: var(--success-color, #4caf50); }
     .chip.off { background: color-mix(in srgb, var(--secondary-text-color) 18%, transparent); color: var(--secondary-text-color); }
   `;
 }
+
+export const HouseloreManualCardEditor = makeEditor(() => [
+  { name: "title", selector: { text: {} } },
+  { name: "labels", selector: { label: { multiple: true } } },
+  { name: "open", selector: { boolean: {} } },
+]);

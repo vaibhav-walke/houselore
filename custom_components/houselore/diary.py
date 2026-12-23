@@ -23,6 +23,7 @@ from .const import (
     DOMAIN,
     SIGNAL_DIARY_UPDATED,
 )
+from .icons import pick_icon
 from .merge import add_entry
 
 STORAGE_VERSION = 1
@@ -80,6 +81,21 @@ class Diary:
         day = day or dt_util.now().date().isoformat()
         return list(reversed(self._days.get(day, [])))
 
+    def last_by_automation(self) -> dict[str, dict[str, Any]]:
+        """The newest diary line caused by each automation."""
+        found: dict[str, dict[str, Any]] = {}
+        for day in self.days():
+            for entry in reversed(self._days.get(day, [])):
+                cause = entry.get("cause") or {}
+                entity_id = cause.get("entity_id")
+                if cause.get("type") == "automation" and entity_id and entity_id not in found:
+                    found[entity_id] = {
+                        "ts": entry["ts"],
+                        "name": entry.get("name", ""),
+                        "message": entry.get("message", ""),
+                    }
+        return found
+
     # ---- writing -------------------------------------------------------
 
     @callback
@@ -89,14 +105,25 @@ class Diary:
         message: str,
         cause: dict[str, Any] | None = None,
         ts: float | None = None,
+        icon: str | None = None,
+        entity_id: str | None = None,
     ) -> str:
         """Add one line, applying the merge rules."""
         ts = ts if ts is not None else dt_util.utcnow().timestamp()
         day = dt_util.as_local(dt_util.utc_from_timestamp(ts)).date().isoformat()
         entries = self._days.setdefault(day, [])
+        if icon is None:
+            state = self.hass.states.get(entity_id) if entity_id else None
+            icon = pick_icon(
+                name,
+                message,
+                state.attributes.get("icon") if state else None,
+                entity_id.split(".")[0] if entity_id else None,
+                (cause or {}).get("type"),
+            )
         result = add_entry(
             entries,
-            {"ts": ts, "name": name, "message": message, "cause": cause},
+            {"ts": ts, "name": name, "message": message, "cause": cause, "icon": icon},
             self.merge_window,
             self.duplicate_window,
         )
@@ -137,7 +164,7 @@ class Diary:
         if cause is None and event.context.user_id:
             cause = {"type": "user", "user_id": event.context.user_id}
             self.hass.async_create_task(self._async_name_user(cause))
-        self.async_add(name, message, cause)
+        self.async_add(name, message, cause, entity_id=event.data.get("entity_id"))
 
     async def _async_name_user(self, cause: dict[str, Any]) -> None:
         user = await self.hass.auth.async_get_user(cause["user_id"])

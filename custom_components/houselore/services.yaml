@@ -10,3 +10,8 @@ add_entry:
       example: "set 17° → 10°. Evening reset at 20:00."
       selector:
         text:
+    icon:
+      required: false
+      example: "mdi:garage"
+      selector:
+        icon:

@@ -11,7 +11,7 @@ from custom_components.houselore.const import DOMAIN
 AUTOMATION = {
     "id": "office_reset",
     "alias": "Office to 10 at 20:00",
-    "description": "Every evening at 20:00 the office goes back to 10 °C.",
+    "description": "Every evening at 20:00 the office goes back to 10 °C.\n\n---\nAdmin: sets climate.office.",
     "triggers": [{"trigger": "time", "at": "20:00:00"}],
     "actions": [
         {
@@ -46,6 +46,12 @@ async def test_logbook_line_from_automation_has_cause(hass: HomeAssistant) -> No
     assert entries[0]["message"] == "set 17° → 10°."
     assert entries[0]["cause"]["type"] == "automation"
     assert entries[0]["cause"]["entity_id"] == "automation.office_to_10_at_20_00"
+    assert entries[0]["icon"] == "mdi:radiator"
+
+    from custom_components.houselore.manual import describe
+
+    item = describe(hass, "automation.office_to_10_at_20_00")
+    assert item["last_line"]["message"] == "set 17° → 10°."
 
 
 async def test_add_entry_action(hass: HomeAssistant) -> None:
@@ -78,7 +84,7 @@ async def test_manual_and_diary_websocket(hass: HomeAssistant, hass_ws_client, h
     topics = msg["result"]["topics"]
     assert [t["name"] for t in topics] == ["Heating"]
     item = topics[0]["automations"][0]
-    assert item["description"].startswith("Every evening at 20:00")
+    assert item["description"] == "Every evening at 20:00 the office goes back to 10 °C."
     assert item["on"] is True
     assert item["next_run"] is not None and "T20:00:00" in item["next_run"]
     assert "triggers" not in item and "actions" not in item

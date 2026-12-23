@@ -24,6 +24,15 @@ const TEXT = {
     empty_diary: "Nothing happened on this day.",
     by: "by",
     not_loaded: "Houselore is not set up. Add it under Settings → Devices & services.",
+    last_did: "Last did",
+    why: "Why",
+    by_hand: "Done by",
+    no_cause: "No automation or person was recorded for this line.",
+    no_description: "This automation has no description yet.",
+    title: "Title (empty hides it)",
+    labels: "Only these labels (empty = all)",
+    open: "Start with all topics open",
+    max_height: "Height before it scrolls (e.g. 320px)",
   },
   nb: {
     manual: "Slik fungerer huset",
@@ -39,6 +48,15 @@ const TEXT = {
     empty_diary: "Ingenting skjedde denne dagen.",
     by: "av",
     not_loaded: "Houselore er ikke satt opp. Legg det til under Innstillinger → Enheter og tjenester.",
+    last_did: "Sist gjort",
+    why: "Hvorfor",
+    by_hand: "Gjort av",
+    no_cause: "Ingen automasjon eller person ble registrert for denne linjen.",
+    no_description: "Denne automasjonen har ingen beskrivelse ennå.",
+    title: "Tittel (tom skjuler den)",
+    labels: "Bare disse etikettene (tom = alle)",
+    open: "Start med alle emner åpne",
+    max_height: "Høyde før den ruller (f.eks. 320px)",
   },
 };
 
@@ -93,3 +111,43 @@ export const dayLabel = (hass: Hass | undefined, iso: string): string => {
   if (diff === -1) return t(hass, "yesterday");
   return d.toLocaleDateString(locale(hass), { weekday: "short", day: "numeric" });
 };
+
+/** Small config editor built on Home Assistant's own ha-form. */
+export const makeEditor = (schema: (hass?: Hass) => Record<string, unknown>[]) =>
+  class extends HTMLElement {
+    private _hass?: Hass;
+    private _config: Record<string, unknown> = {};
+    private _form?: HTMLElement & Record<string, unknown>;
+
+    setConfig(config: Record<string, unknown>) {
+      this._config = config;
+      this._render();
+    }
+
+    set hass(hass: Hass) {
+      this._hass = hass;
+      this._render();
+    }
+
+    private _render() {
+      if (!this._form) {
+        this._form = document.createElement("ha-form") as HTMLElement & Record<string, unknown>;
+        this._form.addEventListener("value-changed", (ev: Event) => {
+          const value = (ev as CustomEvent).detail.value as Record<string, unknown>;
+          const config = { ...this._config, ...value };
+          for (const key of Object.keys(config)) {
+            const v = config[key];
+            if (key !== "title" && (v === undefined || v === "" || (Array.isArray(v) && v.length === 0)))
+              delete config[key];
+          }
+          this._config = config;
+          this.dispatchEvent(new CustomEvent("config-changed", { detail: { config }, bubbles: true, composed: true }));
+        });
+        this.appendChild(this._form);
+      }
+      this._form.hass = this._hass;
+      this._form.data = this._config;
+      this._form.schema = schema(this._hass);
+      this._form.computeLabel = (s: { name: TextKey }) => t(this._hass, s.name);
+    }
+  };
