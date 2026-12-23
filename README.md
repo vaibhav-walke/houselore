@@ -6,7 +6,7 @@ Houselore is a Home Assistant integration for the people who live with your auto
 
 - **Manual card:** one topic per **label**. Every automation is explained **from its real setup** (When / Only if / Then, in plain English or Norwegian), so the manual can't drift from what the house actually does. Your own description, if you wrote one, sits on top as a friendly summary.
 - **Diary card:** a readable timeline of what the house did. Quick repeats are merged ("7° → 8°", "8° → 9°" becomes "7° → 9°"), changes that end where they started disappear, and each line says which automation or person did it.
-- **Checker** *(coming in v0.3)*: flags gaps and drift under Settings → Repairs.
+- **Checker** *(coming in v0.4)*: flags gaps and drift under Settings → Repairs.
 
 Both cards work for **every user, admin or not**. Houselore only sends names, descriptions, on/off and times to the browser, never an automation's triggers or actions.
 
