@@ -17,7 +17,24 @@
         "data": {
           "days_kept": "Days to keep",
           "merge_window": "Merge repeats of the same item within",
-          "duplicate_window": "Skip identical lines within"
+          "duplicate_window": "Skip identical lines within",
+          "log_runs": "Write a line every time an automation runs"
+        }
+      }
+    }
+  },
+  "services": {
+    "add_entry": {
+      "name": "Add diary line",
+      "description": "Writes one line in the Houselore diary.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "What it is about, e.g. Office heater."
+        },
+        "message": {
+          "name": "Message",
+          "description": "What happened, e.g. set 17° → 10°."
         }
       }
     }

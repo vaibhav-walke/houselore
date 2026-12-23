@@ -18,9 +18,11 @@ from homeassistant.helpers import selector
 from .const import (
     CONF_DAYS_KEPT,
     CONF_DUPLICATE_WINDOW,
+    CONF_LOG_RUNS,
     CONF_MERGE_WINDOW,
     DEFAULT_DAYS_KEPT,
     DEFAULT_DUPLICATE_WINDOW,
+    DEFAULT_LOG_RUNS,
     DEFAULT_MERGE_WINDOW,
     DOMAIN,
 )
@@ -76,6 +78,9 @@ class HouseloreOptionsFlow(OptionsFlow):
                     CONF_DUPLICATE_WINDOW,
                     default=opts.get(CONF_DUPLICATE_WINDOW, DEFAULT_DUPLICATE_WINDOW),
                 ): number(0, 3600, "s"),
+                vol.Required(
+                    CONF_LOG_RUNS, default=opts.get(CONF_LOG_RUNS, DEFAULT_LOG_RUNS)
+                ): selector.BooleanSelector(),
             }
         )
         return self.async_show_form(step_id="init", data_schema=schema)

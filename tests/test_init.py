@@ -1,0 +1,102 @@
+"""Setup, diary collection and the websocket commands in a real Home Assistant."""
+
+from homeassistant.core import Context, HomeAssistant
+from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import label_registry as lr
+from homeassistant.setup import async_setup_component
+from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+from custom_components.houselore.const import DOMAIN
+
+AUTOMATION = {
+    "id": "office_reset",
+    "alias": "Office to 10 at 20:00",
+    "description": "Every evening at 20:00 the office goes back to 10 °C.",
+    "triggers": [{"trigger": "time", "at": "20:00:00"}],
+    "actions": [
+        {
+            "action": "logbook.log",
+            "data": {"name": "Office heater", "message": "set 17° → 10°."},
+        }
+    ],
+}
+
+
+async def _setup(hass: HomeAssistant, logbook: bool = False) -> MockConfigEntry:
+    if logbook:
+        assert await async_setup_component(hass, "logbook", {})
+    assert await async_setup_component(hass, "automation", {"automation": [AUTOMATION]})
+    entry = MockConfigEntry(domain=DOMAIN, title="Houselore", data={})
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    return entry
+
+
+async def test_logbook_line_from_automation_has_cause(hass: HomeAssistant) -> None:
+    await _setup(hass, logbook=True)
+    await hass.services.async_call(
+        "automation", "trigger", {"entity_id": "automation.office_to_10_at_20_00"}, blocking=True
+    )
+    await hass.async_block_till_done()
+
+    entries = hass.data[DOMAIN]["diary"].entries()
+    assert len(entries) == 1
+    assert entries[0]["name"] == "Office heater"
+    assert entries[0]["message"] == "set 17° → 10°."
+    assert entries[0]["cause"]["type"] == "automation"
+    assert entries[0]["cause"]["entity_id"] == "automation.office_to_10_at_20_00"
+
+
+async def test_add_entry_action(hass: HomeAssistant) -> None:
+    await _setup(hass)
+    await hass.services.async_call(
+        DOMAIN, "add_entry", {"name": "Garage", "message": "closed"}, blocking=True
+    )
+    await hass.services.async_call(
+        DOMAIN, "add_entry", {"name": "Garage", "message": "closed"}, blocking=True
+    )
+    assert [e["message"] for e in hass.data[DOMAIN]["diary"].entries()] == ["closed"]
+
+
+async def test_manual_and_diary_websocket(hass: HomeAssistant, hass_ws_client, hass_read_only_access_token) -> None:
+    await _setup(hass)
+    label = lr.async_get(hass).async_create("Heating", icon="mdi:radiator")
+    er.async_get(hass).async_update_entity(
+        "automation.office_to_10_at_20_00", labels={label.label_id}
+    )
+    await hass.services.async_call(
+        DOMAIN, "add_entry", {"name": "Front door", "message": "locked"}, blocking=True
+    )
+
+    # A non-admin user can read both.
+    client = await hass_ws_client(hass, hass_read_only_access_token)
+
+    await client.send_json_auto_id({"type": "houselore/manual"})
+    msg = await client.receive_json()
+    assert msg["success"], msg
+    topics = msg["result"]["topics"]
+    assert [t["name"] for t in topics] == ["Heating"]
+    item = topics[0]["automations"][0]
+    assert item["description"].startswith("Every evening at 20:00")
+    assert item["on"] is True
+    assert item["next_run"] is not None and "T20:00:00" in item["next_run"]
+    assert "triggers" not in item and "actions" not in item
+
+    await client.send_json_auto_id({"type": "houselore/diary"})
+    msg = await client.receive_json()
+    assert msg["success"], msg
+    assert msg["result"]["entries"][0]["message"] == "locked"
+
+    await client.send_json_auto_id(
+        {"type": "houselore/explain", "entity_id": "automation.office_to_10_at_20_00"}
+    )
+    msg = await client.receive_json()
+    assert msg["result"]["name"] == "Office to 10 at 20:00"
+
+
+async def test_unload(hass: HomeAssistant) -> None:
+    entry = await _setup(hass)
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    assert "diary" not in hass.data[DOMAIN]
+    assert not hass.services.has_service(DOMAIN, "add_entry")

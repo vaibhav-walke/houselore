@@ -1,37 +1,68 @@
 """Houselore: your house explains itself.
 
-v0.0.1 is the skeleton: it sets up, serves the card bundle and registers
-no entities yet. The manual, diary and checker arrive in later releases.
+Sets up the diary, the websocket commands for the cards, the
+``houselore.add_entry`` action and serves the card bundle.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 
+import voluptuous as vol
+
 from homeassistant.components.frontend import add_extra_js_url
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.helpers import config_validation as cv
 
-from .const import CARD_URL, DOMAIN
+from . import websocket_api
+from .const import CARD_URL, DOMAIN, SERVICE_ADD_ENTRY
+from .diary import Diary
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+ADD_ENTRY_SCHEMA = vol.Schema(
+    {vol.Required("name"): cv.string, vol.Required("message"): cv.string}
+)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Houselore from a config entry."""
     data = hass.data.setdefault(DOMAIN, {})
-    if not data.get("frontend_registered"):
+
+    if not data.get("registered"):
         bundle = Path(__file__).parent / "frontend" / "houselore-cards.js"
         await hass.http.async_register_static_paths(
             [StaticPathConfig(CARD_URL, str(bundle), cache_headers=False)]
         )
         add_extra_js_url(hass, CARD_URL)
-        data["frontend_registered"] = True
+        websocket_api.async_register(hass)
+        data["registered"] = True
+
+    diary = Diary(hass, dict(entry.options))
+    await diary.async_start()
+    data["diary"] = diary
+
+    async def handle_add_entry(call: ServiceCall) -> None:
+        cause = None
+        if call.context.user_id:
+            user = await hass.auth.async_get_user(call.context.user_id)
+            cause = {"type": "user", "name": user.name if user else None}
+        diary.async_add(call.data["name"], call.data["message"], cause)
+
+    hass.services.async_register(DOMAIN, SERVICE_ADD_ENTRY, handle_add_entry, ADD_ENTRY_SCHEMA)
     entry.async_on_unload(entry.add_update_listener(_async_reload))
     return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a config entry."""
+    data = hass.data.get(DOMAIN, {})
+    diary: Diary | None = data.pop("diary", None)
+    if diary is not None:
+        await diary.async_stop()
+    hass.services.async_remove(DOMAIN, SERVICE_ADD_ENTRY)
     return True
 
 

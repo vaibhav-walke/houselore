@@ -1,0 +1,12 @@
+add_entry:
+  fields:
+    name:
+      required: true
+      example: "Office heater"
+      selector:
+        text:
+    message:
+      required: true
+      example: "set 17° → 10°. Evening reset at 20:00."
+      selector:
+        text:

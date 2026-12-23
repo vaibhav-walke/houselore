@@ -1,0 +1,82 @@
+"""Websocket commands for the cards. Open to every signed-in user, admin or not."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import voluptuous as vol
+
+from homeassistant.components import websocket_api
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers.dispatcher import async_dispatcher_connect
+
+from .const import DOMAIN, SIGNAL_DIARY_UPDATED
+from .manual import build_manual, describe
+
+
+@callback
+def async_register(hass: HomeAssistant) -> None:
+    """Register the commands once."""
+    websocket_api.async_register_command(hass, ws_manual)
+    websocket_api.async_register_command(hass, ws_explain)
+    websocket_api.async_register_command(hass, ws_diary)
+    websocket_api.async_register_command(hass, ws_diary_subscribe)
+
+
+def _diary(hass: HomeAssistant):
+    return hass.data.get(DOMAIN, {}).get("diary")
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): "houselore/manual", vol.Optional("labels"): [str]}
+)
+@callback
+def ws_manual(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Manual topics."""
+    connection.send_result(msg["id"], {"topics": build_manual(hass, msg.get("labels"))})
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): "houselore/explain", vol.Required("entity_id"): str}
+)
+@callback
+def ws_explain(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """One automation's explanation."""
+    if not msg["entity_id"].startswith("automation."):
+        connection.send_error(msg["id"], "not_found", "Not an automation")
+        return
+    item = describe(hass, msg["entity_id"])
+    if item is None:
+        connection.send_error(msg["id"], "not_found", "Automation not found")
+        return
+    connection.send_result(msg["id"], item)
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): "houselore/diary", vol.Optional("day"): str}
+)
+@callback
+def ws_diary(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """One day of the diary, newest first, plus the days that exist."""
+    diary = _diary(hass)
+    if diary is None:
+        connection.send_error(msg["id"], "not_loaded", "Houselore is not set up")
+        return
+    connection.send_result(
+        msg["id"], {"days": diary.days(), "entries": diary.entries(msg.get("day"))}
+    )
+
+
+@websocket_api.websocket_command({vol.Required("type"): "houselore/diary/subscribe"})
+@callback
+def ws_diary_subscribe(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Tell the card when a day changed, so it can fetch it again."""
+
+    @callback
+    def forward(day: str) -> None:
+        connection.send_message(websocket_api.event_message(msg["id"], {"day": day}))
+
+    connection.subscriptions[msg["id"]] = async_dispatcher_connect(
+        hass, SIGNAL_DIARY_UPDATED, forward
+    )
+    connection.send_result(msg["id"])

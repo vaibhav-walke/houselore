@@ -17,7 +17,24 @@
         "data": {
           "days_kept": "Antall dager å ta vare på",
           "merge_window": "Slå sammen gjentakelser av samme ting innen",
-          "duplicate_window": "Hopp over like linjer innen"
+          "duplicate_window": "Hopp over like linjer innen",
+          "log_runs": "Skriv en linje hver gang en automasjon kjører"
+        }
+      }
+    }
+  },
+  "services": {
+    "add_entry": {
+      "name": "Legg til linje i dagboken",
+      "description": "Skriver én linje i Houselore-dagboken.",
+      "fields": {
+        "name": {
+          "name": "Navn",
+          "description": "Hva det gjelder, f.eks. Kontorovn."
+        },
+        "message": {
+          "name": "Melding",
+          "description": "Hva som skjedde, f.eks. satt 17° → 10°."
         }
       }
     }
