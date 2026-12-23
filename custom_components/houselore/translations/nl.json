@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Houselore toevoegen",
+        "description": "Houselore legt het huis uit aan iedereen die er woont: een handleiding op basis van je automatiseringsbeschrijvingen, een leesbaar dagboek en een controle van de instellingen."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Houselore is al toegevoegd."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Dagboekinstellingen",
+        "data": {
+          "days_kept": "Dagen bewaren",
+          "merge_window": "Herhalingen van hetzelfde samenvoegen binnen",
+          "duplicate_window": "Identieke regels overslaan binnen",
+          "log_runs": "Een regel schrijven elke keer dat een automatisering draait",
+          "checker": "Waarschuwingen tonen onder Instellingen → Reparaties (controle)"
+        }
+      }
+    }
+  },
+  "services": {
+    "add_entry": {
+      "name": "Dagboekregel toevoegen",
+      "description": "Schrijft één regel in het Houselore-dagboek.",
+      "fields": {
+        "name": {
+          "name": "Naam",
+          "description": "Waar het over gaat, bijv. Kachel kantoor."
+        },
+        "message": {
+          "name": "Bericht",
+          "description": "Wat er gebeurde, bijv. van 17° → 10° gezet."
+        },
+        "icon": {
+          "name": "Pictogram",
+          "description": "Optioneel; anders gekozen op basis van de woorden."
+        }
+      }
+    }
+  },
+  "issues": {
+    "description_numbers": {
+      "title": "„{name}”: beschrijving is misschien verouderd",
+      "description": "De gezinsbeschrijving van **{name}** noemt **{values}**, maar de instellingen van de automatisering bevatten dat niet. Is de automatisering veranderd, werk dan de beschrijving bij zodat de handleiding klopt.\n\nOpen de automatisering met *Meer informatie*. Deze waarschuwing verdwijnt vanzelf zodra ze overeenkomen."
+    },
+    "description_admin_words": {
+      "title": "„{name}”: technische woorden in de gezinsbeschrijving",
+      "description": "Het deel van de beschrijving van **{name}** dat het gezin ziet, bevat **{words}**. Schrijf het in gewone woorden, of zet technische notities onder een regel met alleen `---`; dat deel toont Houselore nooit."
+    },
+    "missing_entities": {
+      "title": "„{name}” gebruikt iets dat niet meer bestaat",
+      "description": "**{name}** staat aan en staat in de handleiding, maar gebruikt **{entities}**, dat Home Assistant niet meer heeft. Het doet misschien niet wat de handleiding zegt.\n\nGebruikelijke oplossingen (open het met *Meer informatie*):\n- het apparaat is vervangen of hernoemd: kies het nieuwe in die stappen;\n- het apparaat is voorgoed weg: verwijder die stappen, of zet de automatisering uit;\n- het hoort niet in de handleiding: verwijder het label.\n\nDeze waarschuwing verdwijnt vanzelf zodra er niets meer ontbreekt."
+    },
+    "unnamed_steps": {
+      "title": "„{name}”: {count} stap(pen) niet uit te leggen",
+      "description": "Houselore kan {count} stap(pen) van **{name}** niet in gewone woorden zeggen (meestal templates), dus de handleiding toont daar „een eigen regel” of „doet iets anders”. Geef die stappen in de automatiseringseditor een naam (⋮ → Hernoemen), dan toont Houselore die naam."
+    },
+    "missing_entities_off": {
+      "title": "„{name}” (uitgeschakeld) gebruikt iets dat niet meer bestaat",
+      "description": "**{name}** staat uit, dus er gaat nu niets mis, maar het gebruikt **{entities}**, dat Home Assistant niet meer heeft. Herstel die stappen voordat je het weer aanzet, of verwijder het label als het niet in de handleiding hoort."
+    }
+  }
+}

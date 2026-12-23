@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Añadir Houselore",
+        "description": "Houselore explica la casa a todos los que viven en ella: un manual hecho con las descripciones de tus automatizaciones, un diario fácil de leer y una comprobación de la configuración."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Houselore ya está añadido."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ajustes del diario",
+        "data": {
+          "days_kept": "Días que se guardan",
+          "merge_window": "Juntar repeticiones de lo mismo dentro de",
+          "duplicate_window": "Omitir líneas idénticas dentro de",
+          "log_runs": "Escribir una línea cada vez que se ejecuta una automatización",
+          "checker": "Mostrar avisos en Ajustes → Reparaciones (comprobación)"
+        }
+      }
+    }
+  },
+  "services": {
+    "add_entry": {
+      "name": "Añadir línea al diario",
+      "description": "Escribe una línea en el diario de Houselore.",
+      "fields": {
+        "name": {
+          "name": "Nombre",
+          "description": "De qué se trata, p. ej. Radiador del despacho."
+        },
+        "message": {
+          "name": "Mensaje",
+          "description": "Qué pasó, p. ej. puesto de 17° → 10°."
+        },
+        "icon": {
+          "name": "Icono",
+          "description": "Opcional; si falta se elige según las palabras."
+        }
+      }
+    }
+  },
+  "issues": {
+    "description_numbers": {
+      "title": "«{name}»: puede que la descripción esté desactualizada",
+      "description": "La descripción familiar de **{name}** menciona **{values}**, pero la configuración de la automatización no lo contiene. Si la automatización ha cambiado, actualiza la descripción para que el manual siga siendo correcto.\n\nAbre la automatización con *Más información*. Este aviso desaparece solo cuando coincidan."
+    },
+    "description_admin_words": {
+      "title": "«{name}»: palabras técnicas en la descripción familiar",
+      "description": "La parte de la descripción de **{name}** que ve la familia contiene **{words}**. Escríbela con palabras de todos los días, o mueve las notas técnicas debajo de una línea con solo `---`; Houselore nunca muestra esa parte."
+    },
+    "missing_entities": {
+      "title": "«{name}» usa algo que ya no existe",
+      "description": "**{name}** está activada y aparece en el manual, pero usa **{entities}**, que Home Assistant ya no tiene. Puede que no haga lo que dice el manual.\n\nSoluciones habituales (ábrela con *Más información*):\n- el dispositivo se cambió o se renombró: elige el nuevo en esos pasos;\n- el dispositivo ya no está: quita esos pasos, o desactiva la automatización;\n- no debería estar en el manual: quítale la etiqueta.\n\nEste aviso desaparece solo cuando ya no falte nada."
+    },
+    "unnamed_steps": {
+      "title": "«{name}»: {count} paso(s) no se pueden explicar",
+      "description": "Houselore no puede explicar con palabras sencillas {count} paso(s) de **{name}** (normalmente plantillas), así que el manual muestra «una regla propia» o «hace otra cosa» ahí. En el editor de automatizaciones, ponles un nombre a esos pasos (⋮ → Renombrar) y Houselore mostrará ese nombre."
+    },
+    "missing_entities_off": {
+      "title": "«{name}» (desactivada) usa algo que ya no existe",
+      "description": "**{name}** está desactivada, así que ahora no falla nada, pero usa **{entities}**, que Home Assistant ya no tiene. Corrige esos pasos antes de volver a activarla, o quítale la etiqueta si no debe estar en el manual."
+    }
+  }
+}

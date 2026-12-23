@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tilføj Houselore",
+        "description": "Houselore forklarer huset for alle, der bor i det: en manual bygget af dine automatiseringsbeskrivelser, en letlæst dagbog og et tjek af opsætningen."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Houselore er allerede tilføjet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Dagbogsindstillinger",
+        "data": {
+          "days_kept": "Antal dage, der gemmes",
+          "merge_window": "Saml gentagelser af det samme inden for",
+          "duplicate_window": "Spring ens linjer over inden for",
+          "log_runs": "Skriv en linje, hver gang en automatisering kører",
+          "checker": "Vis advarsler under Indstillinger → Reparationer (tjek)"
+        }
+      }
+    }
+  },
+  "services": {
+    "add_entry": {
+      "name": "Tilføj dagbogslinje",
+      "description": "Skriver én linje i Houselores dagbog.",
+      "fields": {
+        "name": {
+          "name": "Navn",
+          "description": "Hvad det drejer sig om, f.eks. Kontorradiator."
+        },
+        "message": {
+          "name": "Besked",
+          "description": "Hvad der skete, f.eks. sat 17° → 10°."
+        },
+        "icon": {
+          "name": "Ikon",
+          "description": "Valgfri; vælges ud fra ordene, hvis den udelades."
+        }
+      }
+    }
+  },
+  "issues": {
+    "description_numbers": {
+      "title": "“{name}”: beskrivelsen er måske forældet",
+      "description": "Familiebeskrivelsen af **{name}** nævner **{values}**, men automatiseringens opsætning indeholder ikke det. Hvis automatiseringen er ændret, så opdater beskrivelsen, så manualen passer.\n\nÅbn automatiseringen med *Læs mere*. Advarslen forsvinder af sig selv, når de stemmer overens."
+    },
+    "description_admin_words": {
+      "title": "“{name}”: tekniske ord i familiebeskrivelsen",
+      "description": "Den del af beskrivelsen af **{name}**, som familien ser, indeholder **{words}**. Skriv den med hverdagsord, eller flyt tekniske noter ned under en linje med kun `---`; Houselore viser aldrig den del."
+    },
+    "missing_entities": {
+      "title": "“{name}” bruger noget, der ikke findes længere",
+      "description": "**{name}** er slået til og står i manualen, men bruger **{entities}**, som Home Assistant ikke har længere. Den gør måske ikke det, manualen siger.\n\nTypiske løsninger (åbn den med *Læs mere*):\n- enheden er udskiftet eller omdøbt: vælg den nye i de trin;\n- enheden er væk for altid: fjern de trin, eller slå automatiseringen fra;\n- den skal ikke stå i manualen: fjern dens etiket.\n\nAdvarslen forsvinder af sig selv, når intet mangler længere."
+    },
+    "unnamed_steps": {
+      "title": "“{name}”: {count} trin kan ikke forklares",
+      "description": "Houselore kan ikke beskrive {count} trin i **{name}** med almindelige ord (som regel skabeloner), så manualen viser “en egen regel” eller “gør noget andet” der. Giv de trin et navn i automatiseringseditoren (⋮ → Omdøb), så viser Houselore det navn i stedet."
+    },
+    "missing_entities_off": {
+      "title": "“{name}” (slået fra) bruger noget, der ikke findes længere",
+      "description": "**{name}** er slået fra, så intet går galt lige nu, men den bruger **{entities}**, som Home Assistant ikke har længere. Ret de trin, før du slår den til igen, eller fjern dens etiket, hvis den ikke skal stå i manualen."
+    }
+  }
+}

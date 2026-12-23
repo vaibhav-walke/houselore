@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 (not released yet)
+
+**Six new languages:** Swedish, Danish, German, Dutch, French and Spanish, on the cards, in the explained manual, in the diary icons, on the setup screens and in the Repairs warnings. Houselore follows each person's Home Assistant language (sv-SE, de-CH, … use the base language) and falls back to English. The new languages wait for a native speaker's check.
+
+**One file per language.** Every text has moved out of the code into JSON files, so a new language or a fix needs no programming: see [TRANSLATING.md](TRANSLATING.md). Any key a file lacks shows in English. The tests check that every file has the same keys and placeholders as English.
+
 ## 0.4.0 — Chapter One
 
 **The checker.** Houselore now looks after the manual's quality and warns under **Settings → Repairs** (English and Norwegian), for every automation that has a label:

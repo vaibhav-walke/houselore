@@ -1,3 +1,4 @@
+import json from "@rollup/plugin-json";
 import resolve from "@rollup/plugin-node-resolve";
 import terser from "@rollup/plugin-terser";
 import typescript from "@rollup/plugin-typescript";
@@ -9,5 +10,5 @@ export default {
     format: "es",
     sourcemap: false,
   },
-  plugins: [resolve(), typescript(), terser({ format: { comments: false } })],
+  plugins: [json(), resolve(), typescript(), terser({ format: { comments: false } })],
 };

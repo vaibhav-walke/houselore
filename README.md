@@ -114,7 +114,6 @@ For every automation with a label, Houselore checks:
 | v0.2 | Tap a diary line for why; icons; "last did" in the manual; `---` for admin notes; visual editors |
 | v0.3 | Explanations from the real setup (When / Only if / Then), English and Norwegian |
 | v0.4 | Checker in Repairs: out-of-date descriptions, technical words, missing entities, unnamed steps |
-| v0.5 | One file per language; Swedish, Danish, German, Dutch, French and Spanish |
 | later | Checker: dashboard style rules; a card listing the warnings |
 
 ## Languages
@@ -123,9 +122,11 @@ For every automation with a label, Houselore checks:
 | --- | --- |
 | English | ✅ |
 | Norwegian (bokmål) | ✅ |
-| Swedish, Danish, German, Dutch, French, Spanish | Coming in 0.5 |
+| Swedish, Danish, German, Dutch, French, Spanish | ✅ new in 0.5, waiting for a native speaker's check |
 
-State words such as "open", "detected" or "unlocked" already come from Home Assistant itself, in every language it supports. In 0.5 all of Houselore's own texts move into one file per language, so a new language is a single file and no programming. **Native speakers are very welcome** to review or add a language: open an issue or a pull request.
+Houselore follows each person's own Home Assistant language; anything else gets English. State words such as "open", "detected" or "unlocked" come from Home Assistant itself, in every language it supports.
+
+Each language is three small JSON files and no programming: the sentences the manual is built from, the card texts and the setup screens. Anything missing falls back to English. **Native speakers are very welcome** to review a language or add one; [TRANSLATING.md](TRANSLATING.md) shows how.
 
 ## Development
 

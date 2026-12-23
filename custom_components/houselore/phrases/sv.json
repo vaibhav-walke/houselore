@@ -1,0 +1,231 @@
+{
+  "at": "kl. {time}",
+  "every_day_at": "varje dag kl. {time}",
+  "on_days": "på {days}",
+  "every_n_min": "var {n}:e minut",
+  "every_n_h": "var {n}:e timme",
+  "every_min": "varje minut",
+  "every_h": "varje timme",
+  "at_time_in": "vid tiden som är inställd i {name}",
+  "changes_to": "{name} blir {state}",
+  "changes_from_to": "{name} går från {old} till {state}",
+  "changes": "{name} ändras",
+  "for": "{what} i {dur}",
+  "above": "{name} går över {value}",
+  "below": "{name} går under {value}",
+  "between_v": "{name} är mellan {low} och {high}",
+  "sun": "vid {event}",
+  "sun_offset": "{dur} {rel} {event}",
+  "before": "före",
+  "after": "efter",
+  "sunrise": "soluppgång",
+  "sunset": "solnedgång",
+  "zone_enter": "{who} kommer till {zone}",
+  "zone_leave": "{who} lämnar {zone}",
+  "ha_start": "Home Assistant startar",
+  "ha_stop": "Home Assistant stängs av",
+  "event": "händelsen ”{event}” inträffar",
+  "ev_button": "någon trycker på en knapp i ett telefonmeddelande",
+  "ev_cleared": "ett telefonmeddelande sveps bort",
+  "ev_received": "ett telefonmeddelande kommer fram",
+  "ev_tag": "en NFC-tagg skannas",
+  "ev_ha_start": "Home Assistant startar",
+  "ev_ios_action": "någon kör en åtgärd på sin iPhone",
+  "ev_zha": "en Zigbee-knapp trycks in",
+  "ev_reload": "automationerna laddas om",
+  "say": "någon säger ”{text}”",
+  "custom_rule": "en egen regel blir sann",
+  "other_trigger": "något annat händer",
+  "is": "{name} är {state}",
+  "is_not": "{name} är inte {state}",
+  "case": "{cond}: {then}",
+  "is_above": "{name} är över {value}",
+  "is_below": "{name} är under {value}",
+  "time_between": "mellan {after} och {before}",
+  "time_after": "efter {after}",
+  "time_before": "före {before}",
+  "custom_cond": "en egen regel är sann",
+  "any_of": "något av detta: {items}",
+  "not": "inte: {items}",
+  "dark": "det är mörkt",
+  "light": "det är ljust",
+  "in_zone": "{who} är vid {zone}",
+  "turn_on": "slår på {names}",
+  "turn_off": "stänger av {names}",
+  "toggle": "växlar {names}",
+  "open": "öppnar {names}",
+  "close": "stänger {names}",
+  "stop_cover": "stoppar {names}",
+  "lock": "låser {names}",
+  "unlock": "låser upp {names}",
+  "set_temp": "ställer {names} på {temp}°",
+  "set_value": "ställer {names} på {value}",
+  "select": "ställer {names} på ”{value}”",
+  "press": "trycker på {names}",
+  "scene": "sätter scenen {names}",
+  "run": "kör ”{names}”",
+  "message": "skickar ett meddelande till {who}",
+  "message_phone": "en telefon",
+  "diary": "skriver i dagboken",
+  "notice": "visar ett meddelande i Home Assistant",
+  "speak": "spelar eller säger något på {names}",
+  "vacuum_start": "startar {names}",
+  "vacuum_home": "skickar {names} tillbaka till laddstationen",
+  "reload": "laddar om {names}",
+  "fire_event": "skickar signalen ”{event}”",
+  "wait": "väntar {dur}",
+  "wait_until": "väntar tills {what}",
+  "wait_until_max": "väntar upp till {dur} tills {what}",
+  "pt_event": "{names} {verb}",
+  "pt_for": "{names} har varit {state} i {dur}",
+  "pt_opened": [
+    "öppnas",
+    "öppen"
+  ],
+  "pt_closed": [
+    "stängs",
+    "stängd"
+  ],
+  "pt_turned_on": [
+    "slås på",
+    "på"
+  ],
+  "pt_turned_off": [
+    "stängs av",
+    "av"
+  ],
+  "pt_locked": [
+    "låses",
+    "låst"
+  ],
+  "pt_unlocked": [
+    "låses upp",
+    "olåst"
+  ],
+  "pt_detected": [
+    "upptäcker något",
+    "aktiv"
+  ],
+  "pt_cleared": [
+    "blir fri",
+    "fri"
+  ],
+  "if_then": "om {cond}: {then}",
+  "if_then_else": "om {cond}: {then}; annars {otherwise}",
+  "choose": "beroende på läget: {items}",
+  "otherwise": "annars {then}",
+  "repeat": "upprepar: {items}",
+  "stop": "slutar",
+  "only_continues": "fortsätter bara om {cond}",
+  "do_other": "gör något annat",
+  "the_chosen": "den valda enheten",
+  "and": "och",
+  "or": "eller",
+  "n_more": "{first} och {n} till",
+  "after_trigger": "efter ”{what}”",
+  "sec": [
+    "sekund",
+    "sekunder"
+  ],
+  "min": [
+    "minut",
+    "minuter"
+  ],
+  "hour": [
+    "timme",
+    "timmar"
+  ],
+  "day": [
+    "dag",
+    "dagar"
+  ],
+  "days": [
+    "mån",
+    "tis",
+    "ons",
+    "tor",
+    "fre",
+    "lör",
+    "sön"
+  ],
+  "weekdays": "på vardagar",
+  "weekend": "på helgen",
+  "icon_words": {
+    "mdi:radiator": [
+      "element",
+      "värme",
+      "radiator"
+    ],
+    "mdi:garage": [
+      "garage"
+    ],
+    "mdi:lock": [
+      "lås"
+    ],
+    "mdi:door": [
+      "dörr"
+    ],
+    "mdi:window-closed-variant": [
+      "fönster"
+    ],
+    "mdi:stairs": [
+      "trapp"
+    ],
+    "mdi:lightbulb": [
+      "lampa",
+      "ljus",
+      "belysning"
+    ],
+    "mdi:airplane": [
+      "semester"
+    ],
+    "mdi:washing-machine": [
+      "tvätt",
+      "tork"
+    ],
+    "mdi:car-electric": [
+      "\\bbil\\b",
+      "laddning",
+      "laddare"
+    ],
+    "mdi:robot-vacuum": [
+      "dammsug"
+    ],
+    "mdi:robot-mower": [
+      "gräs",
+      "klipp"
+    ],
+    "mdi:cctv": [
+      "kamera"
+    ],
+    "mdi:smoke-detector": [
+      "rök",
+      "brand"
+    ],
+    "mdi:water-alert": [
+      "läck",
+      "vatten"
+    ],
+    "mdi:air-filter": [
+      "luft"
+    ],
+    "mdi:flash": [
+      "ström",
+      "\\bel\\b"
+    ],
+    "mdi:tablet": [
+      "skärm",
+      "surfplatta"
+    ],
+    "mdi:weather-night": [
+      "god natt",
+      "natt"
+    ],
+    "mdi:update": [
+      "uppdater"
+    ],
+    "mdi:cloud-check": [
+      "säkerhetskopi"
+    ]
+  }
+}

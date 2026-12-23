@@ -1,0 +1,223 @@
+{
+  "at": "kl. {time}",
+  "every_day_at": "hver dag kl. {time}",
+  "on_days": "på {days}",
+  "every_n_min": "hvert {n}. minutt",
+  "every_n_h": "hver {n}. time",
+  "every_min": "hvert minutt",
+  "every_h": "hver time",
+  "at_time_in": "på tiden satt i {name}",
+  "changes_to": "{name} blir {state}",
+  "changes_from_to": "{name} går fra {old} til {state}",
+  "changes": "{name} endrer seg",
+  "for": "{what} i {dur}",
+  "above": "{name} går over {value}",
+  "below": "{name} går under {value}",
+  "between_v": "{name} er mellom {low} og {high}",
+  "sun": "ved {event}",
+  "sun_offset": "{dur} {rel} {event}",
+  "before": "før",
+  "after": "etter",
+  "sunrise": "soloppgang",
+  "sunset": "solnedgang",
+  "zone_enter": "{who} kommer til {zone}",
+  "zone_leave": "{who} forlater {zone}",
+  "ha_start": "Home Assistant starter",
+  "ha_stop": "Home Assistant slås av",
+  "event": "hendelsen «{event}» skjer",
+  "ev_button": "noen trykker på en knapp i en telefonmelding",
+  "ev_cleared": "en telefonmelding blir sveipet bort",
+  "ev_received": "en telefonmelding kommer fram",
+  "ev_tag": "en NFC-brikke blir skannet",
+  "ev_ha_start": "Home Assistant starter",
+  "ev_ios_action": "noen kjører en handling på iPhonen sin",
+  "ev_zha": "en Zigbee-knapp blir trykket",
+  "ev_reload": "automasjonene lastes inn på nytt",
+  "say": "noen sier «{text}»",
+  "custom_rule": "en egen regel blir sann",
+  "other_trigger": "noe annet skjer",
+  "is": "{name} er {state}",
+  "is_not": "{name} er ikke {state}",
+  "case": "{cond}: {then}",
+  "is_above": "{name} er over {value}",
+  "is_below": "{name} er under {value}",
+  "time_between": "mellom {after} og {before}",
+  "time_after": "etter {after}",
+  "time_before": "før {before}",
+  "custom_cond": "en egen regel er sann",
+  "any_of": "ett av disse: {items}",
+  "not": "ikke: {items}",
+  "dark": "det er mørkt",
+  "light": "det er lyst",
+  "in_zone": "{who} er i {zone}",
+  "turn_on": "slår på {names}",
+  "turn_off": "slår av {names}",
+  "toggle": "veksler {names}",
+  "open": "åpner {names}",
+  "close": "lukker {names}",
+  "stop_cover": "stopper {names}",
+  "lock": "låser {names}",
+  "unlock": "låser opp {names}",
+  "set_temp": "setter {names} til {temp}°",
+  "set_value": "setter {names} til {value}",
+  "select": "setter {names} til «{value}»",
+  "press": "trykker på {names}",
+  "scene": "bruker scenen {names}",
+  "run": "kjører «{names}»",
+  "message": "sender en melding til {who}",
+  "message_phone": "en telefon",
+  "diary": "skriver i dagboken",
+  "notice": "viser en melding i Home Assistant",
+  "speak": "spiller av eller sier noe på {names}",
+  "vacuum_start": "starter {names}",
+  "vacuum_home": "sender {names} tilbake til laderen",
+  "reload": "laster inn {names} på nytt",
+  "fire_event": "sender signalet «{event}»",
+  "wait": "venter {dur}",
+  "wait_until": "venter til {what}",
+  "wait_until_max": "venter opptil {dur} til {what}",
+  "pt_event": "{names} {verb}",
+  "pt_for": "{names} har vært {state} i {dur}",
+  "pt_opened": [
+    "åpnes",
+    "åpen"
+  ],
+  "pt_closed": [
+    "lukkes",
+    "lukket"
+  ],
+  "pt_turned_on": [
+    "slås på",
+    "på"
+  ],
+  "pt_turned_off": [
+    "slås av",
+    "av"
+  ],
+  "pt_locked": [
+    "låses",
+    "låst"
+  ],
+  "pt_unlocked": [
+    "låses opp",
+    "ulåst"
+  ],
+  "pt_detected": [
+    "oppdager noe",
+    "aktiv"
+  ],
+  "pt_cleared": [
+    "blir klar",
+    "klar"
+  ],
+  "if_then": "hvis {cond}: {then}",
+  "if_then_else": "hvis {cond}: {then}; ellers {otherwise}",
+  "choose": "avhengig av situasjonen: {items}",
+  "otherwise": "ellers {then}",
+  "repeat": "gjentar: {items}",
+  "stop": "stopper",
+  "only_continues": "fortsetter bare hvis {cond}",
+  "do_other": "gjør noe annet",
+  "the_chosen": "den valgte enheten",
+  "and": "og",
+  "or": "eller",
+  "n_more": "{first} og {n} til",
+  "after_trigger": "etter «{what}»",
+  "sec": [
+    "sekund",
+    "sekunder"
+  ],
+  "min": [
+    "minutt",
+    "minutter"
+  ],
+  "hour": [
+    "time",
+    "timer"
+  ],
+  "day": [
+    "dag",
+    "dager"
+  ],
+  "days": [
+    "man",
+    "tir",
+    "ons",
+    "tor",
+    "fre",
+    "lør",
+    "søn"
+  ],
+  "weekdays": "på hverdager",
+  "weekend": "i helgen",
+  "icon_words": {
+    "mdi:radiator": [
+      "ovn",
+      "varme"
+    ],
+    "mdi:garage": [
+      "garasje"
+    ],
+    "mdi:lock": [
+      "lås"
+    ],
+    "mdi:door": [
+      "dør"
+    ],
+    "mdi:window-closed-variant": [
+      "vindu"
+    ],
+    "mdi:stairs": [
+      "trapp"
+    ],
+    "mdi:lightbulb": [
+      "lys",
+      "lampe"
+    ],
+    "mdi:airplane": [
+      "ferie"
+    ],
+    "mdi:washing-machine": [
+      "vask",
+      "tørk"
+    ],
+    "mdi:car-electric": [
+      "\\bbil\\b",
+      "lading",
+      "lader"
+    ],
+    "mdi:robot-vacuum": [
+      "støvsug"
+    ],
+    "mdi:robot-mower": [
+      "gress",
+      "klipp"
+    ],
+    "mdi:cctv": [
+      "kamera"
+    ],
+    "mdi:smoke-detector": [
+      "røyk",
+      "brann"
+    ],
+    "mdi:water-alert": [
+      "lekk",
+      "vann"
+    ],
+    "mdi:air-filter": [
+      "luft"
+    ],
+    "mdi:flash": [
+      "strøm"
+    ],
+    "mdi:tablet": [
+      "skjerm"
+    ],
+    "mdi:weather-night": [
+      "god natt"
+    ],
+    "mdi:update": [
+      "oppdater"
+    ]
+  }
+}
