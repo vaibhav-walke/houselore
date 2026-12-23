@@ -48,7 +48,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         cause = None
         if call.context.user_id:
             user = await hass.auth.async_get_user(call.context.user_id)
-            cause = {"type": "user", "name": user.name if user else None}
+            if user and not user.system_generated:
+                cause = {"type": "user", "name": user.name}
         diary.async_add(call.data["name"], call.data["message"], cause)
 
     hass.services.async_register(DOMAIN, SERVICE_ADD_ENTRY, handle_add_entry, ADD_ENTRY_SCHEMA)

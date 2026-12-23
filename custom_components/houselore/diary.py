@@ -141,5 +141,6 @@ class Diary:
 
     async def _async_name_user(self, cause: dict[str, Any]) -> None:
         user = await self.hass.auth.async_get_user(cause["user_id"])
-        cause["name"] = user.name if user else None
+        # Built-in accounts (Supervisor, add-ons) are not people.
+        cause["name"] = user.name if user and not user.system_generated else None
         cause.pop("user_id", None)
