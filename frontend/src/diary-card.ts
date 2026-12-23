@@ -105,7 +105,8 @@ export class HouseloreDiaryCard extends LitElement {
     const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
     const days = this._days.includes(todayIso) ? this._days : [todayIso, ...this._days];
     const current = this._day ?? todayIso;
-    return html`<ha-card .header=${this._config.title ?? t(hass, "diary")}>
+    return html`<ha-card>
+      ${this._config.title === "" ? nothing : html`<h2 class="hl-title">${this._config.title ?? t(hass, "diary")}</h2>`}
       ${this._error
         ? html`<p class="muted pad">${this._error}</p>`
         : html`<div class="days" role="tablist">
@@ -141,9 +142,10 @@ export class HouseloreDiaryCard extends LitElement {
   }
 
   static styles = css`
+    .hl-title { font-size: 20px; font-weight: 500; color: var(--primary-text-color); padding: 16px 16px 8px; margin: 0; letter-spacing: 0; }
     .pad { padding: 0 16px 16px; }
     .muted { color: var(--secondary-text-color); margin: 8px 0; }
-    .days { display: flex; gap: 6px; padding: 0 16px 8px; overflow-x: auto; scrollbar-width: none; }
+    .days { display: flex; gap: 6px; padding: 8px 16px 8px; overflow-x: auto; scrollbar-width: none; }
     .day {
       all: unset; cursor: pointer; white-space: nowrap; font-size: 13px;
       padding: 4px 12px; border-radius: 14px; color: var(--secondary-text-color);
@@ -152,9 +154,9 @@ export class HouseloreDiaryCard extends LitElement {
     .day.sel { color: var(--text-primary-color, #fff); background: var(--primary-color); }
     .day:focus-visible { outline: 2px solid var(--primary-color); }
     .list { overflow-y: auto; padding: 0 16px 12px; }
-    .line { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; padding: 6px 0; border-top: 1px solid var(--divider-color); }
+    .line { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; padding: 6px 0; border-top: 1px solid var(--divider-color); }
     .line:first-child { border-top: none; }
-    .time { color: var(--secondary-text-color); font-size: 13px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+    .time { white-space: nowrap; min-width: 40px; color: var(--secondary-text-color); font-size: 13px; font-variant-numeric: tabular-nums; padding-top: 1px; }
     .text { color: var(--primary-text-color); line-height: 1.4; overflow-wrap: anywhere; }
     .name { font-weight: 500; }
     .cause { color: var(--secondary-text-color); font-size: 12px; }

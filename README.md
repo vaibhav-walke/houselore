@@ -26,7 +26,7 @@ Give an automation a **description** written for your family and one or more **l
 
 ```yaml
 type: custom:houselore-manual-card
-title: How the house works      # optional
+title: How the house works      # optional; "" hides the title
 labels: [heating, garage]        # optional: only these labels, in this order
 open: false                      # optional: start with all topics open
 ```
@@ -37,7 +37,7 @@ Automations without a description are left out.
 
 ```yaml
 type: custom:houselore-diary-card
-title: What the house did        # optional
+title: What the house did        # optional; "" hides the title
 max_height: 320px                # optional: scrolls inside this height
 ```
 

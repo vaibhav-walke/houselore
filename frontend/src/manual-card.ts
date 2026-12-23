@@ -85,7 +85,8 @@ export class HouseloreManualCard extends LitElement {
 
   render() {
     const hass = this._hass;
-    return html`<ha-card .header=${this._config.title ?? t(hass, "manual")}>
+    return html`<ha-card>
+      ${this._config.title === "" ? nothing : html`<h2 class="hl-title">${this._config.title ?? t(hass, "manual")}</h2>`}
       <div class="body">
         ${this._error
           ? html`<p class="muted">${this._error}</p>`
@@ -135,7 +136,8 @@ export class HouseloreManualCard extends LitElement {
   }
 
   static styles = css`
-    .body { padding: 0 16px 16px; }
+    .hl-title { font-size: 20px; font-weight: 500; color: var(--primary-text-color); padding: 16px 16px 8px; margin: 0; letter-spacing: 0; }
+    .body { padding: 0 16px 12px; }
     .muted { color: var(--secondary-text-color); margin: 4px 0 8px; }
     .topic { border-top: 1px solid var(--divider-color); }
     .topic:first-child { border-top: none; }

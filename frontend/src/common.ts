@@ -5,7 +5,7 @@ export interface Hass {
   connection: {
     subscribeMessage<T>(cb: (msg: T) => void, msg: Record<string, unknown>): Promise<() => void>;
   };
-  locale?: { language?: string };
+  locale?: { language?: string; time_format?: "12" | "24" | "language" | "system" };
   language?: string;
 }
 
@@ -53,8 +53,20 @@ export const t = (hass: Hass | undefined, key: TextKey): string => TEXT[lang(has
 
 const locale = (hass?: Hass) => (lang(hass) === "nb" ? "nb-NO" : hass?.locale?.language || "en");
 
-export const clock = (hass: Hass | undefined, when: string | number | Date): string =>
-  new Date(when).toLocaleTimeString(locale(hass), { hour: "2-digit", minute: "2-digit" });
+/** Follows the user's Home Assistant time format (12/24 h), not the browser's. */
+const hour12 = (hass?: Hass): boolean | undefined => {
+  const f = hass?.locale?.time_format;
+  if (f === "24") return false;
+  if (f === "12") return true;
+  if (f === "system") return undefined;
+  return undefined;
+};
+
+export const clock = (hass: Hass | undefined, when: string | number | Date): string => {
+  const h12 = hass?.locale?.time_format === "system" ? undefined : hour12(hass);
+  const loc = hass?.locale?.time_format === "system" ? undefined : locale(hass);
+  return new Date(when).toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit", hour12: h12 });
+};
 
 /** "20:00" today, "Yesterday 20:00", or "Mon 20:00" within a week, else a date. */
 export const when = (hass: Hass | undefined, iso: string | null | undefined): string => {
