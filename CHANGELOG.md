@@ -4,6 +4,8 @@
 
 **Six new languages:** Swedish, Danish, German, Dutch, French and Spanish, on the cards, in the explained manual, in the diary icons, on the setup screens and in the Repairs warnings. Houselore follows each person's Home Assistant language (sv-SE, de-CH, … use the base language) and falls back to English. The new languages wait for a native speaker's check.
 
+**Its own icon.** Houselore now shows its icon (a house that talks) in Settings → Devices & services and in HACS, instead of a placeholder (Home Assistant 2026.3 or newer).
+
 **Download diagnostics.** Settings → Devices & services → Houselore → ⋮ → *Download diagnostics* gives one file for bug reports: versions, settings and counts, never names, descriptions or diary text.
 
 **"By" names people only.** A diary line shows who did it only when that Home Assistant user belongs to a person (Settings → People). Lines from tool and add-on accounts, such as Supervisor, no longer show "by Supervisor".

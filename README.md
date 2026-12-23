@@ -1,3 +1,5 @@
+<img src="docs/images/houselore-icon.svg" alt="" width="96" align="right">
+
 # Houselore
 
 [![Release](https://img.shields.io/github/v/release/vaibhav-walke/houselore)](https://github.com/vaibhav-walke/houselore/releases)
