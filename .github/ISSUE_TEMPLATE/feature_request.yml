@@ -1,0 +1,11 @@
+name: Idea or feature request
+description: Something Houselore could do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Houselore to do?
+      description: Tell us who in the house it helps and how.
+    validations:
+      required: true
