@@ -147,3 +147,28 @@ async def test_checker_flags_out_of_date_description(hass: HomeAssistant) -> Non
     assert issue.translation_placeholders["values"] == "7"
     assert issue.translation_placeholders["name"] == "Stale"
     assert issue.learn_more_url == "/config/automation/edit/stale"
+
+
+async def test_missing_entity_warning_is_calmer_when_switched_off(hass: HomeAssistant) -> None:
+    from homeassistant.helpers import issue_registry as ir
+
+    broken = dict(AUTOMATION, id="broken", alias="Broken", description="Turns on the lamp.",
+                  actions=[{"action": "light.turn_on", "target": {"entity_id": "light.gone"}}])
+    assert await async_setup_component(hass, "automation", {"automation": [broken]})
+    entry = MockConfigEntry(domain=DOMAIN, title="Houselore", data={})
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    label = lr.async_get(hass).async_create("Lights")
+    er.async_get(hass).async_update_entity("automation.broken", labels={label.label_id})
+    checker = hass.data[DOMAIN]["checker"]
+
+    await checker.async_run()
+    issue = ir.async_get(hass).async_get_issue(DOMAIN, "missing_entities.broken")
+    assert issue.translation_key == "missing_entities"
+    assert issue.translation_placeholders["entities"] == "light.gone"
+
+    await hass.services.async_call("automation", "turn_off", {"entity_id": "automation.broken"}, blocking=True)
+    await checker.async_run()
+    issue = ir.async_get(hass).async_get_issue(DOMAIN, "missing_entities.broken")
+    assert issue.translation_key == "missing_entities_off"

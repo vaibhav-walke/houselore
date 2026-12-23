@@ -55,11 +55,15 @@
     },
     "missing_entities": {
       "title": "«{name}» bruker noe som ikke finnes lenger",
-      "description": "**{name}** er med i bruksanvisningen, men bruker **{entities}**, som Home Assistant ikke har lenger. Automasjonen virker kanskje ikke slik bruksanvisningen sier. Rett opp eller fjern de stegene."
+      "description": "**{name}** er slått på og med i bruksanvisningen, men bruker **{entities}**, som Home Assistant ikke har lenger. Den gjør kanskje ikke det bruksanvisningen sier.\n\nVanlige løsninger (åpne den med *Les mer*):\n- enheten er byttet ut eller har fått nytt navn: velg den nye i de stegene;\n- enheten er borte for godt: fjern stegene, eller slå automasjonen av;\n- den skal ikke være i bruksanvisningen: fjern etiketten.\n\nVarselet forsvinner av seg selv når ingenting mangler lenger."
     },
     "unnamed_steps": {
       "title": "«{name}»: {count} steg kan ikke forklares",
       "description": "Houselore kan ikke forklare {count} steg i **{name}** med vanlige ord (som regel maler), så bruksanvisningen viser «en egen regel» eller «gjør noe annet» der. Gi stegene et navn i automasjonsredigeringen (⋮ → Gi nytt navn), så viser Houselore navnet i stedet."
+    },
+    "missing_entities_off": {
+      "title": "«{name}» (slått av) bruker noe som ikke finnes lenger",
+      "description": "**{name}** er slått av, så ingenting går galt nå, men den bruker **{entities}**, som Home Assistant ikke har lenger. Rett opp de stegene før du slår den på igjen, eller fjern etiketten hvis den ikke skal være i bruksanvisningen."
     }
   }
 }

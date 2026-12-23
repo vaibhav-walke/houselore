@@ -55,11 +55,15 @@
     },
     "missing_entities": {
       "title": "“{name}” uses something that no longer exists",
-      "description": "**{name}** is in the manual but uses **{entities}**, which Home Assistant doesn't have any more. The automation may not work as the manual says. Fix or remove those steps."
+      "description": "**{name}** is switched on and in the manual, but uses **{entities}**, which Home Assistant doesn't have any more. It may not do what the manual says.\n\nUsual fixes (open it with *Learn more*):\n- the device was replaced or renamed: pick the new one in those steps;\n- the device is gone for good: remove those steps, or switch the automation off;\n- it shouldn't be in the manual: remove its label.\n\nThis warning goes away by itself once nothing missing is left."
     },
     "unnamed_steps": {
       "title": "“{name}”: {count} step(s) can't be explained",
       "description": "Houselore can't put {count} step(s) of **{name}** in plain words (usually templates), so the manual shows “a custom rule” or “does something else” there. In the automation editor, give those steps a name (⋮ → Rename) and Houselore shows that name instead."
+    },
+    "missing_entities_off": {
+      "title": "“{name}” (switched off) uses something that no longer exists",
+      "description": "**{name}** is switched off, so nothing goes wrong right now, but it uses **{entities}**, which Home Assistant doesn't have any more. Fix those steps before you switch it on again, or remove its label if it shouldn't be in the manual."
     }
   }
 }

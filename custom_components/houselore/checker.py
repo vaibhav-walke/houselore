@@ -72,10 +72,14 @@ class Checker:
             state = hass.states.get(entry.entity_id)
             name = state.attributes.get("friendly_name", entry.entity_id) if state else entry.entity_id
             found = run_checks(config, family_text(config.get("description") or ""), exists, lookup, ALL_RULES)
+            is_on = state is not None and state.state == "on"
             for rule, placeholders in found.items():
                 issue_id = f"{rule}.{entry.entity_id.split('.', 1)[1]}"
+                # A switched-off automation can't misbehave: same warning, calmer text.
+                key = f"{rule}_off" if rule == "missing_entities" and not is_on else rule
                 findings[issue_id] = {
                     "rule": rule,
+                    "translation_key": key,
                     "entity_id": entry.entity_id,
                     "config_id": config.get("id"),
                     "placeholders": {"name": name, **placeholders},
@@ -93,7 +97,7 @@ class Checker:
                 is_fixable=False,
                 is_persistent=False,
                 severity=ir.IssueSeverity.WARNING,
-                translation_key=item["rule"],
+                translation_key=item["translation_key"],
                 translation_placeholders=item["placeholders"],
                 learn_more_url=f"/config/automation/edit/{config_id}" if config_id else None,
             )

@@ -6,10 +6,10 @@
 
 - **Description may be out of date:** the family description mentions a number or time the setup doesn't contain ("says 7° but the setup sets 10°"). Durations match in any unit, and dates in descriptions are ignored.
 - **Technical words in the family description:** entity ids or template code above the `---` line.
-- **Uses something that no longer exists:** a step points at an entity Home Assistant no longer has.
+- **Uses something that no longer exists:** a step points at an entity Home Assistant no longer has. The warning lists the usual fixes, and is calmer when the automation is switched off.
 - **Steps that can't be explained:** template steps without a name, with a hint to name them.
 
-Warnings open the automation with *Learn more*, disappear by themselves once fixed, and are checked at start-up, after automations are reloaded or relabelled, and every 6 hours. Turn the checker off under Houselore → Configure.
+Warnings open the automation with *Learn more*, disappear by themselves once fixed, and are checked at start-up, after automations are reloaded or relabelled, and every 6 hours. Turn the checker off under Houselore → Configure. It only checks what the family sees; for house-wide clean-up, Houselore points to [Spook](https://github.com/frenck/spook).
 
 ## 0.3.3
 

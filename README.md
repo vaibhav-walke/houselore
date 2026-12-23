@@ -102,7 +102,9 @@ For every automation with a label, Houselore checks:
 | Uses something that no longer exists | A step points at an entity Home Assistant no longer has |
 | Steps can't be explained | Template steps without a name (⋮ → Rename in the editor) |
 
-*Learn more* opens the automation. Warnings disappear by themselves once fixed. Checks run at start-up, after automations are reloaded or relabelled, and every 6 hours.
+*Learn more* opens the automation, and each warning says how to fix it. A missing device in an automation that is switched off gets a calmer warning (nothing goes wrong until it's switched on again). Warnings disappear by themselves once fixed. Checks run at start-up, after automations are reloaded or relabelled, and every 6 hours.
+
+**What the checker is not:** a clean-up tool for the whole house. It only checks the automations your family sees in the manual (the ones with a label) and asks one question: *can the family trust what the manual says?* For house-wide clean-up (unknown entities in every automation, script and dashboard, unused helpers and so on), use [Spook](https://github.com/frenck/spook). The two work well together. Spook also reports missing entities in every automation, so for a labelled one you may see that warning from both; the description and naming warnings are Houselore's own.
 
 ## Roadmap
 
