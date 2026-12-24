@@ -177,6 +177,8 @@ Deleting the integration also deletes the diary's saved days.
 | v0.2 | Tap a diary line for why; icons; "last did" in the manual; `---` for admin notes; visual editors |
 | v0.3 | Explanations from the real setup (When / Only if / Then), English and Norwegian |
 | v0.4 | Checker in Repairs: out-of-date descriptions, technical words, missing entities, unnamed steps |
+| v0.5 | 8 languages, own icon, diagnostics |
+| v0.6 (planned) | Scripts in the manual; "for 10 minutes" from template durations; clearer numeric triggers; full trigger lists. See [ROADMAP.md](ROADMAP.md) |
 | later | Checker: dashboard style rules; a card listing the warnings |
 
 ## Languages
