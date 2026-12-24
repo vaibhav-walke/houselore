@@ -20,7 +20,8 @@ Both cards work for **every user, admin or not**.
 
 **What everyone in the house can see:** the cards show automation names, descriptions, the devices they use (by name) and times. Home Assistant has no per-person permissions, so signed-in users can already see all of this elsewhere in Home Assistant; Houselore just puts it in plain words. It never sends an automation's raw configuration to the browser, and keep private notes below `---` in a description.
 
-<img src="docs/images/houselore-manual.png" alt="The Houselore manual card: topics Garage, Laundry and Safety, each automation with a plain-words description and What it actually does" width="420">
+<img src="docs/images/houselore-manual.png" alt="The Houselore manual card: topics Garage, Laundry and Safety, each automation with a plain-words description and What it actually does" width="400">
+<img src="docs/images/houselore-diary.png" alt="The Houselore diary card: what the house did today, each line with the automation that did it; tapping a line shows why" width="400">
 
 > **Status:** early (0.4). Feedback and issues are welcome.
 
@@ -158,7 +159,7 @@ For every automation with a label, Houselore checks:
 | The manual is empty | Give some automations a label; see [First step](#first-step-give-your-automations-labels). Each label becomes a topic. |
 | The diary is empty | Your automations need to write lines with `logbook.log`, or turn on *Write a line every time an automation runs* in the options. |
 | Times show as 12-hour (or 24-hour) | The cards follow the time format in your Home Assistant profile. |
-| Something else is wrong | Download diagnostics (Settings → Devices & services → Houselore → ⋮ → Download diagnostics; it holds versions, settings and counts, no names or texts) and turn on debug logging (Settings → Devices & services → Houselore → ⋮ → Enable debug logging), reproduce the problem, and [open an issue](https://github.com/vaibhav-walke/houselore/issues/new/choose) with both files. |
+| Something else is wrong | Download diagnostics (Settings → Devices & services → Houselore → ⋮ → Download diagnostics; it holds versions, settings and counts; no descriptions, diary text or people. Home Assistant also adds the list of Houselore's Repairs warnings, which name the automations they're about) and turn on debug logging (Settings → Devices & services → Houselore → ⋮ → Enable debug logging), reproduce the problem, and [open an issue](https://github.com/vaibhav-walke/houselore/issues/new/choose) with both files. |
 
 ## Removing Houselore
 
