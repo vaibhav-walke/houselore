@@ -1,3 +1,5 @@
+<img src="docs/images/houselore-icon.svg" alt="" width="96" align="right">
+
 # Houselore
 
 [![Release](https://img.shields.io/github/v/release/vaibhav-walke/houselore)](https://github.com/vaibhav-walke/houselore/releases)
@@ -18,7 +20,8 @@ Both cards work for **every user, admin or not**.
 
 **What everyone in the house can see:** the cards show automation names, descriptions, the devices they use (by name) and times. Home Assistant has no per-person permissions, so signed-in users can already see all of this elsewhere in Home Assistant; Houselore just puts it in plain words. It never sends an automation's raw configuration to the browser, and keep private notes below `---` in a description.
 
-<img src="docs/images/houselore-manual.png" alt="The Houselore manual card: topics Garage, Laundry and Safety, each automation with a plain-words description and What it actually does" width="420">
+<img src="docs/images/houselore-manual.png" alt="The Houselore manual card: topics Garage, Laundry and Safety, each automation with a plain-words description and What it actually does" width="400">
+<img src="docs/images/houselore-diary.png" alt="The Houselore diary card: what the house did today, each line with the automation that did it; tapping a line shows why" width="400">
 
 > **Status:** early (0.4). Feedback and issues are welcome.
 
@@ -42,11 +45,24 @@ You need Home Assistant 2025.1 or newer and [HACS](https://hacs.xyz).
 Copy the folder `custom_components/houselore` from the [latest release](https://github.com/vaibhav-walke/houselore/releases/latest) into `custom_components/` in your Home Assistant configuration folder, restart Home Assistant and add the integration as in step 3. You then have to update by hand.
 </details>
 
+### First step: give your automations labels
+
+The manual and the checker only show automations that have a **label**, and each label becomes one topic (Heating, Garage, Safety …). That's on purpose: automations you don't label (updates, backups, admin tools) never show up for the family. The diary needs no labels.
+
+The quickest way, a few automations at a time:
+
+1. Go to **Settings → Automations & scenes**.
+2. Click the **select** button (the tick-box icon at the top of the list) and tick the automations that belong together, for example everything about heating.
+3. Click **Add label** at the top → **Create label**, give it a name and an icon (the icon shows in the manual). Next time, pick the existing label.
+4. Repeat for the next topic. Then add the manual card to a dashboard.
+
+Optional but worth it: write a short **description** for each labelled automation, in words the family uses. It sits on top in the manual. Anything below a line with only `---` stays hidden, so you can keep admin notes there.
+
 The cards are loaded by the integration itself; no dashboard resource is needed. After an update and a Home Assistant restart, the new cards load by themselves.
 
 ## Manual card
 
-Give automations one or more **labels** (Settings → Automations → ⋮ → Labels). Each label becomes a topic, and each automation in it is explained from its triggers, conditions and actions, for example:
+Give automations one or more **labels** (see [First step](#first-step-give-your-automations-labels)). Each label becomes a topic, and each automation in it is explained from its triggers, conditions and actions, for example:
 
 > **When** Garage door becomes open for 10 minutes · **Then** sends a message to Vaibhav
 
@@ -132,7 +148,7 @@ For every automation with a label, Houselore checks:
 - **The diary starts when you install Houselore** and holds what automations write with `logbook.log` or `houselore.add_entry` (and runs, if you turn that on). It is not a log of every state change; Home Assistant's own Logbook and History are for that.
 - **Some steps can't be put in words**, usually templates. They show the step's name if it has one, otherwise "does something else"; the checker lists them.
 - **No per-person views.** Everyone signed in to Home Assistant sees the same cards (see above).
-- Houselore's own texts are in English and Norwegian for now; see [Languages](#languages).
+- The six newest languages wait for a native speaker's check; see [Languages](#languages).
 
 ## Troubleshooting
 
@@ -140,10 +156,10 @@ For every automation with a label, Houselore checks:
 | --- | --- |
 | The card says *Custom element doesn't exist* | Check that the integration is added (step 3) and Home Assistant was restarted after downloading. Then reload the page without cache (Ctrl+Shift+R, or Cmd+Shift+R on a Mac). In the phone app: Settings → Companion app → Debugging → Reset frontend cache. |
 | The card still looks like the old version after an update | Restart Home Assistant, then do the same reload without cache. |
-| The manual is empty | Give some automations a label (Settings → Automations → ⋮ → Labels). Each label becomes a topic. |
+| The manual is empty | Give some automations a label; see [First step](#first-step-give-your-automations-labels). Each label becomes a topic. |
 | The diary is empty | Your automations need to write lines with `logbook.log`, or turn on *Write a line every time an automation runs* in the options. |
 | Times show as 12-hour (or 24-hour) | The cards follow the time format in your Home Assistant profile. |
-| Something else is wrong | Turn on debug logging (Settings → Devices & services → Houselore → ⋮ → Enable debug logging), reproduce the problem, and [open an issue](https://github.com/vaibhav-walke/houselore/issues/new/choose) with the log and your Home Assistant and Houselore versions. |
+| Something else is wrong | Download diagnostics (Settings → Devices & services → Houselore → ⋮ → Download diagnostics; it holds versions, settings and counts; no descriptions, diary text or people. Home Assistant also adds the list of Houselore's Repairs warnings, which name the automations they're about) and turn on debug logging (Settings → Devices & services → Houselore → ⋮ → Enable debug logging), reproduce the problem, and [open an issue](https://github.com/vaibhav-walke/houselore/issues/new/choose) with both files. |
 
 ## Removing Houselore
 
@@ -151,7 +167,7 @@ For every automation with a label, Houselore checks:
 2. Settings → Devices & services → Houselore → ⋮ → **Delete**. Its Repairs warnings go with it.
 3. In HACS, remove Houselore, then restart Home Assistant.
 
-The diary's saved days stay in Home Assistant's storage folder (`.storage/houselore.diary`) until you delete that file; a future version removes it for you.
+Deleting the integration also deletes the diary's saved days.
 
 ## Roadmap
 
@@ -161,7 +177,6 @@ The diary's saved days stay in Home Assistant's storage folder (`.storage/housel
 | v0.2 | Tap a diary line for why; icons; "last did" in the manual; `---` for admin notes; visual editors |
 | v0.3 | Explanations from the real setup (When / Only if / Then), English and Norwegian |
 | v0.4 | Checker in Repairs: out-of-date descriptions, technical words, missing entities, unnamed steps |
-| v0.5 | One file per language; Swedish, Danish, German, Dutch, French and Spanish |
 | later | Checker: dashboard style rules; a card listing the warnings |
 
 ## Languages
@@ -170,9 +185,11 @@ The diary's saved days stay in Home Assistant's storage folder (`.storage/housel
 | --- | --- |
 | English | ✅ |
 | Norwegian (bokmål) | ✅ |
-| Swedish, Danish, German, Dutch, French, Spanish | Coming in 0.5 |
+| Swedish, Danish, German, Dutch, French, Spanish | ✅ new in 0.5, waiting for a native speaker's check |
 
-State words such as "open", "detected" or "unlocked" already come from Home Assistant itself, in every language it supports. In 0.5 all of Houselore's own texts move into one file per language, so a new language is a single file and no programming. **Native speakers are very welcome** to review or add a language: open an issue or a pull request.
+Houselore follows each person's own Home Assistant language; anything else gets English. State words such as "open", "detected" or "unlocked" come from Home Assistant itself, in every language it supports.
+
+Each language is three small JSON files and no programming: the sentences the manual is built from, the card texts and the setup screens. Anything missing falls back to English. **Native speakers are very welcome** to review a language or add one; [TRANSLATING.md](TRANSLATING.md) shows how.
 
 ## Development
 

@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Houselore hinzufügen",
+        "description": "Houselore erklärt das Haus allen, die darin wohnen: ein Handbuch aus deinen Automationsbeschreibungen, ein lesbares Tagebuch und eine Prüfung der Einrichtung."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Houselore ist bereits hinzugefügt."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tagebuch-Einstellungen",
+        "data": {
+          "days_kept": "Tage aufbewahren",
+          "merge_window": "Wiederholungen derselben Sache zusammenfassen innerhalb von",
+          "duplicate_window": "Gleiche Zeilen überspringen innerhalb von",
+          "log_runs": "Bei jedem Lauf einer Automation eine Zeile schreiben",
+          "checker": "Warnungen unter Einstellungen → Reparaturen anzeigen (Prüfung)"
+        }
+      }
+    }
+  },
+  "services": {
+    "add_entry": {
+      "name": "Tagebuchzeile hinzufügen",
+      "description": "Schreibt eine Zeile ins Houselore-Tagebuch.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Worum es geht, z. B. Heizung Büro."
+        },
+        "message": {
+          "name": "Nachricht",
+          "description": "Was passiert ist, z. B. von 17° → 10° gestellt."
+        },
+        "icon": {
+          "name": "Symbol",
+          "description": "Optional; wird sonst anhand der Wörter gewählt."
+        }
+      }
+    }
+  },
+  "issues": {
+    "description_numbers": {
+      "title": "„{name}“: Beschreibung ist vielleicht veraltet",
+      "description": "Die Familienbeschreibung von **{name}** nennt **{values}**, aber die Einrichtung der Automation enthält das nicht. Wenn sich die Automation geändert hat, passe die Beschreibung an, damit das Handbuch stimmt.\n\nÖffne die Automation über *Mehr erfahren*. Diese Warnung verschwindet von selbst, sobald beides übereinstimmt."
+    },
+    "description_admin_words": {
+      "title": "„{name}“: Fachbegriffe in der Familienbeschreibung",
+      "description": "Der Teil der Beschreibung von **{name}**, den die Familie sieht, enthält **{words}**. Schreib ihn in Alltagssprache, oder verschiebe technische Notizen unter eine Zeile mit nur `---`; diesen Teil zeigt Houselore nie."
+    },
+    "missing_entities": {
+      "title": "„{name}“ nutzt etwas, das es nicht mehr gibt",
+      "description": "**{name}** ist eingeschaltet und steht im Handbuch, nutzt aber **{entities}**, das Home Assistant nicht mehr hat. Sie macht vielleicht nicht, was im Handbuch steht.\n\nÜbliche Lösungen (über *Mehr erfahren* öffnen):\n- das Gerät wurde ersetzt oder umbenannt: das neue in diesen Schritten auswählen;\n- das Gerät ist endgültig weg: diese Schritte entfernen oder die Automation ausschalten;\n- sie gehört nicht ins Handbuch: ihr Label entfernen.\n\nDiese Warnung verschwindet von selbst, sobald nichts mehr fehlt."
+    },
+    "unnamed_steps": {
+      "title": "„{name}“: {count} Schritt(e) lassen sich nicht erklären",
+      "description": "Houselore kann {count} Schritt(e) von **{name}** nicht in einfache Worte fassen (meist Templates), deshalb zeigt das Handbuch dort „eine eigene Regel“ oder „macht etwas anderes“. Gib diesen Schritten im Automationseditor einen Namen (⋮ → Umbenennen), dann zeigt Houselore diesen Namen."
+    },
+    "missing_entities_off": {
+      "title": "„{name}“ (ausgeschaltet) nutzt etwas, das es nicht mehr gibt",
+      "description": "**{name}** ist ausgeschaltet, im Moment geht also nichts schief, aber sie nutzt **{entities}**, das Home Assistant nicht mehr hat. Korrigiere diese Schritte, bevor du sie wieder einschaltest, oder entferne ihr Label, wenn sie nicht ins Handbuch gehört."
+    }
+  }
+}

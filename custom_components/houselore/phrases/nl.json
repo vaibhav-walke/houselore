@@ -1,0 +1,232 @@
+{
+  "at": "om {time}",
+  "every_day_at": "elke dag om {time}",
+  "on_days": "op {days}",
+  "every_n_min": "elke {n} minuten",
+  "every_n_h": "elke {n} uur",
+  "every_min": "elke minuut",
+  "every_h": "elk uur",
+  "at_time_in": "op de tijd die in {name} staat",
+  "changes_to": "{name} {state} wordt",
+  "changes_from_to": "{name} van {old} naar {state} gaat",
+  "changes": "{name} verandert",
+  "for": "{what} (gedurende {dur})",
+  "above": "{name} boven {value} komt",
+  "below": "{name} onder {value} komt",
+  "between_v": "{name} tussen {low} en {high} ligt",
+  "sun": "bij {event}",
+  "sun_offset": "{dur} {rel} {event}",
+  "before": "voor",
+  "after": "na",
+  "sunrise": "zonsopkomst",
+  "sunset": "zonsondergang",
+  "zone_enter": "{who} bij {zone} aankomt",
+  "zone_leave": "{who} {zone} verlaat",
+  "ha_start": "Home Assistant start",
+  "ha_stop": "Home Assistant afsluit",
+  "event": "de gebeurtenis „{event}” plaatsvindt",
+  "ev_button": "iemand op een knop in een telefoonbericht tikt",
+  "ev_cleared": "een telefoonbericht wordt weggeveegd",
+  "ev_received": "een telefoonbericht binnenkomt",
+  "ev_tag": "een NFC-tag wordt gescand",
+  "ev_ha_start": "Home Assistant start",
+  "ev_ios_action": "iemand een actie op zijn iPhone uitvoert",
+  "ev_zha": "een Zigbee-knop wordt ingedrukt",
+  "ev_reload": "de automatiseringen opnieuw worden geladen",
+  "say": "iemand „{text}” zegt",
+  "custom_rule": "een eigen regel waar wordt",
+  "other_trigger": "er iets anders gebeurt",
+  "is": "{name} {state} is",
+  "is_not": "{name} niet {state} is",
+  "case": "{cond}: {then}",
+  "is_above": "{name} boven {value} is",
+  "is_below": "{name} onder {value} is",
+  "time_between": "tussen {after} en {before}",
+  "time_after": "na {after}",
+  "time_before": "voor {before}",
+  "custom_cond": "een eigen regel waar is",
+  "any_of": "een van deze: {items}",
+  "not": "niet: {items}",
+  "dark": "het donker is",
+  "light": "het licht is",
+  "in_zone": "{who} bij {zone} is",
+  "turn_on": "zet {names} aan",
+  "turn_off": "zet {names} uit",
+  "toggle": "schakelt {names} om",
+  "open": "opent {names}",
+  "close": "sluit {names}",
+  "stop_cover": "stopt {names}",
+  "lock": "vergrendelt {names}",
+  "unlock": "ontgrendelt {names}",
+  "set_temp": "zet {names} op {temp}°",
+  "set_value": "zet {names} op {value}",
+  "select": "zet {names} op „{value}”",
+  "press": "drukt op {names}",
+  "scene": "zet de scène {names}",
+  "run": "voert „{names}” uit",
+  "message": "stuurt een bericht naar {who}",
+  "message_phone": "een telefoon",
+  "diary": "schrijft in het dagboek",
+  "notice": "toont een melding in Home Assistant",
+  "speak": "speelt of zegt iets op {names}",
+  "vacuum_start": "start {names}",
+  "vacuum_home": "stuurt {names} terug naar het laadstation",
+  "reload": "laadt {names} opnieuw",
+  "fire_event": "stuurt het signaal „{event}”",
+  "wait": "wacht {dur}",
+  "wait_until": "wacht tot {what}",
+  "wait_until_max": "wacht maximaal {dur} tot {what}",
+  "pt_event": "{names} {verb}",
+  "pt_for": "{names} al {dur} {state} is",
+  "pt_opened": [
+    "opengaat",
+    "open"
+  ],
+  "pt_closed": [
+    "dichtgaat",
+    "dicht"
+  ],
+  "pt_turned_on": [
+    "aangaat",
+    "aan"
+  ],
+  "pt_turned_off": [
+    "uitgaat",
+    "uit"
+  ],
+  "pt_locked": [
+    "vergrendeld wordt",
+    "vergrendeld"
+  ],
+  "pt_unlocked": [
+    "ontgrendeld wordt",
+    "ontgrendeld"
+  ],
+  "pt_detected": [
+    "iets detecteert",
+    "actief"
+  ],
+  "pt_cleared": [
+    "vrij wordt",
+    "vrij"
+  ],
+  "if_then": "als {cond}: {then}",
+  "if_then_else": "als {cond}: {then}; anders {otherwise}",
+  "choose": "afhankelijk van de situatie: {items}",
+  "otherwise": "anders {then}",
+  "repeat": "herhaalt: {items}",
+  "stop": "stopt",
+  "only_continues": "gaat alleen door als {cond}",
+  "do_other": "doet iets anders",
+  "the_chosen": "het gekozen apparaat",
+  "and": "en",
+  "or": "of",
+  "n_more": "{first} en nog {n}",
+  "after_trigger": "na „{what}”",
+  "sec": [
+    "seconde",
+    "seconden"
+  ],
+  "min": [
+    "minuut",
+    "minuten"
+  ],
+  "hour": [
+    "uur",
+    "uur"
+  ],
+  "day": [
+    "dag",
+    "dagen"
+  ],
+  "days": [
+    "ma",
+    "di",
+    "wo",
+    "do",
+    "vr",
+    "za",
+    "zo"
+  ],
+  "weekdays": "op werkdagen",
+  "weekend": "in het weekend",
+  "icon_words": {
+    "mdi:radiator": [
+      "verwarming",
+      "radiator",
+      "kachel"
+    ],
+    "mdi:garage": [
+      "garage"
+    ],
+    "mdi:lock": [
+      "\\bslot\\b",
+      "vergrendel"
+    ],
+    "mdi:door": [
+      "deur"
+    ],
+    "mdi:window-closed-variant": [
+      "raam"
+    ],
+    "mdi:stairs": [
+      "trap"
+    ],
+    "mdi:lightbulb": [
+      "lamp",
+      "licht",
+      "verlichting"
+    ],
+    "mdi:airplane": [
+      "vakantie"
+    ],
+    "mdi:washing-machine": [
+      "wasmachine",
+      "wassen",
+      "droger"
+    ],
+    "mdi:car-electric": [
+      "\\bauto\\b",
+      "laden",
+      "laadpaal"
+    ],
+    "mdi:robot-vacuum": [
+      "stofzuig"
+    ],
+    "mdi:robot-mower": [
+      "maai",
+      "gras"
+    ],
+    "mdi:cctv": [
+      "camera"
+    ],
+    "mdi:smoke-detector": [
+      "rook",
+      "brand"
+    ],
+    "mdi:water-alert": [
+      "\\blek",
+      "water"
+    ],
+    "mdi:air-filter": [
+      "lucht"
+    ],
+    "mdi:flash": [
+      "stroom",
+      "energie"
+    ],
+    "mdi:tablet": [
+      "scherm"
+    ],
+    "mdi:weather-night": [
+      "welterusten",
+      "nacht"
+    ],
+    "mdi:update": [
+      "bijwerk"
+    ],
+    "mdi:cloud-check": [
+      "reservekopie"
+    ]
+  }
+}

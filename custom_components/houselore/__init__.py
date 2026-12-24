@@ -15,12 +15,13 @@ from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.storage import Store
 from homeassistant.loader import async_get_integration
 
 from . import websocket_api
 from .checker import Checker, async_clear
 from .const import CARD_URL, CONF_CHECKER, DEFAULT_CHECKER, DOMAIN, SERVICE_ADD_ENTRY
-from .diary import Diary
+from .diary import STORAGE_KEY, STORAGE_VERSION, Diary, person_name
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
@@ -60,11 +61,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         async_clear(hass)
 
     async def handle_add_entry(call: ServiceCall) -> None:
-        cause = None
-        if call.context.user_id:
-            user = await hass.auth.async_get_user(call.context.user_id)
-            if user and not user.system_generated:
-                cause = {"type": "user", "name": user.name}
+        name = person_name(hass, call.context.user_id)
+        cause = {"type": "user", "name": name} if name else None
         diary.async_add(call.data["name"], call.data["message"], cause, icon=call.data.get("icon"))
 
     hass.services.async_register(DOMAIN, SERVICE_ADD_ENTRY, handle_add_entry, ADD_ENTRY_SCHEMA)
@@ -91,5 +89,6 @@ async def _async_reload(hass: HomeAssistant, entry: ConfigEntry) -> None:
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """Removing Houselore also removes its Repairs warnings."""
+    """Removing Houselore also removes its Repairs warnings and the saved diary."""
     async_clear(hass)
+    await Store(hass, STORAGE_VERSION, STORAGE_KEY).async_remove()

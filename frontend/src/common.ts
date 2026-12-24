@@ -9,78 +9,32 @@ export interface Hass {
   language?: string;
 }
 
-const TEXT = {
-  en: {
-    manual: "How the house works",
-    diary: "What the house did",
-    on: "On",
-    off: "Off",
-    last: "Last",
-    next: "Next check",
-    never: "not yet",
-    today: "Today",
-    yesterday: "Yesterday",
-    empty_manual: "No topics yet. Add a label to some automations (Settings → Automations → ⋮ → Labels); each label becomes a topic.",
-    empty_diary: "Nothing happened on this day.",
-    by: "by",
-    not_loaded: "Houselore is not set up. Add it under Settings → Devices & services.",
-    last_did: "Last did",
-    actual: "What it actually does",
-    from_setup: "Explained from the setup",
-    when_h: "When",
-    only_if_h: "Only if",
-    then_h: "Then",
-    why: "Why",
-    by_hand: "Done by",
-    no_cause: "No automation or person was recorded for this line.",
-    no_description: "This automation has no description yet.",
-    title: "Title (empty hides it)",
-    labels: "Only these labels (empty = all)",
-    open: "Start with all topics open",
-    max_height: "Height before it scrolls (e.g. 320px)",
-  },
-  nb: {
-    manual: "Slik fungerer huset",
-    diary: "Hva huset gjorde",
-    on: "På",
-    off: "Av",
-    last: "Sist",
-    next: "Neste sjekk",
-    never: "ikke ennå",
-    today: "I dag",
-    yesterday: "I går",
-    empty_manual: "Ingen emner ennå. Gi noen automasjoner en etikett (Innstillinger → Automasjoner → ⋮ → Etiketter); hver etikett blir et emne.",
-    empty_diary: "Ingenting skjedde denne dagen.",
-    by: "av",
-    not_loaded: "Houselore er ikke satt opp. Legg det til under Innstillinger → Enheter og tjenester.",
-    last_did: "Sist gjort",
-    actual: "Hva den faktisk gjør",
-    from_setup: "Forklart ut fra oppsettet",
-    when_h: "Når",
-    only_if_h: "Bare hvis",
-    then_h: "Så",
-    why: "Hvorfor",
-    by_hand: "Gjort av",
-    no_cause: "Ingen automasjon eller person ble registrert for denne linjen.",
-    no_description: "Denne automasjonen har ingen beskrivelse ennå.",
-    title: "Tittel (tom skjuler den)",
-    labels: "Bare disse etikettene (tom = alle)",
-    open: "Start med alle emner åpne",
-    max_height: "Høyde før den ruller (f.eks. 320px)",
-  },
-};
+import da from "./lang/da.json";
+import de from "./lang/de.json";
+import en from "./lang/en.json";
+import es from "./lang/es.json";
+import fr from "./lang/fr.json";
+import nb from "./lang/nb.json";
+import nl from "./lang/nl.json";
+import sv from "./lang/sv.json";
 
-export type TextKey = keyof typeof TEXT.en;
+// One file per language in src/lang/. A key a language lacks falls back to English.
+export type TextKey = keyof typeof en;
+type Texts = Partial<Record<TextKey, string>>;
+const TEXT: Record<string, Texts> = { da, de, en, es, fr, nb, nl, sv };
 
-export const lang = (hass?: Hass): "en" | "nb" => {
-  const l = (hass?.locale?.language || hass?.language || "en").toLowerCase();
-  return l.startsWith("nb") || l.startsWith("no") || l.startsWith("nn") ? "nb" : "en";
+export const lang = (hass?: Hass): string => {
+  let l = (hass?.locale?.language || hass?.language || "en").toLowerCase().replace("_", "-");
+  if (l.startsWith("no") || l.startsWith("nn")) l = "nb";
+  if (TEXT[l]) return l;
+  const base = l.split("-")[0];
+  return TEXT[base] ? base : "en";
 };
 
 /** The user's Home Assistant language, for words the server translates. */
 export const haLanguage = (hass?: Hass): string | undefined => hass?.locale?.language || hass?.language;
 
-export const t = (hass: Hass | undefined, key: TextKey): string => TEXT[lang(hass)][key];
+export const t = (hass: Hass | undefined, key: TextKey): string => TEXT[lang(hass)][key] ?? en[key];
 
 const locale = (hass?: Hass) => (lang(hass) === "nb" ? "nb-NO" : hass?.locale?.language || "en");
 

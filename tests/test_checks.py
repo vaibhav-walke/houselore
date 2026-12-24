@@ -58,3 +58,13 @@ def test_run_checks_collects_rules_and_never_raises():
     assert found[RULE_UNNAMED] == {"count": "1"}
     odd = run_checks({"triggers": "not a list of dicts", "actions": 5}, "", lambda e: True, lk)
     assert isinstance(odd, dict)  # odd setups never raise
+
+
+def test_script_domain_actions_are_not_missing_scripts() -> None:
+    from custom_components.houselore.checks import referenced_entities
+
+    config = {"actions": [
+        {"action": "script.turn_on", "target": {"entity_id": "script.good_night"}},
+        {"action": "script.bedtime"},
+    ]}
+    assert referenced_entities(config) == {"script.good_night", "script.bedtime"}

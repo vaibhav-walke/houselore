@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lägg till Houselore",
+        "description": "Houselore förklarar huset för alla som bor där: en manual byggd av dina automationsbeskrivningar, en lättläst dagbok och en kontroll av inställningarna."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Houselore är redan tillagt."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Dagboksinställningar",
+        "data": {
+          "days_kept": "Dagar att spara",
+          "merge_window": "Slå ihop upprepningar av samma sak inom",
+          "duplicate_window": "Hoppa över identiska rader inom",
+          "log_runs": "Skriv en rad varje gång en automation körs",
+          "checker": "Visa varningar under Inställningar → Reparationer (kontroll)"
+        }
+      }
+    }
+  },
+  "services": {
+    "add_entry": {
+      "name": "Lägg till dagboksrad",
+      "description": "Skriver en rad i Houselores dagbok.",
+      "fields": {
+        "name": {
+          "name": "Namn",
+          "description": "Vad det gäller, t.ex. Kontorselement."
+        },
+        "message": {
+          "name": "Meddelande",
+          "description": "Vad som hände, t.ex. ställd 17° → 10°."
+        },
+        "icon": {
+          "name": "Ikon",
+          "description": "Valfri; väljs utifrån orden om den utelämnas."
+        }
+      }
+    }
+  },
+  "issues": {
+    "description_numbers": {
+      "title": "”{name}”: beskrivningen kan vara inaktuell",
+      "description": "Familjebeskrivningen av **{name}** nämner **{values}**, men automationens inställningar innehåller inte det. Om automationen har ändrats, uppdatera beskrivningen så att manualen stämmer.\n\nÖppna automationen med *Läs mer*. Varningen försvinner av sig själv när de stämmer överens."
+    },
+    "description_admin_words": {
+      "title": "”{name}”: tekniska ord i familjebeskrivningen",
+      "description": "Den del av beskrivningen av **{name}** som familjen ser innehåller **{words}**. Skriv den med vardagliga ord, eller flytta tekniska anteckningar under en rad med bara `---`; Houselore visar aldrig den delen."
+    },
+    "missing_entities": {
+      "title": "”{name}” använder något som inte längre finns",
+      "description": "**{name}** är påslagen och finns i manualen, men använder **{entities}**, som Home Assistant inte har längre. Den kanske inte gör det manualen säger.\n\nVanliga lösningar (öppna den med *Läs mer*):\n- enheten har bytts ut eller bytt namn: välj den nya i de stegen;\n- enheten är borta för gott: ta bort de stegen, eller stäng av automationen;\n- den ska inte finnas i manualen: ta bort dess etikett.\n\nVarningen försvinner av sig själv när inget saknas längre."
+    },
+    "unnamed_steps": {
+      "title": "”{name}”: {count} steg kan inte förklaras",
+      "description": "Houselore kan inte beskriva {count} steg i **{name}** med vanliga ord (oftast mallar), så manualen visar ”en egen regel” eller ”gör något annat” där. Ge de stegen ett namn i automationsredigeraren (⋮ → Byt namn) så visar Houselore det namnet i stället."
+    },
+    "missing_entities_off": {
+      "title": "”{name}” (avstängd) använder något som inte längre finns",
+      "description": "**{name}** är avstängd, så inget går fel just nu, men den använder **{entities}**, som Home Assistant inte har längre. Rätta de stegen innan du slår på den igen, eller ta bort dess etikett om den inte ska finnas i manualen."
+    }
+  }
+}

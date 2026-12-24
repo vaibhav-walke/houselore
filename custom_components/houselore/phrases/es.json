@@ -1,0 +1,233 @@
+{
+  "at": "a las {time}",
+  "every_day_at": "todos los días a las {time}",
+  "on_days": "los {days}",
+  "every_n_min": "cada {n} minutos",
+  "every_n_h": "cada {n} horas",
+  "every_min": "cada minuto",
+  "every_h": "cada hora",
+  "at_time_in": "a la hora fijada en {name}",
+  "changes_to": "{name} pasa a {state}",
+  "changes_from_to": "{name} pasa de {old} a {state}",
+  "changes": "{name} cambia",
+  "for": "{what} durante {dur}",
+  "above": "{name} supera {value}",
+  "below": "{name} baja de {value}",
+  "between_v": "{name} está entre {low} y {high}",
+  "sun": "al {event}",
+  "sun_offset": "{dur} {rel} del {event}",
+  "before": "antes",
+  "after": "después",
+  "sunrise": "amanecer",
+  "sunset": "atardecer",
+  "zone_enter": "{who} llega a {zone}",
+  "zone_leave": "{who} sale de {zone}",
+  "ha_start": "Home Assistant arranca",
+  "ha_stop": "Home Assistant se apaga",
+  "event": "ocurre el evento «{event}»",
+  "ev_button": "alguien toca un botón en un mensaje del móvil",
+  "ev_cleared": "se descarta un mensaje del móvil",
+  "ev_received": "llega un mensaje al móvil",
+  "ev_tag": "se escanea una etiqueta NFC",
+  "ev_ha_start": "Home Assistant arranca",
+  "ev_ios_action": "alguien ejecuta una acción en su iPhone",
+  "ev_zha": "se pulsa un botón Zigbee",
+  "ev_reload": "se recargan las automatizaciones",
+  "say": "alguien dice «{text}»",
+  "custom_rule": "una regla propia se cumple",
+  "other_trigger": "pasa otra cosa",
+  "is": "{name} está {state}",
+  "is_not": "{name} no está {state}",
+  "case": "{cond}: {then}",
+  "is_above": "{name} está por encima de {value}",
+  "is_below": "{name} está por debajo de {value}",
+  "time_between": "entre las {after} y las {before}",
+  "time_after": "después de las {after}",
+  "time_before": "antes de las {before}",
+  "custom_cond": "se cumple una regla propia",
+  "any_of": "una de estas: {items}",
+  "not": "no: {items}",
+  "dark": "es de noche",
+  "light": "es de día",
+  "in_zone": "{who} está en {zone}",
+  "turn_on": "enciende {names}",
+  "turn_off": "apaga {names}",
+  "toggle": "alterna {names}",
+  "open": "abre {names}",
+  "close": "cierra {names}",
+  "stop_cover": "detiene {names}",
+  "lock": "cierra con llave {names}",
+  "unlock": "abre la cerradura de {names}",
+  "set_temp": "pone {names} a {temp}°",
+  "set_value": "pone {names} en {value}",
+  "select": "pone {names} en «{value}»",
+  "press": "pulsa {names}",
+  "scene": "activa la escena {names}",
+  "run": "ejecuta «{names}»",
+  "message": "envía un mensaje a {who}",
+  "message_phone": "un móvil",
+  "diary": "escribe en el diario",
+  "notice": "muestra un aviso en Home Assistant",
+  "speak": "reproduce o dice algo en {names}",
+  "vacuum_start": "pone en marcha {names}",
+  "vacuum_home": "manda {names} de vuelta a su base",
+  "reload": "recarga {names}",
+  "fire_event": "envía la señal «{event}»",
+  "wait": "espera {dur}",
+  "wait_until": "espera hasta que {what}",
+  "wait_until_max": "espera hasta {dur} a que {what}",
+  "pt_event": "{names} {verb}",
+  "pt_for": "{names} lleva {dur} {state}",
+  "pt_opened": [
+    "se abre",
+    "abierto"
+  ],
+  "pt_closed": [
+    "se cierra",
+    "cerrado"
+  ],
+  "pt_turned_on": [
+    "se enciende",
+    "encendido"
+  ],
+  "pt_turned_off": [
+    "se apaga",
+    "apagado"
+  ],
+  "pt_locked": [
+    "se bloquea",
+    "bloqueado"
+  ],
+  "pt_unlocked": [
+    "se desbloquea",
+    "desbloqueado"
+  ],
+  "pt_detected": [
+    "detecta algo",
+    "detectando"
+  ],
+  "pt_cleared": [
+    "queda libre",
+    "libre"
+  ],
+  "if_then": "si {cond}: {then}",
+  "if_then_else": "si {cond}: {then}; si no, {otherwise}",
+  "choose": "según la situación: {items}",
+  "otherwise": "si no, {then}",
+  "repeat": "repite: {items}",
+  "stop": "se detiene",
+  "only_continues": "solo sigue si {cond}",
+  "do_other": "hace otra cosa",
+  "the_chosen": "el dispositivo elegido",
+  "and": "y",
+  "or": "o",
+  "n_more": "{first} y {n} más",
+  "after_trigger": "después de «{what}»",
+  "sec": [
+    "segundo",
+    "segundos"
+  ],
+  "min": [
+    "minuto",
+    "minutos"
+  ],
+  "hour": [
+    "hora",
+    "horas"
+  ],
+  "day": [
+    "día",
+    "días"
+  ],
+  "days": [
+    "lun",
+    "mar",
+    "mié",
+    "jue",
+    "vie",
+    "sáb",
+    "dom"
+  ],
+  "weekdays": "entre semana",
+  "weekend": "el fin de semana",
+  "icon_words": {
+    "mdi:radiator": [
+      "calefacción",
+      "radiador",
+      "estufa"
+    ],
+    "mdi:garage": [
+      "garaje"
+    ],
+    "mdi:lock": [
+      "cerradura"
+    ],
+    "mdi:door": [
+      "puerta"
+    ],
+    "mdi:window-closed-variant": [
+      "ventana"
+    ],
+    "mdi:stairs": [
+      "escalera"
+    ],
+    "mdi:lightbulb": [
+      "lámpara",
+      "\\bluz\\b",
+      "luces"
+    ],
+    "mdi:airplane": [
+      "vacaciones"
+    ],
+    "mdi:washing-machine": [
+      "lavadora",
+      "secadora",
+      "colada"
+    ],
+    "mdi:car-electric": [
+      "coche",
+      "carga\\b",
+      "cargador"
+    ],
+    "mdi:robot-vacuum": [
+      "aspiradora"
+    ],
+    "mdi:robot-mower": [
+      "cortacésped",
+      "césped"
+    ],
+    "mdi:cctv": [
+      "cámara"
+    ],
+    "mdi:smoke-detector": [
+      "humo",
+      "incendio"
+    ],
+    "mdi:water-alert": [
+      "fuga",
+      "agua"
+    ],
+    "mdi:air-filter": [
+      "\\baire\\b"
+    ],
+    "mdi:flash": [
+      "electricidad",
+      "energía",
+      "consumo"
+    ],
+    "mdi:tablet": [
+      "tableta",
+      "pantalla"
+    ],
+    "mdi:weather-night": [
+      "buenas noches",
+      "noche"
+    ],
+    "mdi:update": [
+      "actualiza"
+    ],
+    "mdi:cloud-check": [
+      "copia de seguridad"
+    ]
+  }
+}

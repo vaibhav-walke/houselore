@@ -21,6 +21,7 @@ from homeassistant.helpers.translation import (
 from homeassistant.util import dt as dt_util
 
 from .explainer import Lookup, explain
+from .phrases import LANGUAGES
 
 _WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 
@@ -48,9 +49,14 @@ def family_text(description: str) -> str:
 
 
 def phrase_language(language: str | None) -> str:
-    """Houselore's own phrases exist in English and Norwegian."""
-    lang = (language or "en").lower()
-    return "nb" if lang.startswith(("nb", "no", "nn")) else "en"
+    """The phrase file for a Home Assistant language ("sv-SE" → "sv"); English if none."""
+    lang = (language or "en").lower().replace("_", "-")
+    if lang.startswith(("no", "nn")):
+        lang = "nb"
+    if lang in LANGUAGES:
+        return lang
+    base = lang.split("-")[0]
+    return base if base in LANGUAGES else "en"
 
 
 async def async_prepare(hass: HomeAssistant, language: str | None) -> str:

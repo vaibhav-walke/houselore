@@ -162,12 +162,21 @@ class Diary:
         if cause is None and event.context.parent_id:
             cause = self._runs.get(event.context.parent_id)
         if cause is None and event.context.user_id:
-            cause = {"type": "user", "user_id": event.context.user_id}
-            self.hass.async_create_task(self._async_name_user(cause))
+            cause = {"type": "user", "name": person_name(self.hass, event.context.user_id)}
         self.async_add(name, message, cause, entity_id=event.data.get("entity_id"))
 
-    async def _async_name_user(self, cause: dict[str, Any]) -> None:
-        user = await self.hass.auth.async_get_user(cause["user_id"])
-        # Built-in accounts (Supervisor, add-ons) are not people.
-        cause["name"] = user.name if user and not user.system_generated else None
-        cause.pop("user_id", None)
+
+@callback
+def person_name(hass: HomeAssistant, user_id: str | None) -> str | None:
+    """The name of the person a Home Assistant user belongs to.
+
+    Only users linked to a person (Settings → People) are named. Built-in and
+    tool accounts (Supervisor, add-ons, long-lived tokens for scripts) are not
+    people, so a line they cause shows no "by".
+    """
+    if not user_id:
+        return None
+    for state in hass.states.async_all("person"):
+        if state.attributes.get("user_id") == user_id:
+            return state.name
+    return None

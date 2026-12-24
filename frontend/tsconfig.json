@@ -8,6 +8,7 @@
     "useDefineForClassFields": false,
     "experimentalDecorators": false,
     "skipLibCheck": true,
+    "resolveJsonModule": true,
     "noEmit": false
   },
   "include": ["src"]
