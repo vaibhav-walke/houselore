@@ -20,10 +20,11 @@ Both cards work for **every user, admin or not**.
 
 **What everyone in the house can see:** the cards show automation names, descriptions, the devices they use (by name) and times. Home Assistant has no per-person permissions, so signed-in users can already see all of this elsewhere in Home Assistant; Houselore just puts it in plain words. It never sends an automation's raw configuration to the browser, and keep private notes below `---` in a description.
 
-<img src="docs/images/houselore-manual.png" alt="The Houselore manual card: topics Garage, Laundry and Safety, each automation with a plain-words description and What it actually does" width="400">
+<img src="docs/images/houselore-tiles.png" alt="The Houselore manual card as topic tiles: Air, Car charging, Garage, Going away, Good night, Heating and more, each with an icon and a one-line description" width="400">
+<img src="docs/images/houselore-topic.png" alt="The Safety topic opened: a camera alert with What it actually does (When, Only if, Then in plain words), then the front door, alarm, doors and windows, and lock battery automations with their family descriptions" width="400">
 <img src="docs/images/houselore-diary.png" alt="The Houselore diary card: what the house did today, each line with the automation that did it; tapping a line shows why" width="400">
 
-> **Status:** early (0.4). Feedback and issues are welcome.
+> **Status:** 0.7, in daily use in one family home. Feedback and issues are welcome.
 
 ## Install
 
@@ -159,6 +160,8 @@ It also checks every **dashboard** (not strategy dashboards):
 ### Checks card (admins)
 
 All of Houselore's warnings in one list, each opening the automation, script or dashboard it's about. Other users see a short note instead; the list itself is only ever sent to admins.
+
+<img src="docs/images/houselore-checks.png" alt="The Houselore checks card: two dashboards whose text mentions a number the setup no longer has, and two switched-off laundry automations that use sensors which no longer exist" width="400">
 
 ```yaml
 type: custom:houselore-checks-card
