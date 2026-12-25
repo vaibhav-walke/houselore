@@ -234,5 +234,24 @@
     "mdi:cloud-check": [
       "backup"
     ]
-  }
+  },
+  "for_set": "{what} for the time set in “{name}” (now {dur})",
+  "for_set_plain": "{what} for the time set in “{name}”",
+  "for_while": "{what} for a while",
+  "wait_set": "waits for the time set in “{name}” (now {dur})",
+  "wait_set_plain": "waits for the time set in “{name}”",
+  "wait_while": "waits a while",
+  "pt_state": "{names} is {state}",
+  "attr_of": "{name}'s {attr}",
+  "attrs": {
+    "current_temperature": "temperature",
+    "temperature": "set temperature",
+    "current_humidity": "humidity",
+    "humidity": "humidity",
+    "brightness": "brightness",
+    "battery_level": "battery",
+    "volume_level": "volume",
+    "current_position": "position"
+  },
+  "unless_then": "unless {cond}: {then}"
 }

@@ -64,6 +64,14 @@
     "missing_entities_off": {
       "title": "”{name}” (avstängd) använder något som inte längre finns",
       "description": "**{name}** är avstängd, så inget går fel just nu, men den använder **{entities}**, som Home Assistant inte har längre. Rätta de stegen innan du slår på den igen, eller ta bort dess etikett om den inte ska finnas i manualen."
+    },
+    "description_unused_names": {
+      "title": "”{name}”: beskrivningen nämner något den inte använder",
+      "description": "Familjebeskrivningen av **{name}** nämner **{names}**, men stegen använder inte det längre. Om automationen har ändrats, uppdatera beskrivningen så att handboken stämmer.\n\nÖppna den med *Läs mer*. Varningen försvinner av sig själv när de stämmer överens."
+    },
+    "dashboard_missing_entities": {
+      "title": "Instrumentpanelen ”{name}” visar {count} sak(er) som inte finns längre",
+      "description": "Instrumentpanelen **{name}** har kort för **{entities}**, som Home Assistant inte har längre. Korten visar ett fel eller ingenting. Byt ut eller ta bort dem (öppna med *Läs mer*).\n\nVarningen försvinner av sig själv när inget saknas."
     }
   }
 }

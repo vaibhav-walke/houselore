@@ -68,3 +68,53 @@ def test_script_domain_actions_are_not_missing_scripts() -> None:
         {"action": "script.bedtime"},
     ]}
     assert referenced_entities(config) == {"script.good_night", "script.bedtime"}
+
+
+# ---- 0.6: description names a device the steps don't use ----------------
+
+from custom_components.houselore.checks import (
+    check_dashboard,
+    check_unused_names,
+    dashboard_entities,
+)
+
+NAMES = {
+    "back door": {"binary_sensor.back_door"},
+    "side door": {"binary_sensor.side_door"},
+    "porch light": {"light.porch"},
+    "porch light battery": {"sensor.porch_light_battery"},
+}
+
+
+def test_unused_name_is_flagged():
+    config = {"triggers": [{"trigger": "state", "entity_id": "binary_sensor.side_door", "to": "on"}]}
+    found = check_unused_names("Tells you when the Back door is left open.", config, NAMES)
+    assert found == {"names": "Back door"}
+
+
+def test_used_name_is_fine_even_inside_a_template():
+    config = {"triggers": [{"trigger": "template", "value_template": "{{ is_state('binary_sensor.back_door', 'on') }}"}]}
+    assert check_unused_names("Tells you when the back door is left open.", config, NAMES) is None
+
+
+def test_longer_name_hides_the_shorter_one():
+    config = {"actions": [{"action": "notify.x", "data": {"message": "{{ states('sensor.porch_light_battery') }}"}}]}
+    assert check_unused_names("Warns when the porch light battery is low.", config, NAMES) is None
+
+
+def test_area_and_own_name_are_skipped():
+    config = {"triggers": []}
+    assert check_unused_names("The back door routine.", config, NAMES, skip={"back door"}) is None
+
+
+def test_dashboard_entities_and_missing():
+    config = {"views": [{"cards": [
+        {"type": "tile", "entity": "light.porch"},
+        {"type": "entities", "entities": ["sensor.gone", {"entity": "binary_sensor.back_door"}]},
+        {"type": "custom:button-card", "entity": "[[[ return 'light.x' ]]]"},
+        {"type": "markdown", "content": "{{ states('sensor.other') }}"},
+    ]}]}
+    assert dashboard_entities(config) == {"light.porch", "sensor.gone", "binary_sensor.back_door"}
+    found = check_dashboard(config, lambda e: e != "sensor.gone")
+    assert found == {"entities": "sensor.gone", "count": "1"}
+    assert check_dashboard(config, lambda e: True) is None

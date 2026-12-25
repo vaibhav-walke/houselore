@@ -227,5 +227,24 @@
     "mdi:cloud-check": [
       "säkerhetskopi"
     ]
-  }
+  },
+  "for_set": "{what} så länge som angetts i ”{name}” (nu {dur})",
+  "for_set_plain": "{what} så länge som angetts i ”{name}”",
+  "for_while": "{what} en stund",
+  "wait_set": "väntar så länge som angetts i ”{name}” (nu {dur})",
+  "wait_set_plain": "väntar så länge som angetts i ”{name}”",
+  "wait_while": "väntar en stund",
+  "pt_state": "{names} är {state}",
+  "attr_of": "{attr} på {name}",
+  "attrs": {
+    "current_temperature": "temperaturen",
+    "temperature": "inställd temperatur",
+    "current_humidity": "fuktigheten",
+    "humidity": "fuktigheten",
+    "brightness": "ljusstyrkan",
+    "battery_level": "batteriet",
+    "volume_level": "volymen",
+    "current_position": "positionen"
+  },
+  "unless_then": "om inte {cond}: {then}"
 }

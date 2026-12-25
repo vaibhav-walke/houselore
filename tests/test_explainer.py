@@ -92,7 +92,8 @@ def test_unknown_and_templates_never_guess_or_crash():
         ],
     })
     assert out["when"] == ["something else happens", "a custom rule becomes true"]
-    assert out["then"] == ["does something else"]
+    # A random wait is still a wait: say so without guessing how long (0.6).
+    assert out["then"] == ["waits a while", "does something else"]
 
 
 def test_norwegian():

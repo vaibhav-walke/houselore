@@ -229,5 +229,24 @@
     "mdi:cloud-check": [
       "copia de seguridad"
     ]
-  }
+  },
+  "for_set": "{what} durante el tiempo fijado en «{name}» (ahora {dur})",
+  "for_set_plain": "{what} durante el tiempo fijado en «{name}»",
+  "for_while": "{what} un rato",
+  "wait_set": "espera el tiempo fijado en «{name}» (ahora {dur})",
+  "wait_set_plain": "espera el tiempo fijado en «{name}»",
+  "wait_while": "espera un rato",
+  "pt_state": "{names} está {state}",
+  "attr_of": "{attr} de {name}",
+  "attrs": {
+    "current_temperature": "la temperatura",
+    "temperature": "la temperatura fijada",
+    "current_humidity": "la humedad",
+    "humidity": "la humedad",
+    "brightness": "el brillo",
+    "battery_level": "la batería",
+    "volume_level": "el volumen",
+    "current_position": "la posición"
+  },
+  "unless_then": "salvo si {cond}: {then}"
 }

@@ -17,8 +17,19 @@ RULE_NUMBERS = "description_numbers"
 RULE_ADMIN_WORDS = "description_admin_words"
 RULE_MISSING = "missing_entities"
 RULE_UNNAMED = "unnamed_steps"
+RULE_UNUSED = "description_unused_names"
+RULE_DASHBOARD = "dashboard_missing_entities"
 
-ALL_RULES = (RULE_NUMBERS, RULE_ADMIN_WORDS, RULE_MISSING, RULE_UNNAMED)
+ALL_RULES = (RULE_NUMBERS, RULE_ADMIN_WORDS, RULE_MISSING, RULE_UNNAMED, RULE_UNUSED)
+
+# Devices and settings a description may name. Automations, scripts, people
+# and zones are left out: naming them is normal and says nothing about the setup.
+NAMEABLE_DOMAINS = frozenset({
+    "binary_sensor", "button", "camera", "climate", "cover", "event", "fan", "humidifier",
+    "input_boolean", "input_button", "input_datetime", "input_number", "input_select",
+    "input_text", "lawn_mower", "light", "lock", "media_player", "number", "select",
+    "sensor", "siren", "switch", "vacuum", "valve", "water_heater",
+})
 
 _DOMAINS = (
     "automation|binary_sensor|button|calendar|camera|climate|cover|device_tracker|fan|"
@@ -162,6 +173,80 @@ def check_missing(config: dict[str, Any], exists: Callable[[str], bool]) -> dict
     return {"entities": ", ".join(missing[:5]) + (" …" if len(missing) > 5 else "")}
 
 
+def all_entity_ids(config: dict[str, Any]) -> set[str]:
+    """Every entity id written anywhere in the steps, templates included."""
+    found: set[str] = set()
+    steps = {k: v for k, v in config.items() if k not in ("description", "alias", "id")}
+    for value in _walk(steps):
+        if isinstance(value, str):
+            found.update(_ENTITY_ID.findall(value))
+    return found
+
+
+def check_unused_names(
+    family_text: str,
+    config: dict[str, Any],
+    names: dict[str, set[str]],
+    skip: set[str] | frozenset[str] = frozenset(),
+) -> dict[str, str] | None:
+    """The description names a device the automation doesn't use (any more).
+
+    names: lower-case name → entity ids with that name. Only names of two words
+    or more are passed in, and names that are also an area's or the automation's
+    own name are skipped, so "office" or "kitchen" never count. Cautious: if any
+    entity with that name is used anywhere in the steps, it's fine.
+    """
+    if not family_text or not names:
+        return None
+    used = all_entity_ids(config)
+    text = family_text.lower()
+    found: list[str] = []
+    for name in sorted(names, key=len, reverse=True):
+        if name in skip:
+            continue
+        pattern = re.compile(rf"(?<![\w-]){re.escape(name)}(?![\w-])")
+        if not pattern.search(text):
+            continue
+        text = pattern.sub(" ", text)  # "office window battery" hides "office window"
+        if names[name] & used:
+            continue
+        found.append(name)
+    if not found:
+        return None
+    shown = []
+    for name in found:  # as the description writes it
+        match = re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", family_text, re.IGNORECASE)
+        shown.append(match.group(0) if match else name)
+    return {"names": ", ".join(dict.fromkeys(shown[:5]))}
+
+
+def dashboard_entities(config: Any) -> set[str]:
+    """Entity ids a dashboard's cards name directly (not in templates)."""
+    found: set[str] = set()
+
+    def visit(value: Any, key: str | None = None) -> None:
+        if isinstance(value, dict):
+            for k, v in value.items():
+                visit(v, k)
+        elif isinstance(value, list):
+            for v in value:
+                visit(v, key)
+        elif isinstance(value, str) and key in ("entity", "entities", "entity_id", "camera_image"):
+            if "{" not in value and "[[[" not in value and _ENTITY_ID.fullmatch(value):
+                found.add(value)
+
+    visit(config)
+    return found
+
+
+def check_dashboard(config: Any, exists: Callable[[str], bool]) -> dict[str, str] | None:
+    """A dashboard shows entities that no longer exist."""
+    missing = sorted(e for e in dashboard_entities(config) if not exists(e))
+    if not missing:
+        return None
+    return {"entities": ", ".join(missing[:5]) + (" …" if len(missing) > 5 else ""), "count": str(len(missing))}
+
+
 def check_unnamed(lk: Lookup, config: dict[str, Any]) -> dict[str, str] | None:
     """Steps Houselore can't put in words and that have no name either."""
     out = explain(lk, config)
@@ -181,8 +266,10 @@ def run_checks(
     exists: Callable[[str], bool],
     lk: Lookup,
     rules: Iterable[str] = ALL_RULES,
+    names: dict[str, set[str]] | None = None,
+    skip_names: set[str] | frozenset[str] = frozenset(),
 ) -> dict[str, dict[str, str]]:
-    """All findings for one automation: {rule: placeholders}."""
+    """All findings for one automation or script: {rule: placeholders}."""
     found: dict[str, dict[str, str]] = {}
     rules = set(rules)
     results = {
@@ -190,6 +277,7 @@ def run_checks(
         RULE_ADMIN_WORDS: lambda: check_admin_words(family_text),
         RULE_MISSING: lambda: check_missing(config, exists),
         RULE_UNNAMED: lambda: check_unnamed(lk, config),
+        RULE_UNUSED: lambda: check_unused_names(family_text, config, names or {}, skip_names),
     }
     for rule, make in results.items():
         if rule not in rules:

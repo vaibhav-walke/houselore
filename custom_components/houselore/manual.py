@@ -27,7 +27,8 @@ _WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 
 
 def _raw_config(hass: HomeAssistant, entity_id: str) -> dict[str, Any] | None:
-    component = hass.data.get("automation")
+    """The stored configuration of an automation or a script (never sent to the browser)."""
+    component = hass.data.get(entity_id.split(".", 1)[0])
     if component is None or not hasattr(component, "get_entity"):
         return None
     entity = component.get_entity(entity_id)
@@ -36,6 +37,7 @@ def _raw_config(hass: HomeAssistant, entity_id: str) -> dict[str, Any] | None:
 
 
 ADMIN_SEPARATOR = "---"
+MANUAL_DOMAINS = ("automation", "script")
 
 
 def family_text(description: str) -> str:
@@ -103,28 +105,43 @@ def make_lookup(hass: HomeAssistant, language: str) -> Lookup:
         entry = label_reg.async_get_label(label_id)
         return entry.name if entry else label_id.replace("_", " ")
 
+    def current(entity_id: str) -> str | None:
+        state = hass.states.get(entity_id)
+        return state.state if state else None
+
     return Lookup(
         name=name, state_word=state_word, unit=unit, area=area, label=label,
-        lang=phrase_language(language),
+        state=current, lang=phrase_language(language),
     )
 
 
+def script_as_automation(config: dict[str, Any]) -> dict[str, Any]:
+    """A script explained like an automation: only its steps (no When, no Only if)."""
+    return {"actions": config.get("sequence") or []}
+
+
 def describe(hass: HomeAssistant, entity_id: str, language: str | None = None) -> dict[str, Any] | None:
-    """One automation as the family sees it."""
+    """One automation or script as the family sees it."""
     state = hass.states.get(entity_id)
     if state is None:
         return None
     config = _raw_config(hass, entity_id) or {}
     lang = language or hass.config.language or "en"
+    is_script = entity_id.startswith("script.")
+    explained = None
+    if config:
+        explained = explain(make_lookup(hass, lang), script_as_automation(config) if is_script else config)
     return {
-        "explained": explain(make_lookup(hass, lang), config) if config else None,
+        "explained": explained,
         "entity_id": entity_id,
+        "kind": "script" if is_script else "automation",
         "name": state.attributes.get("friendly_name", entity_id),
         "description": family_text(config.get("description") or ""),
         "last_line": _last_lines(hass).get(entity_id),
+        # A script is "on" while it runs; for the family it is a routine they can start.
         "on": state.state == "on",
         "last_run": state.attributes.get("last_triggered"),
-        "next_run": _next_run(hass, config),
+        "next_run": None if is_script else _next_run(hass, config),
     }
 
 
@@ -137,7 +154,7 @@ def build_manual(
     topics: dict[str, dict[str, Any]] = {}
 
     for entry in ent_reg.entities.values():
-        if entry.domain != "automation" or entry.disabled_by or not entry.labels:
+        if entry.domain not in MANUAL_DOMAINS or entry.disabled_by or not entry.labels:
             continue
         item = describe(hass, entry.entity_id, language)
         if item is None:
@@ -166,7 +183,8 @@ def build_manual(
         key=lambda t: labels.index(t["id"]) if labels else t["name"].lower(),
     )
     for topic in ordered:
-        topic["automations"].sort(key=lambda a: a["name"].lower())
+        # Routines (scripts) first: they are what the family can start themselves.
+        topic["automations"].sort(key=lambda a: (a["kind"] != "script", a["name"].lower()))
     return ordered
 
 

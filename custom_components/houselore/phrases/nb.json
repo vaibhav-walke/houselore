@@ -219,5 +219,24 @@
     "mdi:update": [
       "oppdater"
     ]
-  }
+  },
+  "for_set": "{what} så lenge som satt i «{name}» (nå {dur})",
+  "for_set_plain": "{what} så lenge som satt i «{name}»",
+  "for_while": "{what} en stund",
+  "wait_set": "venter så lenge som satt i «{name}» (nå {dur})",
+  "wait_set_plain": "venter så lenge som satt i «{name}»",
+  "wait_while": "venter en stund",
+  "pt_state": "{names} er {state}",
+  "attr_of": "{attr} på {name}",
+  "attrs": {
+    "current_temperature": "temperaturen",
+    "temperature": "innstilt temperatur",
+    "current_humidity": "fuktigheten",
+    "humidity": "fuktigheten",
+    "brightness": "lysstyrken",
+    "battery_level": "batteriet",
+    "volume_level": "volumet",
+    "current_position": "posisjonen"
+  },
+  "unless_then": "med mindre {cond}: {then}"
 }

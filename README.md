@@ -47,7 +47,7 @@ Copy the folder `custom_components/houselore` from the [latest release](https://
 
 ### First step: give your automations labels
 
-The manual and the checker only show automations that have a **label**, and each label becomes one topic (Heating, Garage, Safety …). That's on purpose: automations you don't label (updates, backups, admin tools) never show up for the family. The diary needs no labels.
+The manual and the checker only show automations and scripts that have a **label**, and each label becomes one topic (Heating, Garage, Safety …). That's on purpose: automations you don't label (updates, backups, admin tools) never show up for the family. The diary needs no labels.
 
 The quickest way, a few automations at a time:
 
@@ -55,6 +55,8 @@ The quickest way, a few automations at a time:
 2. Click the **select** button (the tick-box icon at the top of the list) and tick the automations that belong together, for example everything about heating.
 3. Click **Add label** at the top → **Create label**, give it a name and an icon (the icon shows in the manual). Next time, pick the existing label.
 4. Repeat for the next topic. Then add the manual card to a dashboard.
+
+**Scripts too.** A routine the family starts themselves ("Good night", "Leaving home") is usually a script. Label it the same way under **Settings → Automations & scenes → Scripts**, and it shows in that topic as a *routine*, explained step by step.
 
 Optional but worth it: write a short **description** for each labelled automation, in words the family uses. It sits on top in the manual. Anything below a line with only `---` stays hidden, so you can keep admin notes there.
 
@@ -66,13 +68,16 @@ Give automations one or more **labels** (see [First step](#first-step-give-your-
 
 > **When** Garage door becomes open for 10 minutes · **Then** sends a message to Vaibhav
 
-Names, units and state words come from your own Home Assistant, in the user's language. Steps it can't put in words (templates, unusual actions) show the **name you gave that step** in the automation editor (⋮ → Rename), or else "does something else"; it never guesses. A **description** written for your family is optional and shows above it.
+Names, units and state words come from your own Home Assistant, in the user's language. A waiting time that comes from a setting is spelled out: *"Back door goes from closed to open for the time set in “Door alert minutes” (now 10 minutes)"*. Steps it can't put in words (templates, unusual actions) show the **name you gave that step** in the automation editor (⋮ → Rename), or else "does something else"; it never guesses. A **description** written for your family is optional and shows above it.
+
+**Routines** (labelled scripts) come first in their topic, marked *Routine*, with their steps under *Then*. Turn on `run_buttons` to give them a **Start** button; it needs two taps, so a stray tap never runs anything. It's off by default: think about which routines the family should start from a dashboard (never put one that unlocks a door there).
 
 ```yaml
 type: custom:houselore-manual-card
 title: How the house works      # optional; "" hides the title
 labels: [heating, garage]        # optional: only these labels, in this order
 open: false                      # optional: start with all topics open
+run_buttons: false               # optional: Start button on routines (scripts)
 ```
 
 **Keep admin notes in the same description.** Everything below a line with only `---` is for admins and never shown on the cards:
@@ -129,22 +134,34 @@ The diary is stored in Home Assistant's own storage and survives restarts.
 
 ## Checker
 
-For every automation with a label, Houselore checks:
+For every automation and script with a label, Houselore checks:
 
 | Warning | When |
 | --- | --- |
 | Description may be out of date | The family description mentions a number or time (10 minutes, 7°, 23:00) that the setup doesn't contain |
+| Description names something it doesn't use | The family description names a device or setting (two words or more, such as "Back door") that the steps don't use any more. Area names and one-word names never count |
 | Technical words in the family description | Entity ids or template code above the `---` line |
 | Uses something that no longer exists | A step points at an entity Home Assistant no longer has |
 | Steps can't be explained | Template steps without a name (⋮ → Rename in the editor) |
 
-*Learn more* opens the automation, and each warning says how to fix it. A missing device in an automation that is switched off gets a calmer warning (nothing goes wrong until it's switched on again). Warnings disappear by themselves once fixed. Checks run at start-up, after automations are reloaded or relabelled, and every 6 hours.
+It also checks every **dashboard** (not strategy dashboards) for cards that point at entities Home Assistant no longer has.
 
-**What the checker is not:** a clean-up tool for the whole house. It only checks the automations your family sees in the manual (the ones with a label) and asks one question: *can the family trust what the manual says?* For house-wide clean-up (unknown entities in every automation, script and dashboard, unused helpers and so on), use [Spook](https://github.com/frenck/spook). The two work well together. Spook also reports missing entities in every automation, so for a labelled one you may see that warning from both; the description and naming warnings are Houselore's own.
+*Learn more* opens the automation, script or dashboard, and each warning says how to fix it. A missing device in an automation that is switched off gets a calmer warning (nothing goes wrong until it's switched on again). Warnings disappear by themselves once fixed. Checks run at start-up, after automations, scripts or dashboards change or are relabelled, and every 6 hours.
+
+### Checks card (admins)
+
+All of Houselore's warnings in one list, each opening the automation, script or dashboard it's about. Other users see a short note instead; the list itself is only ever sent to admins.
+
+```yaml
+type: custom:houselore-checks-card
+title: Houselore checks          # optional; "" hides the title
+```
+
+**What the checker is not:** a clean-up tool for the whole house. It only checks the automations your family sees in the manual (the ones with a label) and asks one question: *can the family trust what the manual says?* For house-wide clean-up (unknown entities in every automation and script, unused helpers and so on), use [Spook](https://github.com/frenck/spook). The two work well together. Spook also reports missing entities in automations and dashboards, so you may see that kind of warning from both; the description and naming warnings are Houselore's own.
 
 ## Known limitations
 
-- **The manual explains automations only**, and only the ones with a label. Scripts and scenes they run show by name.
+- **The manual explains labelled automations and scripts.** Scenes, and scripts without a label, show by name where they are used.
 - **The diary starts when you install Houselore** and holds what automations write with `logbook.log` or `houselore.add_entry` (and runs, if you turn that on). It is not a log of every state change; Home Assistant's own Logbook and History are for that.
 - **Some steps can't be put in words**, usually templates. They show the step's name if it has one, otherwise "does something else"; the checker lists them.
 - **No per-person views.** Everyone signed in to Home Assistant sees the same cards (see above).
@@ -178,8 +195,8 @@ Deleting the integration also deletes the diary's saved days.
 | v0.3 | Explanations from the real setup (When / Only if / Then), English and Norwegian |
 | v0.4 | Checker in Repairs: out-of-date descriptions, technical words, missing entities, unnamed steps |
 | v0.5 | 8 languages, own icon, diagnostics |
-| v0.6 (planned) | Scripts in the manual; "for 10 minutes" from template durations; clearer numeric triggers; full trigger lists. See [ROADMAP.md](ROADMAP.md) |
-| later | Checker: dashboard style rules; a card listing the warnings |
+| v0.6 | Scripts (routines) in the manual with an optional Start button; waiting times from settings ("now 10 minutes"); attribute and multi-entity numeric triggers; event triggers by their own name; checker for scripts, names a description no longer uses, and dashboards; checks card for admins |
+| later | See [ROADMAP.md](ROADMAP.md) |
 
 ## Languages
 

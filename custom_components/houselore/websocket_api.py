@@ -51,9 +51,9 @@ async def ws_manual(hass: HomeAssistant, connection: websocket_api.ActiveConnect
 )
 @websocket_api.async_response
 async def ws_explain(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-    """One automation's explanation."""
-    if not msg["entity_id"].startswith("automation."):
-        connection.send_error(msg["id"], "not_found", "Not an automation")
+    """One automation's or script's explanation."""
+    if not msg["entity_id"].startswith(("automation.", "script.")):
+        connection.send_error(msg["id"], "not_found", "Not an automation or script")
         return
     lang = await async_prepare(hass, msg.get("language"))
     item = describe(hass, msg["entity_id"], lang)

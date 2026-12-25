@@ -64,6 +64,14 @@
     "missing_entities_off": {
       "title": "«{name}» (desactivada) usa algo que ya no existe",
       "description": "**{name}** está desactivada, así que ahora no falla nada, pero usa **{entities}**, que Home Assistant ya no tiene. Corrige esos pasos antes de volver a activarla, o quítale la etiqueta si no debe estar en el manual."
+    },
+    "description_unused_names": {
+      "title": "«{name}»: la descripción nombra algo que no usa",
+      "description": "La descripción familiar de **{name}** menciona **{names}**, pero sus pasos ya no lo usan. Si la automatización cambió, actualiza la descripción para que el manual siga siendo correcto.\n\nÁbrela con *Más información*. Este aviso desaparece solo cuando coincidan."
+    },
+    "dashboard_missing_entities": {
+      "title": "El panel «{name}» muestra {count} elemento(s) que ya no existen",
+      "description": "El panel **{name}** tiene tarjetas para **{entities}**, que Home Assistant ya no tiene. Esas tarjetas muestran un error o nada. Sustitúyelas o elimínalas (ábrelo con *Más información*).\n\nEste aviso desaparece solo cuando no falte nada."
     }
   }
 }

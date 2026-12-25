@@ -228,5 +228,24 @@
     "mdi:cloud-check": [
       "reservekopie"
     ]
-  }
+  },
+  "for_set": "{what} zo lang als ingesteld in “{name}” (nu {dur})",
+  "for_set_plain": "{what} zo lang als ingesteld in “{name}”",
+  "for_while": "{what} een tijdje",
+  "wait_set": "wacht zo lang als ingesteld in “{name}” (nu {dur})",
+  "wait_set_plain": "wacht zo lang als ingesteld in “{name}”",
+  "wait_while": "wacht een tijdje",
+  "pt_state": "{names} is {state}",
+  "attr_of": "{attr} van {name}",
+  "attrs": {
+    "current_temperature": "temperatuur",
+    "temperature": "ingestelde temperatuur",
+    "current_humidity": "luchtvochtigheid",
+    "humidity": "luchtvochtigheid",
+    "brightness": "helderheid",
+    "battery_level": "batterij",
+    "volume_level": "volume",
+    "current_position": "positie"
+  },
+  "unless_then": "tenzij {cond}: {then}"
 }

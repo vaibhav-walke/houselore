@@ -225,5 +225,24 @@
     "mdi:cloud-check": [
       "sikkerhedskopi"
     ]
-  }
+  },
+  "for_set": "{what} så længe som angivet i “{name}” (nu {dur})",
+  "for_set_plain": "{what} så længe som angivet i “{name}”",
+  "for_while": "{what} et stykke tid",
+  "wait_set": "venter så længe som angivet i “{name}” (nu {dur})",
+  "wait_set_plain": "venter så længe som angivet i “{name}”",
+  "wait_while": "venter et stykke tid",
+  "pt_state": "{names} er {state}",
+  "attr_of": "{attr} på {name}",
+  "attrs": {
+    "current_temperature": "temperaturen",
+    "temperature": "den indstillede temperatur",
+    "current_humidity": "fugtigheden",
+    "humidity": "fugtigheden",
+    "brightness": "lysstyrken",
+    "battery_level": "batteriet",
+    "volume_level": "lydstyrken",
+    "current_position": "positionen"
+  },
+  "unless_then": "medmindre {cond}: {then}"
 }

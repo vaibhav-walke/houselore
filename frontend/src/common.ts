@@ -2,6 +2,8 @@
 
 export interface Hass {
   callWS<T>(msg: Record<string, unknown>): Promise<T>;
+  callService(domain: string, service: string, data?: Record<string, unknown>): Promise<unknown>;
+  user?: { is_admin?: boolean };
   connection: {
     subscribeMessage<T>(cb: (msg: T) => void, msg: Record<string, unknown>): Promise<() => void>;
   };

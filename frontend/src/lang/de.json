@@ -25,5 +25,22 @@
   "title": "Titel (leer blendet ihn aus)",
   "labels": "Nur diese Labels (leer = alle)",
   "open": "Mit allen Themen geöffnet starten",
-  "max_height": "Höhe, ab der gescrollt wird (z. B. 320px)"
+  "max_height": "Höhe, ab der gescrollt wird (z. B. 320px)",
+  "routine": "Routine",
+  "running": "Läuft",
+  "start": "Starten",
+  "start_confirm": "Zum Starten erneut tippen",
+  "started": "Gestartet",
+  "run_buttons": "Starten-Taste bei Routinen zeigen",
+  "checks_title": "Houselore-Prüfungen",
+  "checks_none": "Nichts zu tun. Das Handbuch passt zur Einrichtung.",
+  "checks_admin_only": "Nur Administratoren sehen die Houselore-Prüfungen.",
+  "checks_disabled": "Die Prüfung ist in den Houselore-Optionen ausgeschaltet.",
+  "rule_description_numbers": "Beschreibung nennt eine Zahl, die es in der Einrichtung nicht gibt",
+  "rule_description_admin_words": "Technische Wörter in der Familienbeschreibung",
+  "rule_missing_entities": "Verwendet etwas, das es nicht mehr gibt",
+  "rule_missing_entities_off": "Ausgeschaltet, verwendet etwas, das es nicht mehr gibt",
+  "rule_unnamed_steps": "Schritte ohne verständlichen Namen",
+  "rule_description_unused_names": "Beschreibung nennt etwas, das nicht verwendet wird",
+  "rule_dashboard_missing_entities": "Dashboard zeigt Dinge, die es nicht mehr gibt"
 }

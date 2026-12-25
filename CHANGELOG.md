@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.6.0 — Chapter Three
+
+**Routines in the manual.** Label a script (Good night, Leaving home …) and it shows in that topic as a *routine*, first in the list, with its steps under *Then*. The card can give routines a **Start** button (`run_buttons: true`, off by default); it needs two taps. The family still never gets a script's configuration, only sentences.
+
+**Waiting times are never dropped.** A trigger such as "open *for* `{{ states('input_number.door_alert_minutes') }}` minutes" now reads *"… for the time set in “Door alert minutes” (now 10 minutes)"*. Any other template in a waiting time reads "for a while", and a templated delay "waits a while", instead of nothing or "does something else".
+
+**Clearer numeric triggers.** A trigger or condition on an attribute reads *"Study heater's temperature goes below 8° for 30 minutes"* instead of "something else happens". Several entities in one numeric trigger are all named ("A, B and 2 more"), not only the first.
+
+**Event triggers by their own name.** A trigger on a phone-notification button that you named in the editor ("Robin taps Open the gate") shows that name instead of a generic sentence.
+
+**The checker looks further.**
+- Labelled **scripts** are checked like automations (*Learn more* opens the script).
+- New warning: **the description names something it doesn't use** — a device or setting of two words or more, mentioned in the family description but no longer used anywhere in the steps. Area names, the automation's own name and one-word names never count.
+- New warning: **a dashboard shows things that no longer exist** (cards pointing at missing entities). Strategy dashboards are skipped.
+- Checks also run after scripts or dashboards change.
+
+**Checks card.** `custom:houselore-checks-card` lists all of Houselore's warnings in one place for admins, each opening what it's about. Non-admins see a short note; the list stays admin-only.
+
+**Fix:** an *if* step with only an *otherwise* part read "if … : ; otherwise …". It now reads "unless …: …".
+
+All new texts are in all 8 languages.
+
 ## 0.5.0 — Chapter Two
 
 **Six new languages:** Swedish, Danish, German, Dutch, French and Spanish, on the cards, in the explained manual, in the diary icons, on the setup screens and in the Repairs warnings. Houselore follows each person's Home Assistant language (sv-SE, de-CH, … use the base language) and falls back to English. The new languages wait for a native speaker's check.

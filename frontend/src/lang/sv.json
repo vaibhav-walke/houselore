@@ -25,5 +25,22 @@
   "title": "Titel (tom döljer den)",
   "labels": "Bara dessa etiketter (tomt = alla)",
   "open": "Börja med alla ämnen öppna",
-  "max_height": "Höjd innan den rullar (t.ex. 320px)"
+  "max_height": "Höjd innan den rullar (t.ex. 320px)",
+  "routine": "Rutin",
+  "running": "Körs",
+  "start": "Starta",
+  "start_confirm": "Tryck igen för att starta",
+  "started": "Startad",
+  "run_buttons": "Visa en Starta-knapp på rutiner",
+  "checks_title": "Houselore-kontroller",
+  "checks_none": "Inget att åtgärda. Handboken stämmer med inställningarna.",
+  "checks_admin_only": "Bara administratörer kan se Houselores kontroller.",
+  "checks_disabled": "Kontrollen är avstängd i Houselores alternativ.",
+  "rule_description_numbers": "Beskrivningen nämner ett tal som inte finns i inställningarna",
+  "rule_description_admin_words": "Tekniska ord i familjebeskrivningen",
+  "rule_missing_entities": "Använder något som inte finns längre",
+  "rule_missing_entities_off": "Avstängd, använder något som inte finns längre",
+  "rule_unnamed_steps": "Steg utan namn i vardagligt språk",
+  "rule_description_unused_names": "Beskrivningen nämner något den inte använder",
+  "rule_dashboard_missing_entities": "Instrumentpanelen visar saker som inte finns längre"
 }

@@ -64,6 +64,14 @@
     "missing_entities_off": {
       "title": "“{name}” (slået fra) bruger noget, der ikke findes længere",
       "description": "**{name}** er slået fra, så intet går galt lige nu, men den bruger **{entities}**, som Home Assistant ikke har længere. Ret de trin, før du slår den til igen, eller fjern dens etiket, hvis den ikke skal stå i manualen."
+    },
+    "description_unused_names": {
+      "title": "“{name}”: beskrivelsen nævner noget, den ikke bruger",
+      "description": "Familiebeskrivelsen af **{name}** nævner **{names}**, men trinnene bruger det ikke længere. Hvis automatiseringen er ændret, så opdater beskrivelsen, så håndbogen passer.\n\nÅbn den med *Læs mere*. Advarslen forsvinder af sig selv, når de passer sammen."
+    },
+    "dashboard_missing_entities": {
+      "title": "Dashboardet “{name}” viser {count} ting, der ikke findes længere",
+      "description": "Dashboardet **{name}** har kort til **{entities}**, som Home Assistant ikke har længere. Kortene viser en fejl eller ingenting. Udskift eller fjern dem (åbn med *Læs mere*).\n\nAdvarslen forsvinder af sig selv, når intet mangler."
     }
   }
 }

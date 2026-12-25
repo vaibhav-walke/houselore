@@ -64,6 +64,14 @@
     "missing_entities_off": {
       "title": "«{name}» (slått av) bruker noe som ikke finnes lenger",
       "description": "**{name}** er slått av, så ingenting går galt nå, men den bruker **{entities}**, som Home Assistant ikke har lenger. Rett opp de stegene før du slår den på igjen, eller fjern etiketten hvis den ikke skal være i bruksanvisningen."
+    },
+    "description_unused_names": {
+      "title": "«{name}»: beskrivelsen nevner noe den ikke bruker",
+      "description": "Familiebeskrivelsen av **{name}** nevner **{names}**, men stegene bruker ikke det lenger. Har automasjonen endret seg, oppdater beskrivelsen så håndboka stemmer.\n\nÅpne den med *Les mer*. Varselet forsvinner av seg selv når de stemmer overens."
+    },
+    "dashboard_missing_entities": {
+      "title": "Dashbordet «{name}» viser {count} ting som ikke finnes lenger",
+      "description": "Dashbordet **{name}** har kort for **{entities}**, som Home Assistant ikke har lenger. Kortene viser en feil eller ingenting. Bytt dem ut eller fjern dem (åpne med *Les mer*).\n\nVarselet forsvinner av seg selv når ingenting mangler."
     }
   }
 }

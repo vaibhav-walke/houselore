@@ -64,6 +64,14 @@
     "missing_entities_off": {
       "title": "« {name} » (désactivée) utilise quelque chose qui n’existe plus",
       "description": "**{name}** est désactivée, donc rien ne se passe mal pour l’instant, mais elle utilise **{entities}**, que Home Assistant n’a plus. Corrigez ces étapes avant de la réactiver, ou retirez son étiquette si elle ne doit pas figurer dans le manuel."
+    },
+    "description_unused_names": {
+      "title": "« {name} » : la description cite quelque chose qu’elle n’utilise pas",
+      "description": "La description familiale de **{name}** cite **{names}**, mais ses étapes ne l’utilisent plus. Si l’automatisation a changé, mettez la description à jour pour que le manuel reste juste.\n\nOuvrez-la avec *En savoir plus*. Cet avertissement disparaît de lui-même dès qu’elles concordent."
+    },
+    "dashboard_missing_entities": {
+      "title": "Le tableau de bord « {name} » affiche {count} élément(s) qui n’existent plus",
+      "description": "Le tableau de bord **{name}** a des cartes pour **{entities}**, que Home Assistant n’a plus. Ces cartes affichent une erreur ou rien. Remplacez-les ou supprimez-les (ouvrez avec *En savoir plus*).\n\nCet avertissement disparaît de lui-même dès que plus rien ne manque."
     }
   }
 }

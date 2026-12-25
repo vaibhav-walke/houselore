@@ -25,5 +25,22 @@
   "title": "Titel (leeg verbergt hem)",
   "labels": "Alleen deze labels (leeg = alle)",
   "open": "Beginnen met alle onderwerpen open",
-  "max_height": "Hoogte voordat er gescrold wordt (bijv. 320px)"
+  "max_height": "Hoogte voordat er gescrold wordt (bijv. 320px)",
+  "routine": "Routine",
+  "running": "Bezig",
+  "start": "Start",
+  "start_confirm": "Tik nogmaals om te starten",
+  "started": "Gestart",
+  "run_buttons": "Startknop tonen bij routines",
+  "checks_title": "Houselore-controles",
+  "checks_none": "Niets te doen. De handleiding klopt met de instellingen.",
+  "checks_admin_only": "Alleen beheerders zien de Houselore-controles.",
+  "checks_disabled": "De controle staat uit in de Houselore-opties.",
+  "rule_description_numbers": "Beschrijving noemt een getal dat niet in de instellingen staat",
+  "rule_description_admin_words": "Technische woorden in de gezinsbeschrijving",
+  "rule_missing_entities": "Gebruikt iets dat niet meer bestaat",
+  "rule_missing_entities_off": "Uitgeschakeld, gebruikt iets dat niet meer bestaat",
+  "rule_unnamed_steps": "Stappen zonder naam in gewone taal",
+  "rule_description_unused_names": "Beschrijving noemt iets dat niet gebruikt wordt",
+  "rule_dashboard_missing_entities": "Dashboard toont dingen die niet meer bestaan"
 }

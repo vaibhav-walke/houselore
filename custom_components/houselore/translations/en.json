@@ -64,6 +64,14 @@
     "missing_entities_off": {
       "title": "“{name}” (switched off) uses something that no longer exists",
       "description": "**{name}** is switched off, so nothing goes wrong right now, but it uses **{entities}**, which Home Assistant doesn't have any more. Fix those steps before you switch it on again, or remove its label if it shouldn't be in the manual."
+    },
+    "description_unused_names": {
+      "title": "“{name}”: description names something it doesn't use",
+      "description": "The family description of **{name}** mentions **{names}**, but its steps don't use that any more. If the automation changed, update the description so the manual stays right.\n\nOpen it with *Learn more*. This warning goes away by itself once they agree."
+    },
+    "dashboard_missing_entities": {
+      "title": "Dashboard “{name}” shows {count} thing(s) that no longer exist",
+      "description": "The dashboard **{name}** has cards for **{entities}**, which Home Assistant doesn't have any more. Those cards show an error or nothing. Replace or remove them (open it with *Learn more*).\n\nThis warning goes away by itself once nothing missing is left."
     }
   }
 }

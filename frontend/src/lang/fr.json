@@ -25,5 +25,22 @@
   "title": "Titre (vide pour le masquer)",
   "labels": "Seulement ces étiquettes (vide = toutes)",
   "open": "Commencer avec tous les sujets ouverts",
-  "max_height": "Hauteur avant défilement (ex. 320px)"
+  "max_height": "Hauteur avant défilement (ex. 320px)",
+  "routine": "Routine",
+  "running": "En cours",
+  "start": "Lancer",
+  "start_confirm": "Touchez encore pour lancer",
+  "started": "Lancée",
+  "run_buttons": "Afficher un bouton Lancer sur les routines",
+  "checks_title": "Vérifications Houselore",
+  "checks_none": "Rien à corriger. Le manuel correspond à la configuration.",
+  "checks_admin_only": "Seuls les administrateurs voient les vérifications de Houselore.",
+  "checks_disabled": "La vérification est désactivée dans les options de Houselore.",
+  "rule_description_numbers": "La description cite un nombre absent de la configuration",
+  "rule_description_admin_words": "Mots techniques dans la description familiale",
+  "rule_missing_entities": "Utilise quelque chose qui n’existe plus",
+  "rule_missing_entities_off": "Désactivée, utilise quelque chose qui n’existe plus",
+  "rule_unnamed_steps": "Étapes sans nom en langage courant",
+  "rule_description_unused_names": "La description cite quelque chose qu’elle n’utilise pas",
+  "rule_dashboard_missing_entities": "Le tableau de bord affiche des éléments qui n’existent plus"
 }

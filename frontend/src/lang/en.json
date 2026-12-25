@@ -25,5 +25,22 @@
   "title": "Title (empty hides it)",
   "labels": "Only these labels (empty = all)",
   "open": "Start with all topics open",
-  "max_height": "Height before it scrolls (e.g. 320px)"
+  "max_height": "Height before it scrolls (e.g. 320px)",
+  "routine": "Routine",
+  "running": "Running",
+  "start": "Start",
+  "start_confirm": "Tap again to start",
+  "started": "Started",
+  "run_buttons": "Show a Start button on routines",
+  "checks_title": "Houselore checks",
+  "checks_none": "Nothing to fix. The manual matches the setup.",
+  "checks_admin_only": "Only admins can see Houselore's checks.",
+  "checks_disabled": "The checker is switched off in Houselore's options.",
+  "rule_description_numbers": "Description mentions a number the setup doesn't have",
+  "rule_description_admin_words": "Technical words in the family description",
+  "rule_missing_entities": "Uses something that no longer exists",
+  "rule_missing_entities_off": "Switched off, uses something that no longer exists",
+  "rule_unnamed_steps": "Steps without a plain-language name",
+  "rule_description_unused_names": "Description names something it doesn't use",
+  "rule_dashboard_missing_entities": "Dashboard shows things that no longer exist"
 }

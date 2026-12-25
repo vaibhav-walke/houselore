@@ -230,5 +230,24 @@
     "mdi:cloud-check": [
       "sicherung"
     ]
-  }
+  },
+  "for_set": "{what} so lange, wie in „{name}“ eingestellt (jetzt {dur})",
+  "for_set_plain": "{what} so lange, wie in „{name}“ eingestellt",
+  "for_while": "{what} eine Weile",
+  "wait_set": "wartet so lange, wie in „{name}“ eingestellt (jetzt {dur})",
+  "wait_set_plain": "wartet so lange, wie in „{name}“ eingestellt",
+  "wait_while": "wartet eine Weile",
+  "pt_state": "{names} ist {state}",
+  "attr_of": "{attr} von {name}",
+  "attrs": {
+    "current_temperature": "Temperatur",
+    "temperature": "eingestellte Temperatur",
+    "current_humidity": "Luftfeuchtigkeit",
+    "humidity": "Luftfeuchtigkeit",
+    "brightness": "Helligkeit",
+    "battery_level": "Akku",
+    "volume_level": "Lautstärke",
+    "current_position": "Position"
+  },
+  "unless_then": "außer wenn {cond}: {then}"
 }

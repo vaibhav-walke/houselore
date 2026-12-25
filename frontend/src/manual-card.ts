@@ -3,6 +3,7 @@ import { Hass, haLanguage, makeEditor, t, when } from "./common";
 
 interface Automation {
   entity_id: string;
+  kind?: "automation" | "script";
   name: string;
   description: string;
   on: boolean;
@@ -26,6 +27,8 @@ interface Config {
   title?: string;
   labels?: string[];
   open?: boolean;
+  /** Show a Start button on routines (scripts). Off by default. */
+  run_buttons?: boolean;
 }
 
 export class HouseloreManualCard extends LitElement {
@@ -34,6 +37,8 @@ export class HouseloreManualCard extends LitElement {
     _open: { state: true },
     _error: { state: true },
     _actual: { state: true },
+    _arm: { state: true },
+    _started: { state: true },
   };
 
   private _hass?: Hass;
@@ -43,6 +48,9 @@ export class HouseloreManualCard extends LitElement {
   private _error?: string;
   private _loadedAt = 0;
   private _actual = new Set<string>();
+  private _arm?: string;
+  private _started?: string;
+  private _armTimer?: number;
 
   static getStubConfig() {
     return {};
@@ -131,10 +139,16 @@ export class HouseloreManualCard extends LitElement {
 
   private _item(a: Automation) {
     const hass = this._hass;
+    const routine = a.kind === "script";
+    const chip = routine
+      ? html`<span class="chip routine">${a.on ? t(hass, "running") : t(hass, "routine")}</span>`
+      : html`<span class="chip ${a.on ? "on" : "off"}">${a.on ? t(hass, "on") : t(hass, "off")}</span>`;
     return html`<div class="item">
       <div class="title">
+        ${routine ? html`<ha-icon class="routine-icon" .icon=${"mdi:play-circle-outline"}></ha-icon>` : nothing}
         ${a.name}
-        <span class="chip ${a.on ? "on" : "off"}">${a.on ? t(hass, "on") : t(hass, "off")}</span>
+        ${chip}
+        ${routine && this._config.run_buttons ? this._startButton(a) : nothing}
       </div>
       ${a.description ? html`<div class="desc">${a.description}</div>` : nothing}
       ${this._explained(a)}
@@ -168,6 +182,34 @@ export class HouseloreManualCard extends LitElement {
         ? html`<div class="ex-body">${part("when_h", ex.when)}${part("only_if_h", ex.only_if)}${part("then_h", ex.then)}</div>`
         : nothing}
     </div>`;
+  }
+
+  /** Two taps to start a routine, so a stray tap never runs anything. */
+  private _startButton(a: Automation) {
+    const hass = this._hass;
+    const armed = this._arm === a.entity_id;
+    const done = this._started === a.entity_id;
+    return html`<button class="start ${armed ? "armed" : ""}" ?disabled=${a.on || done}
+      @click=${() => this._start(a.entity_id)}>
+      ${done ? t(hass, "started") : armed ? t(hass, "start_confirm") : t(hass, "start")}</button>`;
+  }
+
+  private async _start(entityId: string) {
+    if (!this._hass) return;
+    window.clearTimeout(this._armTimer);
+    if (this._arm !== entityId) {
+      this._arm = entityId;
+      this._armTimer = window.setTimeout(() => (this._arm = undefined), 4000);
+      return;
+    }
+    this._arm = undefined;
+    try {
+      await this._hass.callService("script", "turn_on", { entity_id: entityId });
+      this._started = entityId;
+      window.setTimeout(() => (this._started = undefined), 4000);
+    } catch (err) {
+      this._started = undefined;
+    }
   }
 
   private _toggleActual(id: string) {
@@ -215,6 +257,13 @@ export class HouseloreManualCard extends LitElement {
     .chip { font-size: 11px; padding: 1px 8px; border-radius: 10px; font-weight: 500; }
     .chip.on { background: color-mix(in srgb, var(--success-color, #4caf50) 20%, transparent); color: var(--success-color, #4caf50); }
     .chip.off { background: color-mix(in srgb, var(--secondary-text-color) 18%, transparent); color: var(--secondary-text-color); }
+    .chip.routine { background: color-mix(in srgb, var(--primary-color) 16%, transparent); color: var(--primary-color); }
+    .routine-icon { --mdc-icon-size: 18px; color: var(--primary-color); }
+    .start { all: unset; cursor: pointer; margin-left: auto; font-size: 12px; font-weight: 500; padding: 3px 12px;
+      border-radius: 14px; color: var(--text-primary-color, #fff); background: var(--primary-color); }
+    .start.armed { background: var(--warning-color, #ff9800); }
+    .start[disabled] { opacity: 0.55; cursor: default; }
+    .start:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
   `;
 }
 
@@ -222,4 +271,5 @@ export const HouseloreManualCardEditor = makeEditor(() => [
   { name: "title", selector: { text: {} } },
   { name: "labels", selector: { label: { multiple: true } } },
   { name: "open", selector: { boolean: {} } },
+  { name: "run_buttons", selector: { boolean: {} } },
 ]);

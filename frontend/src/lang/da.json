@@ -25,5 +25,22 @@
   "title": "Titel (tom skjuler den)",
   "labels": "Kun disse etiketter (tom = alle)",
   "open": "Start med alle emner åbne",
-  "max_height": "Højde før den ruller (f.eks. 320px)"
+  "max_height": "Højde før den ruller (f.eks. 320px)",
+  "routine": "Rutine",
+  "running": "Kører",
+  "start": "Start",
+  "start_confirm": "Tryk igen for at starte",
+  "started": "Startet",
+  "run_buttons": "Vis en Start-knap på rutiner",
+  "checks_title": "Houselore-tjek",
+  "checks_none": "Intet at rette. Håndbogen passer med opsætningen.",
+  "checks_admin_only": "Kun administratorer kan se Houselores tjek.",
+  "checks_disabled": "Tjekket er slået fra i Houselores indstillinger.",
+  "rule_description_numbers": "Beskrivelsen nævner et tal, opsætningen ikke har",
+  "rule_description_admin_words": "Tekniske ord i familiebeskrivelsen",
+  "rule_missing_entities": "Bruger noget, der ikke findes længere",
+  "rule_missing_entities_off": "Slået fra, bruger noget, der ikke findes længere",
+  "rule_unnamed_steps": "Trin uden et navn i almindelige ord",
+  "rule_description_unused_names": "Beskrivelsen nævner noget, den ikke bruger",
+  "rule_dashboard_missing_entities": "Dashboardet viser ting, der ikke findes længere"
 }

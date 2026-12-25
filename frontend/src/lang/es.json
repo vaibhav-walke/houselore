@@ -25,5 +25,22 @@
   "title": "Título (vacío lo oculta)",
   "labels": "Solo estas etiquetas (vacío = todas)",
   "open": "Empezar con todos los temas abiertos",
-  "max_height": "Altura antes de desplazarse (p. ej. 320px)"
+  "max_height": "Altura antes de desplazarse (p. ej. 320px)",
+  "routine": "Rutina",
+  "running": "En marcha",
+  "start": "Iniciar",
+  "start_confirm": "Toca otra vez para iniciar",
+  "started": "Iniciada",
+  "run_buttons": "Mostrar un botón Iniciar en las rutinas",
+  "checks_title": "Comprobaciones de Houselore",
+  "checks_none": "Nada que arreglar. El manual coincide con la configuración.",
+  "checks_admin_only": "Solo los administradores ven las comprobaciones de Houselore.",
+  "checks_disabled": "La comprobación está desactivada en las opciones de Houselore.",
+  "rule_description_numbers": "La descripción menciona un número que la configuración no tiene",
+  "rule_description_admin_words": "Palabras técnicas en la descripción familiar",
+  "rule_missing_entities": "Usa algo que ya no existe",
+  "rule_missing_entities_off": "Desactivada, usa algo que ya no existe",
+  "rule_unnamed_steps": "Pasos sin un nombre en lenguaje sencillo",
+  "rule_description_unused_names": "La descripción nombra algo que no usa",
+  "rule_dashboard_missing_entities": "El panel muestra cosas que ya no existen"
 }

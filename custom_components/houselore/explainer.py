@@ -32,6 +32,16 @@ _KNOWN_EVENTS = {
     "automation_reloaded": "ev_reload",
 }
 _TEMPLATE = re.compile(r"\{\{|\{%")
+# A template that reads one setting: states('input_number.x') or states.input_number.x.state
+_SETTING = re.compile(
+    r"""states\(\s*['"](input_number\.[a-z0-9_]+)['"]\s*\)|states\.(input_number\.[a-z0-9_]+)\.state"""
+)
+_ANY_ENTITY = re.compile(r"\b[a-z_]+\.[a-z0-9_]+\b")
+_UNIT_KEYS = {"s": "seconds", "sec": "seconds", "second": "seconds", "seconds": "seconds",
+              "min": "minutes", "minute": "minutes", "minutes": "minutes",
+              "h": "hours", "hour": "hours", "hours": "hours", "d": "days", "day": "days", "days": "days"}
+# Attributes whose values are temperatures, shown with a degree sign.
+_TEMP_ATTRS = {"current_temperature", "temperature", "target_temp_low", "target_temp_high"}
 
 
 @dataclass
@@ -43,6 +53,8 @@ class Lookup:
     unit: Callable[[str], str] = lambda entity_id: ""
     area: Callable[[str], str] = lambda area_id: area_id
     label: Callable[[str], str] = lambda label_id: label_id
+    # Current state of an entity, used only to say what a setting is now set to.
+    state: Callable[[str], str | None] = lambda entity_id: None
     lang: str = "en"
     trigger_ids: dict[str, str] = field(default_factory=dict)
     _t: dict[str, Any] = field(init=False, repr=False)
@@ -159,9 +171,117 @@ def _value(lk: Lookup, entity_id: str, value: Any) -> str:
     return f"{value:g}{(' ' + unit) if unit and unit != '°C' else ('°' if unit == '°C' else '')}" if isinstance(value, (int, float)) else str(value)
 
 
+def _setting_of(template: str) -> str | None:
+    """The one input_number a template reads, if it reads exactly one entity."""
+    found = {a or b for a, b in _SETTING.findall(template)}
+    if len(found) != 1:
+        return None
+    setting = next(iter(found))
+    others = {e for e in _ANY_ENTITY.findall(template) if e != setting and e.split(".")[0] in ("input_number", "sensor", "number", "input_text", "input_select", "binary_sensor", "input_boolean")}
+    return None if others else setting
+
+
+def _template_duration(lk: Lookup, value: Any) -> tuple[str | None, str | None] | None:
+    """(setting name, its current duration) for a duration that reads one setting.
+
+    Returns None when the value has no template; (None, None) when it has one
+    Houselore can't follow, so the caller says "a while" instead of nothing.
+    """
+    if isinstance(value, dict):
+        templated = {k: v for k, v in value.items() if _is_template(v)}
+        if not templated:
+            return None
+        if len(templated) != 1 or len(value) != 1:
+            return (None, None)
+        key, template = next(iter(templated.items()))
+        unit = _UNIT_KEYS.get(key)
+    elif _is_template(value):
+        key, template, unit = None, value, None
+    else:
+        return None
+    setting = _setting_of(template)
+    if not setting:
+        return (None, None)
+    name = lk.name(setting)
+    if unit is None:
+        unit = _UNIT_KEYS.get((lk.unit(setting) or "").strip().lower())
+    current = lk.state(setting)
+    dur = None
+    if unit and current not in (None, "", "unknown", "unavailable"):
+        try:
+            dur = _duration(lk, {unit: float(current)})
+        except (TypeError, ValueError):
+            dur = None
+    return (name, dur)
+
+
+def _for_phrase(lk: Lookup, base: str, text: str, value: Any) -> str:
+    """text + its waiting time; base is "for" or "wait". A time is never dropped."""
+    if value is None:
+        return text
+    templ = _template_duration(lk, value)
+    if templ is not None:
+        name, dur = templ
+        if name and dur:
+            return lk.t(f"{base}_set", what=text, name=name, dur=dur)
+        if name:
+            return lk.t(f"{base}_set_plain", what=text, name=name)
+        return lk.t(f"{base}_while", what=text)
+    dur = _duration(lk, value)
+    if dur:
+        return lk.t(base, what=text, dur=dur) if base == "for" else lk.t("wait", dur=dur)
+    return lk.t(f"{base}_while", what=text)
+
+
 def _with_for(lk: Lookup, text: str, conf: dict) -> str:
-    dur = _duration(lk, conf.get("for")) if conf.get("for") is not None else None
-    return lk.t("for", what=text, dur=dur) if dur else text
+    return _for_phrase(lk, "for", text, conf.get("for"))
+
+
+def _attr_name(lk: Lookup, entity_id: str, attribute: str) -> str:
+    """ "Office heater's temperature" for an attribute of an entity."""
+    words = lk.raw("attrs")
+    attr = words.get(attribute) if isinstance(words, dict) else None
+    return lk.t("attr_of", name=lk.name(entity_id), attr=attr or attribute.replace("_", " "))
+
+
+def _attr_value(lk: Lookup, attribute: str, value: Any) -> str:
+    if isinstance(value, (int, float)):
+        return f"{value:g}°" if attribute in _TEMP_ATTRS else f"{value:g}"
+    if isinstance(value, str) and "." in value and not _is_template(value):
+        return lk.name(value)
+    return str(value)
+
+
+def _numeric_text(lk: Lookup, conf: dict, keys: tuple[str, str, str]) -> str | None:
+    """Shared by numeric_state triggers and conditions. keys: (between, above, below)."""
+    eids = [e for e in _list(conf.get("entity_id")) if isinstance(e, str)]
+    if not eids or conf.get("value_template"):
+        return None
+    attribute = conf.get("attribute")
+    if attribute is not None and (not isinstance(attribute, str) or _is_template(attribute)):
+        return None
+    first = eids[0]
+    if attribute:
+        names = [_attr_name(lk, e, attribute) for e in eids]
+        names = list(dict.fromkeys(names))
+        if len(names) > 3:
+            name = lk.t("n_more", first=", ".join(names[:2]), n=len(names) - 2)
+        else:
+            name = _join(lk, names, "or")
+        fmt = lambda v: _attr_value(lk, attribute, v)  # noqa: E731
+    else:
+        name = _names(lk, eids, word="or")
+        fmt = lambda v: _value(lk, first, v)  # noqa: E731
+    above, below = conf.get("above"), conf.get("below")
+    if _is_template(above) or _is_template(below):
+        return None
+    if above is not None and below is not None:
+        return lk.t(keys[0], name=name, low=fmt(above), high=fmt(below))
+    if above is not None:
+        return lk.t(keys[1], name=name, value=fmt(above))
+    if below is not None:
+        return lk.t(keys[2], name=name, value=fmt(below))
+    return None
 
 
 # ---- step names ----------------------------------------------------------
@@ -188,6 +308,10 @@ def _named(lk: Lookup, step: Any, text: str | None) -> str | None:
 
 
 def trigger_text(lk: Lookup, trig: Any) -> str:
+    if isinstance(trig, dict) and (trig.get("trigger") or trig.get("platform")) == "event":
+        alias = trig.get("alias")
+        if isinstance(alias, str) and alias.strip():
+            return alias.strip()  # the author's own name for this event says more
     return _named(lk, trig, _trigger_text(lk, trig)) or lk.raw("other_trigger")
 
 
@@ -255,18 +379,8 @@ def _trigger_text(lk: Lookup, trig: Any) -> str:
             text = lk.t("changes", name=name)
         return _with_for(lk, text, trig)
     if kind == "numeric_state":
-        eid = _list(trig.get("entity_id"))[0] if trig.get("entity_id") else ""
-        if not eid or trig.get("attribute") or trig.get("value_template"):
-            return lk.raw("other_trigger")
-        name = lk.name(eid)
-        above, below = trig.get("above"), trig.get("below")
-        if above is not None and below is not None:
-            text = lk.t("between_v", name=name, low=_value(lk, eid, above), high=_value(lk, eid, below))
-        elif above is not None:
-            text = lk.t("above", name=name, value=_value(lk, eid, above))
-        elif below is not None:
-            text = lk.t("below", name=name, value=_value(lk, eid, below))
-        else:
+        text = _numeric_text(lk, trig, ("between_v", "above", "below"))
+        if text is None:
             return lk.raw("other_trigger")
         return _with_for(lk, text, trig)
     if kind == "sun":
@@ -314,9 +428,13 @@ def _purpose_trigger(lk: Lookup, kind: str, trig: dict) -> str:
     key = f"pt_{name}"
     words = lk._t.get(key)
     options = trig.get("options") or {}
-    dur = _duration(lk, options.get("for")) if options.get("for") is not None else None
-    if words and dur:
-        return lk.t("pt_for", names=names, state=words[1], dur=dur)
+    wait = options.get("for")
+    if words and wait is not None:
+        dur = _duration(lk, wait) if _template_duration(lk, wait) is None else None
+        if dur:
+            return lk.t("pt_for", names=names, state=words[1], dur=dur)
+        # A waiting time that comes from a setting (or a template): say so, never drop it.
+        return _for_phrase(lk, "for", lk.t("pt_state", names=names, state=words[1]), wait)
     if words:
         return lk.t("pt_event", names=names, verb=words[0])
     return lk.t("pt_event", names=names, verb=name.replace("_", " "))
@@ -346,18 +464,7 @@ def _condition_text(lk: Lookup, cond: Any, depth: int = 0) -> str | None:
         text = lk.t("is", name=_names(lk, eids), state=_join(lk, states).replace(f" {lk.raw('and')} ", " / "))
         return _with_for(lk, text, cond)
     if kind == "numeric_state":
-        eid = _list(cond.get("entity_id"))[0] if cond.get("entity_id") else ""
-        if not eid or cond.get("attribute") or cond.get("value_template"):
-            return lk.raw("custom_cond")
-        name = lk.name(eid)
-        above, below = cond.get("above"), cond.get("below")
-        if above is not None and below is not None:
-            return lk.t("between_v", name=name, low=_value(lk, eid, above), high=_value(lk, eid, below))
-        if above is not None:
-            return lk.t("is_above", name=name, value=_value(lk, eid, above))
-        if below is not None:
-            return lk.t("is_below", name=name, value=_value(lk, eid, below))
-        return lk.raw("custom_cond")
+        return _numeric_text(lk, cond, ("between_v", "is_above", "is_below")) or lk.raw("custom_cond")
     if kind == "time":
         parts = []
         after, before = cond.get("after"), cond.get("before")
@@ -441,8 +548,7 @@ def _action_text(lk: Lookup, step: Any, depth: int = 0) -> str | None:
     if "variables" in step and len(step) <= 2:
         return None
     if "delay" in step:
-        dur = _duration(lk, step["delay"])
-        return lk.t("wait", dur=dur) if dur else lk.raw("do_other")
+        return _for_phrase(lk, "wait", "", step["delay"])
     if "wait_for_trigger" in step:
         triggers = [trigger_text(lk, tr) for tr in _list(step["wait_for_trigger"])]
         what = _join(lk, triggers, "or")
@@ -456,10 +562,12 @@ def _action_text(lk: Lookup, step: Any, depth: int = 0) -> str | None:
     if "if" in step:
         cond = _join(lk, conditions_text(lk, step["if"], depth + 1)) or lk.raw("custom_cond")
         then = _join(lk, actions_text(lk, step.get("then"), depth + 1))
-        if step.get("else"):
-            otherwise = _join(lk, actions_text(lk, step.get("else"), depth + 1))
+        otherwise = _join(lk, actions_text(lk, step.get("else"), depth + 1)) if step.get("else") else ""
+        if otherwise and not then:
+            return lk.t("unless_then", cond=cond, then=otherwise)  # "if closed: (nothing); otherwise close"
+        if otherwise:
             return lk.t("if_then_else", cond=cond, then=then, otherwise=otherwise)
-        return lk.t("if_then", cond=cond, then=then)
+        return lk.t("if_then", cond=cond, then=then) if then else None
     if "choose" in step:
         cases = choose_cases(lk, step, depth)
         if not cases:

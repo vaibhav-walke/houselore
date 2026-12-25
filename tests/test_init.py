@@ -219,3 +219,68 @@ async def test_removing_deletes_the_diary(hass: HomeAssistant, hass_storage) -> 
     await hass.config_entries.async_remove(entry.entry_id)
     await hass.async_block_till_done()
     assert f"{DOMAIN}.diary" not in hass_storage
+
+
+async def test_scripts_in_the_manual(hass: HomeAssistant, hass_ws_client, hass_read_only_access_token) -> None:
+    """A labelled script is a routine in the manual: Then only, never its configuration."""
+    await _setup(hass)
+    assert await async_setup_component(hass, "script", {"script": {"evening_routine": {
+        "alias": "Evening routine",
+        "description": "Turns everything off for the night.\n---\nAdmin: uses light.porch.",
+        "sequence": [{"action": "light.turn_off", "target": {"entity_id": "light.porch"}}],
+    }}})
+    await hass.async_block_till_done()
+    label = lr.async_get(hass).async_create("Evening")
+    reg = er.async_get(hass)
+    reg.async_update_entity("script.evening_routine", labels={label.label_id})
+    reg.async_update_entity("automation.office_to_10_at_20_00", labels={label.label_id})
+
+    client = await hass_ws_client(hass, hass_read_only_access_token)
+    await client.send_json({"id": 1, "type": "houselore/manual"})
+    msg = await client.receive_json()
+    assert msg["success"]
+    items = msg["result"]["topics"][0]["automations"]
+    assert [i["kind"] for i in items] == ["script", "automation"]  # routines first
+    routine = items[0]
+    assert routine["name"] == "Evening routine"
+    assert routine["description"] == "Turns everything off for the night."
+    assert routine["explained"]["when"] == [] and routine["explained"]["only_if"] == []
+    assert routine["explained"]["then"] == ["turns off porch"]
+    assert "sequence" not in str(msg["result"]) and "light.porch" not in str(msg["result"])
+
+    await client.send_json({"id": 2, "type": "houselore/explain", "entity_id": "script.evening_routine"})
+    msg = await client.receive_json()
+    assert msg["success"] and msg["result"]["kind"] == "script"
+
+
+async def test_checker_covers_scripts_and_dashboards(hass: HomeAssistant) -> None:
+    from homeassistant.helpers import issue_registry as ir
+
+    await _setup(hass)
+    assert await async_setup_component(hass, "script", {"script": {"old_routine": {
+        "alias": "Old routine",
+        "sequence": [{"action": "light.turn_on", "target": {"entity_id": "light.gone"}}],
+    }}})
+    await hass.async_block_till_done()
+    label = lr.async_get(hass).async_create("Lights")
+    er.async_get(hass).async_update_entity("script.old_routine", labels={label.label_id})
+
+    class Dashboard:
+        def __init__(self):
+            self.config = {"title": "Phones"}
+
+        async def async_load(self, force):
+            return {"views": [{"cards": [{"type": "tile", "entity": "sensor.gone"}]}]}
+
+    class Lovelace:
+        def __init__(self):
+            self.dashboards = {"phones": Dashboard()}
+
+    hass.data["lovelace"] = Lovelace()
+    await hass.data[DOMAIN]["checker"].async_run()
+    issues = ir.async_get(hass)
+    script_issue = issues.async_get_issue(DOMAIN, "missing_entities.script_old_routine")
+    assert script_issue is not None and script_issue.learn_more_url == "/config/script/edit/old_routine"
+    dash_issue = issues.async_get_issue(DOMAIN, "dashboard_missing_entities.phones")
+    assert dash_issue is not None
+    assert dash_issue.translation_placeholders == {"name": "Phones", "entities": "sensor.gone", "count": "1"}

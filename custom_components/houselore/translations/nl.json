@@ -64,6 +64,14 @@
     "missing_entities_off": {
       "title": "„{name}” (uitgeschakeld) gebruikt iets dat niet meer bestaat",
       "description": "**{name}** staat uit, dus er gaat nu niets mis, maar het gebruikt **{entities}**, dat Home Assistant niet meer heeft. Herstel die stappen voordat je het weer aanzet, of verwijder het label als het niet in de handleiding hoort."
+    },
+    "description_unused_names": {
+      "title": "“{name}”: beschrijving noemt iets dat niet gebruikt wordt",
+      "description": "De gezinsbeschrijving van **{name}** noemt **{names}**, maar de stappen gebruiken dat niet meer. Is de automatisering veranderd, werk dan de beschrijving bij zodat de handleiding klopt.\n\nOpen haar met *Meer informatie*. Deze waarschuwing verdwijnt vanzelf zodra ze overeenkomen."
+    },
+    "dashboard_missing_entities": {
+      "title": "Dashboard “{name}” toont {count} ding(en) die niet meer bestaan",
+      "description": "Het dashboard **{name}** heeft kaarten voor **{entities}**, die Home Assistant niet meer heeft. Die kaarten tonen een fout of niets. Vervang of verwijder ze (open met *Meer informatie*).\n\nDeze waarschuwing verdwijnt vanzelf zodra er niets meer ontbreekt."
     }
   }
 }
