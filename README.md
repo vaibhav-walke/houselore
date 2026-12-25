@@ -66,7 +66,7 @@ The cards are loaded by the integration itself; no dashboard resource is needed.
 
 Give automations one or more **labels** (see [First step](#first-step-give-your-automations-labels)). Each label becomes a topic, and each automation in it is explained from its triggers, conditions and actions, for example:
 
-> **When** Garage door becomes open for 10 minutes · **Then** sends a message to Vaibhav
+> **When** Garage door becomes open for 10 minutes · **Then** sends a message to Robin
 
 Names, units and state words come from your own Home Assistant, in the user's language. A waiting time that comes from a setting is spelled out: *"Back door goes from closed to open for the time set in “Door alert minutes” (now 10 minutes)"*. Steps it can't put in words (templates, unusual actions) show the **name you gave that step** in the automation editor (⋮ → Rename), or else "does something else"; it never guesses. A **description** written for your family is optional and shows above it.
 
@@ -83,11 +83,11 @@ run_buttons: false               # optional: Start button on routines (scripts)
 **Keep admin notes in the same description.** Everything below a line with only `---` is for admins and never shown on the cards:
 
 ```text
-When Vaibhav drives away in the Tesla and the garage is open, his phone
-shows Keep open for 30 seconds. If he doesn't tap it, the garage closes.
+When Robin drives away in the car and the garage is open, their phone
+shows Keep open for 30 seconds. If they don't tap it, the garage closes.
 
 ---
-Uses cover.garage_garage_door and the high-importance "Garage" channel.
+Uses cover.garage_door and the high-importance "Garage" channel.
 ```
 
 Each automation also shows the newest diary line it caused ("Last did 20:00: Office heater set 17° → 10°").

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1
+
+**Made-up names in the examples and tests.** The README example and the tests now use invented people (Robin, Kim) instead of real ones, as the project's own rules ask. No change to how Houselore works.
+
 ## 0.6.0 — Chapter Three
 
 **Routines in the manual.** Label a script (Good night, Leaving home …) and it shows in that topic as a *routine*, first in the list, with its steps under *Then*. The card can give routines a **Start** button (`run_buttons: true`, off by default); it needs two taps. The family still never gets a script's configuration, only sentences.

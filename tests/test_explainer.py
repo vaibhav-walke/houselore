@@ -4,10 +4,10 @@ from custom_components.houselore.explainer import Lookup, explain
 
 NAMES = {
     "cover.garage_door": "Garage door",
-    "person.vaibhav": "Vaibhav",
-    "person.bhagyashri": "Bhagyashri",
+    "person.robin": "Robin",
+    "person.kim": "Kim",
     "zone.home": "Home",
-    "script.notify_vaibhav": "Notify Vaibhav",
+    "script.notify_robin": "Notify Robin",
     "lock.front_door": "Front door lock",
     "climate.office": "Office heater",
     "input_boolean.vacation_mode": "Vacation mode",
@@ -28,12 +28,12 @@ def lk(lang="en"):
 def test_garage_left_open():
     out = explain(lk(), {
         "triggers": [{"trigger": "state", "entity_id": "cover.garage_door", "to": "open", "for": {"minutes": 10}}],
-        "actions": [{"action": "script.notify_vaibhav", "data": {"message": "Garage open"}}],
+        "actions": [{"action": "script.notify_robin", "data": {"message": "Garage open"}}],
     })
     assert out == {
         "when": ["Garage door becomes open for 10 minutes"],
         "only_if": [],
-        "then": ["sends a message to Vaibhav"],
+        "then": ["sends a message to Robin"],
     }
 
 
@@ -55,29 +55,29 @@ def test_choose_options_become_lines_named_by_trigger():
             {"trigger": "time", "at": "23:00:00", "id": "late"},
         ],
         "actions": [{"choose": [
-            {"conditions": [{"condition": "trigger", "id": "long"}], "sequence": [{"action": "script.notify_vaibhav"}]},
+            {"conditions": [{"condition": "trigger", "id": "long"}], "sequence": [{"action": "script.notify_robin"}]},
             {"conditions": [{"condition": "trigger", "id": "late"}], "sequence": [{"action": "lock.lock", "target": {"entity_id": "lock.front_door"}}]},
         ]}],
     })
     assert out["then"] == [
-        "After “Front door lock becomes unlocked for 30 minutes”: sends a message to Vaibhav",
+        "After “Front door lock becomes unlocked for 30 minutes”: sends a message to Robin",
         "After “every day at 23:00”: locks Front door lock",
     ]
 
 
 def test_same_result_options_merge():
-    option = {"conditions": [{"condition": "template", "value_template": "{{ x }}"}], "sequence": [{"action": "script.notify_vaibhav"}]}
+    option = {"conditions": [{"condition": "template", "value_template": "{{ x }}"}], "sequence": [{"action": "script.notify_robin"}]}
     out = explain(lk(), {"triggers": [], "actions": [{"choose": [option, option]}]})
-    assert out["then"] == ["sends a message to Vaibhav"]
+    assert out["then"] == ["sends a message to Robin"]
 
 
 def test_people_sun_and_labels():
     out = explain(lk(), {
-        "triggers": [{"trigger": "state", "entity_id": ["person.vaibhav", "person.bhagyashri"], "to": "home"}],
+        "triggers": [{"trigger": "state", "entity_id": ["person.robin", "person.kim"], "to": "home"}],
         "conditions": [{"condition": "state", "entity_id": "sun.sun", "state": "below_horizon"}],
         "actions": [{"action": "light.turn_on", "target": {"label_id": "outdoor_lights"}}],
     })
-    assert out["when"] == ["Vaibhav or Bhagyashri becomes home"]
+    assert out["when"] == ["Robin or Kim becomes home"]
     assert out["only_if"] == ["it is dark"]
     assert out["then"] == ["turns on Outdoor lights"]
 

@@ -72,6 +72,6 @@ def test_identical_line_skipped():
 
 def test_cause_follows_latest_change():
     entries = []
-    _add(entries, 1000, "Office heater", "set 17° → 18°", {"type": "user", "name": "Vaibhav"})
+    _add(entries, 1000, "Office heater", "set 17° → 18°", {"type": "user", "name": "Robin"})
     _add(entries, 1010, "Office heater", "set 18° → 10°", {"type": "automation", "name": "Reset"})
     assert entries[0]["cause"]["name"] == "Reset"
