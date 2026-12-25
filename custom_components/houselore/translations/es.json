@@ -72,6 +72,10 @@
     "dashboard_missing_entities": {
       "title": "El panel «{name}» muestra {count} elemento(s) que ya no existen",
       "description": "El panel **{name}** tiene tarjetas para **{entities}**, que Home Assistant ya no tiene. Esas tarjetas muestran un error o nada. Sustitúyelas o elimínalas (ábrelo con *Más información*).\n\nEste aviso desaparece solo cuando no falte nada."
+    },
+    "dashboard_text_numbers": {
+      "title": "Panel «{name}»: el texto puede estar desactualizado",
+      "description": "El texto del panel **{name}** menciona **{values}**, pero ninguna automatización, script ni ajuste de la casa lo tiene. Si algo cambió, actualiza el texto para que la familia lea lo correcto (ábrelo con *Más información*).\n\n¿Era solo un ejemplo? Ignora este aviso. Desaparece solo cuando coincidan."
     }
   }
 }

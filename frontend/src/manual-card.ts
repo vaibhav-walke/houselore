@@ -29,6 +29,8 @@ interface Config {
   open?: boolean;
   /** Show a Start button on routines (scripts). Off by default. */
   run_buttons?: boolean;
+  /** "list" (default): topics open in place. "grid": topic tiles; tap one to open it. */
+  layout?: "list" | "grid";
 }
 
 export class HouseloreManualCard extends LitElement {
@@ -39,6 +41,7 @@ export class HouseloreManualCard extends LitElement {
     _actual: { state: true },
     _arm: { state: true },
     _started: { state: true },
+    _selected: { state: true },
   };
 
   private _hass?: Hass;
@@ -51,6 +54,7 @@ export class HouseloreManualCard extends LitElement {
   private _arm?: string;
   private _started?: string;
   private _armTimer?: number;
+  private _selected?: string;
 
   static getStubConfig() {
     return {};
@@ -111,14 +115,52 @@ export class HouseloreManualCard extends LitElement {
             ? nothing
             : this._topics.length === 0
               ? html`<p class="muted">${t(hass, "empty_manual")}</p>`
-              : this._topics.map((topic) => this._topic(topic))}
+              : this._config.layout === "grid"
+                ? this._grid(this._topics)
+                : this._topics.map((topic) => this._topic(topic))}
       </div>
     </ha-card>`;
   }
 
+  private _color(topic: Topic) {
+    return topic.color ? `var(--${topic.color}-color, ${topic.color})` : "var(--primary-color)";
+  }
+
+  /** Grid layout: one tile per topic; tapping a tile opens just that topic. */
+  private _grid(topics: Topic[]) {
+    const hass = this._hass;
+    const open = topics.find((x) => x.id === this._selected);
+    if (open) {
+      return html`<div class="detail">
+        <button class="back" @click=${() => (this._selected = undefined)}>
+          <ha-icon .icon=${"mdi:arrow-left"}></ha-icon>${t(hass, "back")}
+        </button>
+        <div class="detail-head">
+          <span class="icon" style="color:${this._color(open)}">
+            <ha-icon .icon=${open.icon || "mdi:book-open-variant"}></ha-icon></span>
+          <span class="name">${open.name}</span>
+        </div>
+        ${open.description ? html`<p class="muted">${open.description}</p>` : nothing}
+        ${open.automations.map((a) => this._item(a))}
+      </div>`;
+    }
+    return html`<div class="grid">
+      ${topics.map(
+        (topic) => html`<button class="tile" @click=${() => (this._selected = topic.id)}>
+          <span class="icon" style="color:${this._color(topic)}">
+            <ha-icon .icon=${topic.icon || "mdi:book-open-variant"}></ha-icon></span>
+          <span class="tile-text">
+            <span class="tile-name">${topic.name}</span>
+            ${topic.description ? html`<span class="tile-sub">${topic.description}</span>` : nothing}
+          </span>
+        </button>`,
+      )}
+    </div>`;
+  }
+
   private _topic(topic: Topic) {
     const open = this._open.has(topic.id);
-    const color = topic.color ? `var(--${topic.color}-color, ${topic.color})` : "var(--primary-color)";
+    const color = this._color(topic);
     return html`<div class="topic">
       <button class="head" aria-expanded=${open} @click=${() => this._toggle(topic.id)}>
         <span class="icon" style="color:${color}">
@@ -257,6 +299,18 @@ export class HouseloreManualCard extends LitElement {
     .chip { font-size: 11px; padding: 1px 8px; border-radius: 10px; font-weight: 500; }
     .chip.on { background: color-mix(in srgb, var(--success-color, #4caf50) 20%, transparent); color: var(--success-color, #4caf50); }
     .chip.off { background: color-mix(in srgb, var(--secondary-text-color) 18%, transparent); color: var(--secondary-text-color); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; padding: 4px 0; }
+    .tile { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px;
+      padding: 12px; border-radius: 16px; border: 1px solid var(--divider-color); min-width: 0; }
+    .tile:hover { background: color-mix(in srgb, var(--primary-text-color) 5%, transparent); }
+    .tile:focus-visible { outline: 2px solid var(--primary-color); }
+    .tile-text { display: flex; flex-direction: column; min-width: 0; }
+    .tile-name { font-size: 15px; font-weight: 500; color: var(--primary-text-color); }
+    .tile-sub { font-size: 12px; color: var(--secondary-text-color); line-height: 1.35; }
+    .detail-head { display: flex; align-items: center; gap: 12px; margin: 4px 0; }
+    .back { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-size: 13px;
+      color: var(--primary-color); --mdc-icon-size: 18px; margin: 4px 0; }
+    .back:focus-visible { outline: 2px solid var(--primary-color); border-radius: 6px; }
     .chip.routine { background: color-mix(in srgb, var(--primary-color) 16%, transparent); color: var(--primary-color); }
     .routine-icon { --mdc-icon-size: 18px; color: var(--primary-color); }
     .start { all: unset; cursor: pointer; margin-left: auto; font-size: 12px; font-weight: 500; padding: 3px 12px;
@@ -267,8 +321,20 @@ export class HouseloreManualCard extends LitElement {
   `;
 }
 
-export const HouseloreManualCardEditor = makeEditor(() => [
+export const HouseloreManualCardEditor = makeEditor((hass) => [
   { name: "title", selector: { text: {} } },
+  {
+    name: "layout",
+    selector: {
+      select: {
+        mode: "dropdown",
+        options: [
+          { value: "list", label: t(hass, "layout_list") },
+          { value: "grid", label: t(hass, "layout_grid") },
+        ],
+      },
+    },
+  },
   { name: "labels", selector: { label: { multiple: true } } },
   { name: "open", selector: { boolean: {} } },
   { name: "run_buttons", selector: { boolean: {} } },

@@ -72,6 +72,10 @@
     "dashboard_missing_entities": {
       "title": "Dashboard „{name}“ zeigt {count} Ding(e), die es nicht mehr gibt",
       "description": "Das Dashboard **{name}** hat Karten für **{entities}**, die Home Assistant nicht mehr kennt. Diese Karten zeigen einen Fehler oder nichts. Ersetze oder entferne sie (öffnen mit *Mehr erfahren*).\n\nDiese Warnung verschwindet von selbst, sobald nichts mehr fehlt."
+    },
+    "dashboard_text_numbers": {
+      "title": "Dashboard „{name}“: Text ist vielleicht veraltet",
+      "description": "Der Text auf dem Dashboard **{name}** nennt **{values}**, aber keine Automatisierung, kein Skript und keine Einstellung im Haus hat das. Wenn sich etwas geändert hat, passe den Text an, damit die Familie das Richtige liest (öffnen mit *Mehr erfahren*).\n\nWar es nur ein Beispiel? Ignoriere die Warnung. Sie verschwindet von selbst, sobald beides übereinstimmt."
     }
   }
 }

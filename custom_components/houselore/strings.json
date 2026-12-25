@@ -72,6 +72,10 @@
     "dashboard_missing_entities": {
       "title": "Dashboard “{name}” shows {count} thing(s) that no longer exist",
       "description": "The dashboard **{name}** has cards for **{entities}**, which Home Assistant doesn't have any more. Those cards show an error or nothing. Replace or remove them (open it with *Learn more*).\n\nThis warning goes away by itself once nothing missing is left."
+    },
+    "dashboard_text_numbers": {
+      "title": "Dashboard “{name}”: text may be out of date",
+      "description": "The text on the dashboard **{name}** mentions **{values}**, but no automation, script or setting in the house has that. If something changed, update the text so the family reads the truth (open it with *Learn more*).\n\nWas it only an example? Ignore this warning. It goes away by itself once they agree."
     }
   }
 }

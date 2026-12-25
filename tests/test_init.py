@@ -270,7 +270,10 @@ async def test_checker_covers_scripts_and_dashboards(hass: HomeAssistant) -> Non
             self.config = {"title": "Phones"}
 
         async def async_load(self, force):
-            return {"views": [{"cards": [{"type": "tile", "entity": "sensor.gone"}]}]}
+            return {"views": [{"cards": [
+                {"type": "tile", "entity": "sensor.gone"},
+                {"type": "markdown", "content": "## Office\nBack to 10 °C at 20:00, every 45 minutes."},
+            ]}]}
 
     class Lovelace:
         def __init__(self):
@@ -284,3 +287,7 @@ async def test_checker_covers_scripts_and_dashboards(hass: HomeAssistant) -> Non
     dash_issue = issues.async_get_issue(DOMAIN, "dashboard_missing_entities.phones")
     assert dash_issue is not None
     assert dash_issue.translation_placeholders == {"name": "Phones", "entities": "sensor.gone", "count": "1"}
+    # 10 °C and 20:00 are in the office automation; 45 minutes is nowhere in the house.
+    text_issue = issues.async_get_issue(DOMAIN, "dashboard_text_numbers.phones")
+    assert text_issue is not None
+    assert text_issue.translation_placeholders["values"] == "Office: 45"

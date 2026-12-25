@@ -118,3 +118,22 @@ def test_dashboard_entities_and_missing():
     found = check_dashboard(config, lambda e: e != "sensor.gone")
     assert found == {"entities": "sensor.gone", "count": "1"}
     assert check_dashboard(config, lambda e: True) is None
+
+
+# ---- 0.7: dashboard text that no longer matches the setup ---------------
+
+from custom_components.houselore.checks import check_dashboard_text, dashboard_texts  # noqa: E402
+
+
+def test_dashboard_text_numbers():
+    config = {"views": [{"cards": [
+        {"type": "markdown", "content": "## Car charging\nI keep the house under 10 kWh an hour.\n\n1. plug in\n2. done"},
+        {"type": "markdown", "content": "## Heating\nThe office goes to 7° at {{ states('input_datetime.x') }} 20:00."},
+        {"type": "tile", "entity": "light.x"},
+    ]}]}
+    texts = dashboard_texts(config)
+    assert len(texts) == 2
+    # The setup has 9.3 (not 10), 7 and 20:00: only "10" is out of date; list numbers are ignored.
+    found = check_dashboard_text(texts, {9.3, 7.0}, {"20:00"})
+    assert found == {"values": "Car charging: 10", "count": "1"}
+    assert check_dashboard_text(texts, {10.0, 7.0}, {"20:00"}) is None

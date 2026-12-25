@@ -42,5 +42,10 @@
   "rule_missing_entities_off": "Switched off, uses something that no longer exists",
   "rule_unnamed_steps": "Steps without a plain-language name",
   "rule_description_unused_names": "Description names something it doesn't use",
-  "rule_dashboard_missing_entities": "Dashboard shows things that no longer exist"
+  "rule_dashboard_missing_entities": "Dashboard shows things that no longer exist",
+  "rule_dashboard_text_numbers": "Dashboard text may be out of date",
+  "layout": "Layout",
+  "layout_list": "List",
+  "layout_grid": "Topic tiles",
+  "back": "Back"
 }

@@ -23,6 +23,7 @@ const DETAIL: Record<string, string> = {
   unnamed_steps: "count",
   description_unused_names: "names",
   dashboard_missing_entities: "entities",
+  dashboard_text_numbers: "values",
 };
 
 const ICON: Record<string, string> = {
@@ -33,6 +34,7 @@ const ICON: Record<string, string> = {
   unnamed_steps: "mdi:tag-text-outline",
   description_unused_names: "mdi:text-search",
   dashboard_missing_entities: "mdi:view-dashboard-outline",
+  dashboard_text_numbers: "mdi:text-box-search-outline",
 };
 
 /** Houselore's Repairs warnings in one list, for admins. */

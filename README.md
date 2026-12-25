@@ -78,7 +78,10 @@ title: How the house works      # optional; "" hides the title
 labels: [heating, garage]        # optional: only these labels, in this order
 open: false                      # optional: start with all topics open
 run_buttons: false               # optional: Start button on routines (scripts)
+layout: list                     # optional: "grid" shows one tile per topic
 ```
+
+**Topic tiles** (`layout: grid`): each label becomes a tile with its icon, colour and description as a subtitle ("Garage — Opening, closing and reminders"). Tap a tile to open that topic, *Back* to return. Give your labels a short description (Settings → Areas, labels & zones → Labels) and the tiles explain themselves.
 
 **Keep admin notes in the same description.** Everything below a line with only `---` is for admins and never shown on the cards:
 
@@ -144,7 +147,12 @@ For every automation and script with a label, Houselore checks:
 | Uses something that no longer exists | A step points at an entity Home Assistant no longer has |
 | Steps can't be explained | Template steps without a name (⋮ → Rename in the editor) |
 
-It also checks every **dashboard** (not strategy dashboards) for cards that point at entities Home Assistant no longer has.
+It also checks every **dashboard** (not strategy dashboards):
+
+| Warning | When |
+| --- | --- |
+| Dashboard shows things that no longer exist | A card points at an entity Home Assistant no longer has |
+| Dashboard text may be out of date | A markdown card mentions a number or time that no automation, script or setting in the house contains (template parts and list numbers are skipped). Only an example? Ignore it in Repairs |
 
 *Learn more* opens the automation, script or dashboard, and each warning says how to fix it. A missing device in an automation that is switched off gets a calmer warning (nothing goes wrong until it's switched on again). Warnings disappear by themselves once fixed. Checks run at start-up, after automations, scripts or dashboards change or are relabelled, and every 6 hours.
 
@@ -196,6 +204,7 @@ Deleting the integration also deletes the diary's saved days.
 | v0.4 | Checker in Repairs: out-of-date descriptions, technical words, missing entities, unnamed steps |
 | v0.5 | 8 languages, own icon, diagnostics |
 | v0.6 | Scripts (routines) in the manual with an optional Start button; waiting times from settings ("now 10 minutes"); attribute and multi-entity numeric triggers; event triggers by their own name; checker for scripts, names a description no longer uses, and dashboards; checks card for admins |
+| v0.7 | Topic tiles layout for the manual; checker compares dashboard text with the setup |
 | later | See [ROADMAP.md](ROADMAP.md) |
 
 ## Languages

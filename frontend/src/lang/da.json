@@ -42,5 +42,10 @@
   "rule_missing_entities_off": "Slået fra, bruger noget, der ikke findes længere",
   "rule_unnamed_steps": "Trin uden et navn i almindelige ord",
   "rule_description_unused_names": "Beskrivelsen nævner noget, den ikke bruger",
-  "rule_dashboard_missing_entities": "Dashboardet viser ting, der ikke findes længere"
+  "rule_dashboard_missing_entities": "Dashboardet viser ting, der ikke findes længere",
+  "rule_dashboard_text_numbers": "Dashboardteksten kan være forældet",
+  "layout": "Layout",
+  "layout_list": "Liste",
+  "layout_grid": "Emnefliser",
+  "back": "Tilbage"
 }

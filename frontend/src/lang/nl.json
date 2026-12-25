@@ -42,5 +42,10 @@
   "rule_missing_entities_off": "Uitgeschakeld, gebruikt iets dat niet meer bestaat",
   "rule_unnamed_steps": "Stappen zonder naam in gewone taal",
   "rule_description_unused_names": "Beschrijving noemt iets dat niet gebruikt wordt",
-  "rule_dashboard_missing_entities": "Dashboard toont dingen die niet meer bestaan"
+  "rule_dashboard_missing_entities": "Dashboard toont dingen die niet meer bestaan",
+  "rule_dashboard_text_numbers": "Dashboardtekst is misschien verouderd",
+  "layout": "Indeling",
+  "layout_list": "Lijst",
+  "layout_grid": "Onderwerptegels",
+  "back": "Terug"
 }

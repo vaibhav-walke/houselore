@@ -42,5 +42,10 @@
   "rule_missing_entities_off": "Désactivée, utilise quelque chose qui n’existe plus",
   "rule_unnamed_steps": "Étapes sans nom en langage courant",
   "rule_description_unused_names": "La description cite quelque chose qu’elle n’utilise pas",
-  "rule_dashboard_missing_entities": "Le tableau de bord affiche des éléments qui n’existent plus"
+  "rule_dashboard_missing_entities": "Le tableau de bord affiche des éléments qui n’existent plus",
+  "rule_dashboard_text_numbers": "Le texte du tableau de bord est peut-être dépassé",
+  "layout": "Disposition",
+  "layout_list": "Liste",
+  "layout_grid": "Tuiles par sujet",
+  "back": "Retour"
 }

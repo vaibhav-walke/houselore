@@ -72,6 +72,10 @@
     "dashboard_missing_entities": {
       "title": "Le tableau de bord « {name} » affiche {count} élément(s) qui n’existent plus",
       "description": "Le tableau de bord **{name}** a des cartes pour **{entities}**, que Home Assistant n’a plus. Ces cartes affichent une erreur ou rien. Remplacez-les ou supprimez-les (ouvrez avec *En savoir plus*).\n\nCet avertissement disparaît de lui-même dès que plus rien ne manque."
+    },
+    "dashboard_text_numbers": {
+      "title": "Tableau de bord « {name} » : texte peut-être dépassé",
+      "description": "Le texte du tableau de bord **{name}** cite **{values}**, mais aucune automatisation, aucun script ni réglage de la maison ne contient cela. Si quelque chose a changé, mettez le texte à jour pour que la famille lise ce qui est vrai (ouvrez avec *En savoir plus*).\n\nCe n’était qu’un exemple ? Ignorez cet avertissement. Il disparaît de lui-même dès qu’ils concordent."
     }
   }
 }

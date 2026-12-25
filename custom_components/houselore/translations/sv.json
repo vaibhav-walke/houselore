@@ -72,6 +72,10 @@
     "dashboard_missing_entities": {
       "title": "Instrumentpanelen ”{name}” visar {count} sak(er) som inte finns längre",
       "description": "Instrumentpanelen **{name}** har kort för **{entities}**, som Home Assistant inte har längre. Korten visar ett fel eller ingenting. Byt ut eller ta bort dem (öppna med *Läs mer*).\n\nVarningen försvinner av sig själv när inget saknas."
+    },
+    "dashboard_text_numbers": {
+      "title": "Instrumentpanelen ”{name}”: texten kan vara inaktuell",
+      "description": "Texten på instrumentpanelen **{name}** nämner **{values}**, men ingen automation, skript eller inställning i huset har det. Om något har ändrats, uppdatera texten så att familjen läser det som stämmer (öppna med *Läs mer*).\n\nVar det bara ett exempel? Ignorera varningen. Den försvinner av sig själv när de stämmer överens."
     }
   }
 }

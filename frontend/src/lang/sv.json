@@ -42,5 +42,10 @@
   "rule_missing_entities_off": "Avstängd, använder något som inte finns längre",
   "rule_unnamed_steps": "Steg utan namn i vardagligt språk",
   "rule_description_unused_names": "Beskrivningen nämner något den inte använder",
-  "rule_dashboard_missing_entities": "Instrumentpanelen visar saker som inte finns längre"
+  "rule_dashboard_missing_entities": "Instrumentpanelen visar saker som inte finns längre",
+  "rule_dashboard_text_numbers": "Texten på instrumentpanelen kan vara inaktuell",
+  "layout": "Layout",
+  "layout_list": "Lista",
+  "layout_grid": "Ämnesrutor",
+  "back": "Tillbaka"
 }

@@ -42,5 +42,10 @@
   "rule_missing_entities_off": "Ausgeschaltet, verwendet etwas, das es nicht mehr gibt",
   "rule_unnamed_steps": "Schritte ohne verständlichen Namen",
   "rule_description_unused_names": "Beschreibung nennt etwas, das nicht verwendet wird",
-  "rule_dashboard_missing_entities": "Dashboard zeigt Dinge, die es nicht mehr gibt"
+  "rule_dashboard_missing_entities": "Dashboard zeigt Dinge, die es nicht mehr gibt",
+  "rule_dashboard_text_numbers": "Dashboard-Text ist vielleicht veraltet",
+  "layout": "Layout",
+  "layout_list": "Liste",
+  "layout_grid": "Themenkacheln",
+  "back": "Zurück"
 }

@@ -17,8 +17,12 @@ from .checks import (
     ALL_RULES,
     NAMEABLE_DOMAINS,
     RULE_DASHBOARD,
+    RULE_DASHBOARD_TEXT,
     check_dashboard,
+    check_dashboard_text,
+    dashboard_texts,
     run_checks,
+    setup_numbers,
 )
 from .const import DOMAIN, LOGGER
 from .manual import (
@@ -112,7 +116,18 @@ class Checker:
                     "placeholders": {"name": name, **placeholders},
                 }
 
+        numbers, clocks = self._house_numbers()
         for url_path, title, dash_config in await self._dashboards():
+            text_result = check_dashboard_text(dashboard_texts(dash_config), numbers, clocks)
+            if text_result:
+                issue_id = f"{RULE_DASHBOARD_TEXT}.{url_path or 'overview'}"
+                findings[issue_id] = {
+                    "rule": RULE_DASHBOARD_TEXT,
+                    "translation_key": RULE_DASHBOARD_TEXT,
+                    "entity_id": None,
+                    "url": f"/{url_path or 'lovelace'}",
+                    "placeholders": {"name": title, **text_result},
+                }
             result = check_dashboard(dash_config, exists)
             if result:
                 issue_id = f"{RULE_DASHBOARD}.{url_path or 'overview'}"
@@ -141,6 +156,30 @@ class Checker:
             )
         self.findings = findings
         LOGGER.debug("Houselore checker: %d finding(s)", len(findings))
+
+    def _house_numbers(self) -> tuple[set[float], set[str]]:
+        """Every number and time in all automations and scripts, and every setting's value.
+
+        Dashboard text can be about anything in the house, so it is compared
+        with all of it, not only the labelled automations (fewer false alarms).
+        """
+        hass = self.hass
+        numbers: set[float] = set()
+        clocks: set[str] = set()
+        for domain in MANUAL_DOMAINS:
+            for state in hass.states.async_all(domain):
+                config = _raw_config(hass, state.entity_id)
+                if config:
+                    found_numbers, found_clocks = setup_numbers(config)
+                    numbers |= found_numbers
+                    clocks |= found_clocks
+        for state in hass.states.async_all(("input_number", "number", "input_datetime", "input_text")):
+            values = {"value": state.state}
+            values.update({k: v for k, v in state.attributes.items() if k in ("min", "max", "initial")})
+            found_numbers, found_clocks = setup_numbers(values)
+            numbers |= found_numbers
+            clocks |= found_clocks
+        return numbers, clocks
 
     def _names(self) -> tuple[dict[str, set[str]], set[str]]:
         """Names of devices and settings a description may mention.

@@ -42,5 +42,10 @@
   "rule_missing_entities_off": "Slått av, bruker noe som ikke finnes lenger",
   "rule_unnamed_steps": "Steg uten et navn i vanlige ord",
   "rule_description_unused_names": "Beskrivelsen nevner noe den ikke bruker",
-  "rule_dashboard_missing_entities": "Dashbordet viser ting som ikke finnes lenger"
+  "rule_dashboard_missing_entities": "Dashbordet viser ting som ikke finnes lenger",
+  "rule_dashboard_text_numbers": "Dashbordteksten kan være utdatert",
+  "layout": "Oppsett",
+  "layout_list": "Liste",
+  "layout_grid": "Emnefliser",
+  "back": "Tilbake"
 }

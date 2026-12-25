@@ -42,5 +42,10 @@
   "rule_missing_entities_off": "Desactivada, usa algo que ya no existe",
   "rule_unnamed_steps": "Pasos sin un nombre en lenguaje sencillo",
   "rule_description_unused_names": "La descripción nombra algo que no usa",
-  "rule_dashboard_missing_entities": "El panel muestra cosas que ya no existen"
+  "rule_dashboard_missing_entities": "El panel muestra cosas que ya no existen",
+  "rule_dashboard_text_numbers": "El texto del panel puede estar desactualizado",
+  "layout": "Diseño",
+  "layout_list": "Lista",
+  "layout_grid": "Mosaicos por tema",
+  "back": "Atrás"
 }

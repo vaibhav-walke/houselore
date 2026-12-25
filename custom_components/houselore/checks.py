@@ -19,6 +19,7 @@ RULE_MISSING = "missing_entities"
 RULE_UNNAMED = "unnamed_steps"
 RULE_UNUSED = "description_unused_names"
 RULE_DASHBOARD = "dashboard_missing_entities"
+RULE_DASHBOARD_TEXT = "dashboard_text_numbers"
 
 ALL_RULES = (RULE_NUMBERS, RULE_ADMIN_WORDS, RULE_MISSING, RULE_UNNAMED, RULE_UNUSED)
 
@@ -245,6 +246,60 @@ def check_dashboard(config: Any, exists: Callable[[str], bool]) -> dict[str, str
     if not missing:
         return None
     return {"entities": ", ".join(missing[:5]) + (" …" if len(missing) > 5 else ""), "count": str(len(missing))}
+
+
+_TEMPLATE_BLOCK = re.compile(r"\{\{.*?\}\}|\{%.*?%\}|\{#.*?#\}", re.DOTALL)
+_LIST_MARKER = re.compile(r"(?m)^\s*\d+[.)]\s")
+_HEADING = re.compile(r"^\s*#+\s*")
+
+
+def dashboard_texts(config: Any) -> list[str]:
+    """The text of every markdown card on a dashboard (how-it-works pages and the like)."""
+    found: list[str] = []
+
+    def visit(value: Any) -> None:
+        if isinstance(value, dict):
+            if value.get("type") == "markdown" and isinstance(value.get("content"), str):
+                found.append(value["content"])
+            for item in value.values():
+                visit(item)
+        elif isinstance(value, list):
+            for item in value:
+                visit(item)
+
+    visit(config)
+    return found
+
+
+def _card_title(text: str) -> str:
+    for line in text.splitlines():
+        line = _TEMPLATE_BLOCK.sub("", line).strip()
+        if line:
+            title = _HEADING.sub("", line).strip("*_ ")
+            return title[:40] + ("…" if len(title) > 40 else "")
+    return ""
+
+
+def check_dashboard_text(texts: list[str], numbers: set[float], clocks: set[str]) -> dict[str, str] | None:
+    """Dashboard text promises a number or time that nothing in the setup has.
+
+    numbers/clocks: everything the house's automations, scripts and settings
+    contain (see setup_numbers). Template parts and list numbers are skipped,
+    so only what the family reads as a fact is compared.
+    """
+    missing: list[str] = []
+    for text in texts:
+        clean = _LIST_MARKER.sub(" ", _TEMPLATE_BLOCK.sub(" ", text))
+        found_numbers, found_clocks = description_numbers(clean)
+        values = [c for c in found_clocks if c not in clocks]
+        values += [n for n in found_numbers if round(float(n), 2) not in numbers]
+        title = _card_title(text)
+        for value in dict.fromkeys(values):
+            missing.append(f"{title}: {value}" if title else value)
+    missing = list(dict.fromkeys(missing))
+    if not missing:
+        return None
+    return {"values": "; ".join(missing[:5]) + (" …" if len(missing) > 5 else ""), "count": str(len(missing))}
 
 
 def check_unnamed(lk: Lookup, config: dict[str, Any]) -> dict[str, str] | None:

@@ -72,6 +72,10 @@
     "dashboard_missing_entities": {
       "title": "Dashbordet «{name}» viser {count} ting som ikke finnes lenger",
       "description": "Dashbordet **{name}** har kort for **{entities}**, som Home Assistant ikke har lenger. Kortene viser en feil eller ingenting. Bytt dem ut eller fjern dem (åpne med *Les mer*).\n\nVarselet forsvinner av seg selv når ingenting mangler."
+    },
+    "dashboard_text_numbers": {
+      "title": "Dashbordet «{name}»: teksten kan være utdatert",
+      "description": "Teksten på dashbordet **{name}** nevner **{values}**, men ingen automasjon, skript eller innstilling i huset har det. Har noe endret seg, oppdater teksten så familien leser det som stemmer (åpne med *Les mer*).\n\nVar det bare et eksempel? Ignorer varselet. Det forsvinner av seg selv når de stemmer overens."
     }
   }
 }

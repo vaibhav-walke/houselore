@@ -72,6 +72,10 @@
     "dashboard_missing_entities": {
       "title": "Dashboard “{name}” toont {count} ding(en) die niet meer bestaan",
       "description": "Het dashboard **{name}** heeft kaarten voor **{entities}**, die Home Assistant niet meer heeft. Die kaarten tonen een fout of niets. Vervang of verwijder ze (open met *Meer informatie*).\n\nDeze waarschuwing verdwijnt vanzelf zodra er niets meer ontbreekt."
+    },
+    "dashboard_text_numbers": {
+      "title": "Dashboard “{name}”: tekst is misschien verouderd",
+      "description": "De tekst op het dashboard **{name}** noemt **{values}**, maar geen automatisering, script of instelling in huis heeft dat. Is er iets veranderd, werk dan de tekst bij zodat het gezin leest wat klopt (open met *Meer informatie*).\n\nWas het alleen een voorbeeld? Negeer de waarschuwing. Ze verdwijnt vanzelf zodra ze overeenkomen."
     }
   }
 }

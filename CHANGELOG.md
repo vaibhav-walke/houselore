@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 — Chapter Four
+
+**Topic tiles.** The manual card has a new layout, `layout: grid`: one tile per topic with its icon, colour and the label's description as a subtitle. Tap a tile to open that topic (routines first), and *Back* to return. Nothing extra to write: the tiles use what your labels already have. The old layout stays the default.
+
+**The checker reads your dashboard text.** Many houses explain themselves in markdown cards ("How it works"). Houselore now compares the numbers and times in that text with everything the house's automations, scripts and settings contain, and warns when one matches nothing any more ("Car charging: 10" when the charger now aims for 9.3). Template parts and list numbers are skipped. Was it only an example? Ignore the warning in Repairs.
+
+All new texts are in all 8 languages.
+
 ## 0.6.1
 
 **Made-up names in the examples and tests.** The README example and the tests now use invented people (Robin, Kim) instead of real ones, as the project's own rules ask. No change to how Houselore works.
