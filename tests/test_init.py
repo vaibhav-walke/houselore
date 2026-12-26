@@ -302,3 +302,49 @@ async def test_diary_today_sensor_counts_lines(hass: HomeAssistant) -> None:
     await hass.services.async_call(DOMAIN, "add_entry", {"name": "Porch light", "message": "on"}, blocking=True)
     await hass.async_block_till_done()
     assert hass.states.get("sensor.houselore_diary_lines_today").state == "2"
+
+
+async def test_manual_house_tone_and_right_now(hass: HomeAssistant, hass_ws_client, hass_read_only_access_token) -> None:
+    """tone: house gives a summary sentence; Right now shows only devices with the topic's label."""
+    await _setup(hass)
+    assert await async_setup_component(hass, "input_boolean", {"input_boolean": {"guest_mode": {"name": "Guest mode"}}})
+    await hass.async_block_till_done()
+    label = lr.async_get(hass).async_create("Evening")
+    reg = er.async_get(hass)
+    reg.async_update_entity("automation.office_to_10_at_20_00", labels={label.label_id})
+    reg.async_update_entity("input_boolean.guest_mode", labels={label.label_id})
+
+    client = await hass_ws_client(hass, hass_read_only_access_token)
+    await client.send_json({"id": 1, "type": "houselore/manual", "tone": "house"})
+    msg = await client.receive_json()
+    assert msg["success"]
+    topic = msg["result"]["topics"][0]
+    item = topic["automations"][0]
+    assert item["explained"]["summary"] == "Every day at 20:00, I write it in my diary."
+    assert topic["now"]["states"] == [{"name": "Guest mode", "state": "off"}]
+    assert topic["now"]["next"] is not None
+
+    await client.send_json({"id": 2, "type": "houselore/manual", "tone": "shouty"})
+    assert not (await client.receive_json())["success"]
+
+
+async def test_house_wide_card_settings(hass: HomeAssistant, hass_ws_client, hass_read_only_access_token) -> None:
+    """Houselore → Configure sets the voice for every card; a card's own choice still wins."""
+    entry = await _setup(hass)
+    hass.config_entries.async_update_entry(entry, options={**entry.options, "tone": "house", "intro": True, "right_now": True})
+    await hass.async_block_till_done()
+    label = lr.async_get(hass).async_create("Evening")
+    er.async_get(hass).async_update_entity("automation.office_to_10_at_20_00", labels={label.label_id})
+
+    client = await hass_ws_client(hass, hass_read_only_access_token)
+    await client.send_json({"id": 1, "type": "houselore/manual"})
+    res = (await client.receive_json())["result"]
+    assert res["defaults"] == {"tone": "house", "intro": True, "right_now": True}
+    assert res["topics"][0]["automations"][0]["explained"]["then"] == ["I write it in my diary"]
+
+    await client.send_json({"id": 2, "type": "houselore/manual", "tone": "plain"})
+    res = (await client.receive_json())["result"]
+    assert res["topics"][0]["automations"][0]["explained"]["then"] == ["writes in the diary"]
+
+    await client.send_json({"id": 3, "type": "houselore/diary"})
+    assert (await client.receive_json())["result"]["defaults"]["tone"] == "house"

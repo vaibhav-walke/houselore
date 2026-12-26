@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.0 — Chapter Six
+
+**The house can speak for itself.** New card option `tone: house` (manual and diary): the house talks in the first person. "Then: sends a message to Robin" becomes "I message Robin", and a short automation gets one sentence on top, such as *"If Back door goes from off to on for 10 minutes, I message Robin."* or *"Every day at 20:00, I set Office to 10°."* Only the wording changes: tests check that every name, number and time is the same as in the plain wording, and the sentence is built only from the When / Only if / Then lines. Long automations, ones with "depending on…" branches and ones with steps Houselore can't explain keep just the lists. English and Norwegian for now; other languages stay plain.
+
+**A friendlier frame.**
+- `intro: true` on the manual card: "Hej! I'm Base Camp. Here's how I look after you." (the home's name from Home Assistant), or `intro: "your own text"`.
+- `right_now: true`: each topic opens with a *Right now* line, made only from facts: the state of devices you gave the same label (for example the garage door in *Garage*), the next check and the newest diary line. Nothing is picked by guessing: no label on a device, no state.
+- Friendlier empty manual and diary in the house voice ("Quiet day: I haven't needed to do anything yet.").
+
+**One setting for all cards, or per card.** Houselore → Configure now has *How the cards talk*, *Intro* and *Right now* for the whole house. Each card follows it (`auto`, the default) or chooses its own in the card editor, so the wall tablet can speak as the house while an admin view stays plain.
+
+Everything is off by default, so nothing changes until you choose it.
+
 ## 0.8.0 — Chapter Five
 
 **Diary lines today.** A new sensor, `sensor.houselore_diary_lines_today`, counts today's diary lines, for a dashboard line such as "Things I did for you today: 12". It starts again at 0 at midnight. Only the number: the lines themselves stay in the cards.

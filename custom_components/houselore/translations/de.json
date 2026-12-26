@@ -13,13 +13,16 @@
   "options": {
     "step": {
       "init": {
-        "title": "Tagebuch-Einstellungen",
+        "title": "Einstellungen",
         "data": {
           "days_kept": "Tage aufbewahren",
           "merge_window": "Wiederholungen derselben Sache zusammenfassen innerhalb von",
           "duplicate_window": "Gleiche Zeilen überspringen innerhalb von",
           "log_runs": "Bei jedem Lauf einer Automation eine Zeile schreiben",
-          "checker": "Warnungen unter Einstellungen → Reparaturen anzeigen (Prüfung)"
+          "checker": "Warnungen unter Einstellungen → Reparaturen anzeigen (Prüfung)",
+          "tone": "Wie die Karten sprechen (eine Karte kann selbst wählen)",
+          "intro": "Einleitung auf der Handbuchkarte",
+          "right_now": "Gerade-jetzt-Zeile in jedem Thema"
         }
       }
     }
@@ -82,6 +85,14 @@
     "sensor": {
       "diary_today": {
         "name": "Tagebuchzeilen heute"
+      }
+    }
+  },
+  "selector": {
+    "tone": {
+      "options": {
+        "plain": "Sachlich",
+        "house": "Das Haus spricht (ich, mich)"
       }
     }
   }

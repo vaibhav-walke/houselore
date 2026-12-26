@@ -10,8 +10,18 @@ from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 
-from .const import DOMAIN, SIGNAL_DIARY_UPDATED
+from .const import (
+    CONF_INTRO,
+    CONF_RIGHT_NOW,
+    CONF_TONE,
+    DEFAULT_INTRO,
+    DEFAULT_RIGHT_NOW,
+    DEFAULT_TONE,
+    DOMAIN,
+    SIGNAL_DIARY_UPDATED,
+)
 from .manual import async_prepare, build_manual, describe
+from .phrases import TONE_NAMES
 
 
 @callback
@@ -24,6 +34,18 @@ def async_register(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_checks)
 
 
+def defaults(hass: HomeAssistant) -> dict[str, Any]:
+    """House-wide card settings (Houselore → Configure); a card's own setting wins."""
+    entries = hass.config_entries.async_entries(DOMAIN)
+    opts = entries[0].options if entries else {}
+    tone = opts.get(CONF_TONE, DEFAULT_TONE)
+    return {
+        "tone": tone if tone in TONE_NAMES else DEFAULT_TONE,
+        "intro": bool(opts.get(CONF_INTRO, DEFAULT_INTRO)),
+        "right_now": bool(opts.get(CONF_RIGHT_NOW, DEFAULT_RIGHT_NOW)),
+    }
+
+
 def _diary(hass: HomeAssistant):
     return hass.data.get(DOMAIN, {}).get("diary")
 
@@ -33,13 +55,18 @@ def _diary(hass: HomeAssistant):
         vol.Required("type"): "houselore/manual",
         vol.Optional("labels"): [str],
         vol.Optional("language"): str,
+        vol.Optional("tone"): vol.In(TONE_NAMES),
     }
 )
 @websocket_api.async_response
 async def ws_manual(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """Manual topics."""
     lang = await async_prepare(hass, msg.get("language"))
-    connection.send_result(msg["id"], {"topics": build_manual(hass, msg.get("labels"), lang)})
+    settings = defaults(hass)
+    tone = msg.get("tone", settings["tone"])
+    connection.send_result(
+        msg["id"], {"topics": build_manual(hass, msg.get("labels"), lang, tone), "defaults": settings}
+    )
 
 
 @websocket_api.websocket_command(
@@ -47,6 +74,7 @@ async def ws_manual(hass: HomeAssistant, connection: websocket_api.ActiveConnect
         vol.Required("type"): "houselore/explain",
         vol.Required("entity_id"): str,
         vol.Optional("language"): str,
+        vol.Optional("tone"): vol.In(TONE_NAMES),
     }
 )
 @websocket_api.async_response
@@ -56,7 +84,7 @@ async def ws_explain(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         connection.send_error(msg["id"], "not_found", "Not an automation or script")
         return
     lang = await async_prepare(hass, msg.get("language"))
-    item = describe(hass, msg["entity_id"], lang)
+    item = describe(hass, msg["entity_id"], lang, msg.get("tone", defaults(hass)["tone"]))
     if item is None:
         connection.send_error(msg["id"], "not_found", "Automation not found")
         return
@@ -74,7 +102,7 @@ def ws_diary(hass: HomeAssistant, connection: websocket_api.ActiveConnection, ms
         connection.send_error(msg["id"], "not_loaded", "Houselore is not set up")
         return
     connection.send_result(
-        msg["id"], {"days": diary.days(), "entries": diary.entries(msg.get("day"))}
+        msg["id"], {"days": diary.days(), "entries": diary.entries(msg.get("day")), "defaults": defaults(hass)}
     )
 
 

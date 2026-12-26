@@ -13,13 +13,16 @@
   "options": {
     "step": {
       "init": {
-        "title": "Diary settings",
+        "title": "Settings",
         "data": {
           "days_kept": "Days to keep",
           "merge_window": "Merge repeats of the same item within",
           "duplicate_window": "Skip identical lines within",
           "log_runs": "Write a line every time an automation runs",
-          "checker": "Show warnings in Settings → Repairs (checker)"
+          "checker": "Show warnings in Settings → Repairs (checker)",
+          "tone": "How the cards talk (a card can choose its own)",
+          "intro": "Intro on the manual card",
+          "right_now": "Right now line in each topic"
         }
       }
     }
@@ -82,6 +85,14 @@
     "sensor": {
       "diary_today": {
         "name": "Diary lines today"
+      }
+    }
+  },
+  "selector": {
+    "tone": {
+      "options": {
+        "plain": "Plain",
+        "house": "The house speaks (I, me)"
       }
     }
   }

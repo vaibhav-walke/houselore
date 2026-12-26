@@ -5,6 +5,7 @@ Each language is three JSON files, named by language code (`sv`, `de`, `pt-BR`, 
 | File | What it holds |
 | --- | --- |
 | `custom_components/houselore/phrases/<lang>.json` | The sentences the manual and diary are built from, and the words that pick a diary icon |
+| `custom_components/houselore/phrases/<lang>.house.json` | Optional: the house voice (`tone: house`), the same sentences in the first person ("I turn on …"), plus `summary`, `summary_only`, `summary_time`, `summary_time_only`, `summary_routine` and `then_join` for the one-sentence summary. A sentence it lacks stays plain. Keep every `{placeholder}`: the tests check it |
 | `frontend/src/lang/<lang>.json` | Texts on the cards and in the card editor |
 | `custom_components/houselore/translations/<lang>.json` | Setup screens, options and the Repairs warnings (Home Assistant's own format) |
 

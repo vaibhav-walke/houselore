@@ -17,6 +17,8 @@ interface Config {
   max_height?: string;
   /** Show only the newest N lines, with a "+N earlier" button for the rest. */
   latest?: number;
+  /** "plain" (default) or "house": the house talks about itself. */
+  tone?: "plain" | "house" | "auto";
 }
 
 export class HouseloreDiaryCard extends LitElement {
@@ -40,6 +42,7 @@ export class HouseloreDiaryCard extends LitElement {
   private _openTs?: number;
   private _why: Record<string, string> = {};
   private _showAll = false;
+  private _defaultTone?: string;
 
   static getStubConfig() {
     return {};
@@ -94,10 +97,11 @@ export class HouseloreDiaryCard extends LitElement {
   private async _load() {
     if (!this._hass) return;
     try {
-      const res = await this._hass.callWS<{ days: string[]; entries: Entry[] }>({
+      const res = await this._hass.callWS<{ days: string[]; entries: Entry[]; defaults?: { tone?: string } }>({
         type: "houselore/diary",
         ...(this._day ? { day: this._day } : {}),
       });
+      this._defaultTone = res.defaults?.tone;
       this._days = res.days;
       this._entries = res.entries;
       this._error = undefined;
@@ -137,7 +141,7 @@ export class HouseloreDiaryCard extends LitElement {
               ${!this._entries
                 ? nothing
                 : this._entries.length === 0
-                  ? html`<p class="muted">${t(hass, "empty_diary")}</p>`
+                  ? html`<p class="muted">${t(hass, (this._config.tone && this._config.tone !== "auto" ? this._config.tone : this._defaultTone) === "house" ? "empty_diary_house" : "empty_diary")}</p>`
                   : this._lines(this._entries)}
             </div>`}
     </ha-card>`;
@@ -166,6 +170,7 @@ export class HouseloreDiaryCard extends LitElement {
           type: "houselore/explain",
           entity_id: id,
           ...(haLanguage(this._hass) ? { language: haLanguage(this._hass) } : {}),
+          ...(this._config.tone && this._config.tone !== "auto" ? { tone: this._config.tone } : {}),
         });
         const fromSetup = res.explained?.then?.length ? res.explained.then.map((l) => `• ${l}`).join("\n") : "";
         this._why = { ...this._why, [id]: res.description || fromSetup || t(this._hass, "no_description") };
@@ -242,8 +247,21 @@ export class HouseloreDiaryCard extends LitElement {
   `;
 }
 
-export const HouseloreDiaryCardEditor = makeEditor(() => [
+export const HouseloreDiaryCardEditor = makeEditor((hass) => [
   { name: "title", selector: { text: {} } },
   { name: "max_height", selector: { text: {} } },
+  {
+    name: "tone",
+    selector: {
+      select: {
+        mode: "dropdown",
+        options: [
+          { value: "auto", label: t(hass, "follow_settings") },
+          { value: "plain", label: t(hass, "tone_plain") },
+          { value: "house", label: t(hass, "tone_house") },
+        ],
+      },
+    },
+  },
   { name: "latest", selector: { number: { min: 1, max: 50, mode: "box" } } },
 ]);

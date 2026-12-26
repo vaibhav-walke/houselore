@@ -13,13 +13,16 @@
   "options": {
     "step": {
       "init": {
-        "title": "Dagboksinställningar",
+        "title": "Inställningar",
         "data": {
           "days_kept": "Dagar att spara",
           "merge_window": "Slå ihop upprepningar av samma sak inom",
           "duplicate_window": "Hoppa över identiska rader inom",
           "log_runs": "Skriv en rad varje gång en automation körs",
-          "checker": "Visa varningar under Inställningar → Reparationer (kontroll)"
+          "checker": "Visa varningar under Inställningar → Reparationer (kontroll)",
+          "tone": "Hur korten talar (ett kort kan välja själv)",
+          "intro": "Intro på handbokskortet",
+          "right_now": "Just nu-rad i varje ämne"
         }
       }
     }
@@ -82,6 +85,14 @@
     "sensor": {
       "diary_today": {
         "name": "Dagboksrader i dag"
+      }
+    }
+  },
+  "selector": {
+    "tone": {
+      "options": {
+        "plain": "Saklig",
+        "house": "Huset talar (jag, mig)"
       }
     }
   }

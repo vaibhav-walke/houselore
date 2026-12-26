@@ -50,5 +50,16 @@
   "back": "Tillbaka",
   "earlier": "+ {n} tidigare · visa alla",
   "show_less": "Visa färre",
-  "latest": "Visa bara de senaste raderna (tomt = alla)"
+  "latest": "Visa bara de senaste raderna (tomt = alla)",
+  "intro_plain": "Vad automationerna i {home} gör, ämne för ämne.",
+  "right_now": "Just nu",
+  "tone": "Röst",
+  "tone_plain": "Saklig",
+  "tone_house": "Huset talar (jag, mig)",
+  "intro": "Intro överst",
+  "right_now_opt": "Visa varje ämne just nu",
+  "intro_house": "Vad automationerna i {home} gör, ämne för ämne.",
+  "empty_manual_house": "Inga ämnen än. Ge några automationer en etikett (Inställningar → Automationer → ⋮ → Etiketter); varje etikett blir ett ämne.",
+  "empty_diary_house": "Ingenting hände den här dagen.",
+  "follow_settings": "Samma som Houselore-inställningarna"
 }

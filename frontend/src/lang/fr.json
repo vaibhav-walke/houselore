@@ -50,5 +50,16 @@
   "back": "Retour",
   "earlier": "+ {n} plus tôt · tout afficher",
   "show_less": "Afficher moins",
-  "latest": "Afficher seulement les lignes les plus récentes (vide = toutes)"
+  "latest": "Afficher seulement les lignes les plus récentes (vide = toutes)",
+  "intro_plain": "Ce que font les automatisations de {home}, sujet par sujet.",
+  "right_now": "En ce moment",
+  "tone": "Voix",
+  "tone_plain": "Neutre",
+  "tone_house": "La maison parle (je, moi)",
+  "intro": "Introduction en haut",
+  "right_now_opt": "Montrer chaque sujet en ce moment",
+  "intro_house": "Ce que font les automatisations de {home}, sujet par sujet.",
+  "empty_manual_house": "Pas encore de sujets. Ajoutez une étiquette à quelques automatisations (Paramètres → Automatisations → ⋮ → Étiquettes) ; chaque étiquette devient un sujet.",
+  "empty_diary_house": "Rien ne s’est passé ce jour-là.",
+  "follow_settings": "Comme dans les réglages de Houselore"
 }

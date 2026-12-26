@@ -13,13 +13,16 @@
   "options": {
     "step": {
       "init": {
-        "title": "Dagbogsindstillinger",
+        "title": "Indstillinger",
         "data": {
           "days_kept": "Antal dage, der gemmes",
           "merge_window": "Saml gentagelser af det samme inden for",
           "duplicate_window": "Spring ens linjer over inden for",
           "log_runs": "Skriv en linje, hver gang en automatisering kører",
-          "checker": "Vis advarsler under Indstillinger → Reparationer (tjek)"
+          "checker": "Vis advarsler under Indstillinger → Reparationer (tjek)",
+          "tone": "Hvordan kortene taler (et kort kan vælge selv)",
+          "intro": "Intro på håndbogskortet",
+          "right_now": "Lige nu-linje i hvert emne"
         }
       }
     }
@@ -82,6 +85,14 @@
     "sensor": {
       "diary_today": {
         "name": "Dagbogslinjer i dag"
+      }
+    }
+  },
+  "selector": {
+    "tone": {
+      "options": {
+        "plain": "Saglig",
+        "house": "Huset taler (jeg, mig)"
       }
     }
   }

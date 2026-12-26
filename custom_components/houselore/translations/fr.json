@@ -13,13 +13,16 @@
   "options": {
     "step": {
       "init": {
-        "title": "Réglages du journal",
+        "title": "Réglages",
         "data": {
           "days_kept": "Jours à conserver",
           "merge_window": "Regrouper les répétitions d’un même élément sur",
           "duplicate_window": "Ignorer les lignes identiques sur",
           "log_runs": "Écrire une ligne à chaque exécution d’une automatisation",
-          "checker": "Afficher des avertissements dans Paramètres → Réparations (vérification)"
+          "checker": "Afficher des avertissements dans Paramètres → Réparations (vérification)",
+          "tone": "Comment parlent les cartes (une carte peut choisir)",
+          "intro": "Introduction sur la carte du manuel",
+          "right_now": "Ligne « En ce moment » dans chaque sujet"
         }
       }
     }
@@ -82,6 +85,14 @@
     "sensor": {
       "diary_today": {
         "name": "Lignes du journal aujourd’hui"
+      }
+    }
+  },
+  "selector": {
+    "tone": {
+      "options": {
+        "plain": "Neutre",
+        "house": "La maison parle (je, moi)"
       }
     }
   }

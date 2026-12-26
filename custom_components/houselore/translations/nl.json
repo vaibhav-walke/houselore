@@ -13,13 +13,16 @@
   "options": {
     "step": {
       "init": {
-        "title": "Dagboekinstellingen",
+        "title": "Instellingen",
         "data": {
           "days_kept": "Dagen bewaren",
           "merge_window": "Herhalingen van hetzelfde samenvoegen binnen",
           "duplicate_window": "Identieke regels overslaan binnen",
           "log_runs": "Een regel schrijven elke keer dat een automatisering draait",
-          "checker": "Waarschuwingen tonen onder Instellingen → Reparaties (controle)"
+          "checker": "Waarschuwingen tonen onder Instellingen → Reparaties (controle)",
+          "tone": "Hoe de kaarten praten (een kaart kan zelf kiezen)",
+          "intro": "Intro op de handleidingkaart",
+          "right_now": "Nu-regel in elk onderwerp"
         }
       }
     }
@@ -82,6 +85,14 @@
     "sensor": {
       "diary_today": {
         "name": "Dagboekregels vandaag"
+      }
+    }
+  },
+  "selector": {
+    "tone": {
+      "options": {
+        "plain": "Zakelijk",
+        "house": "Het huis spreekt (ik, mij)"
       }
     }
   }

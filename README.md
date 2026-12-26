@@ -80,7 +80,16 @@ labels: [heating, garage]        # optional: only these labels, in this order
 open: false                      # optional: start with all topics open
 run_buttons: false               # optional: Start button on routines (scripts)
 layout: list                     # optional: "grid" shows one tile per topic
+tone: auto                       # optional: plain, house (the house speaks: I, me) or auto
+intro: auto                      # optional: on ("Hej! I'm <home>."), off, your own text, or auto
+right_now: auto                  # optional: on, off or auto: a "Right now" line in each topic
 ```
+
+**One setting for all cards:** Settings → Devices & services → Houselore → **Configure** sets the voice, the intro and the Right now line for every card at once. A card left on `auto` (the default) follows that setting; a card that chooses its own keeps it, so the wall tablet can speak as the house while an admin view stays plain.
+
+**The house speaks** (`tone: house`, English and Norwegian): actions read in the first person ("I message Robin", "I turn off Porch light"), and a short automation gets one sentence such as *"Every day at 20:00, I set Office to 10°."* It's the same facts in other words: Houselore checks that every name, number and time stays the same, and long or branching automations keep just the step-by-step lists. Tip: if you name steps in the editor, name them the same way ("I pick the cleaning mode"), so they fit in.
+
+**Right now** (`right_now: true`): give a device the same label as the topic (Settings → Entities → the device → Labels, for example the garage door in *Garage*) and the topic opens with *"Right now: Garage door closed · Next check 23:00 · Last did 20:00: …"*. Only labelled devices are shown, never guessed ones.
 
 **Topic tiles** (`layout: grid`): each label becomes a tile with its icon, colour and description as a subtitle ("Garage — Opening, closing and reminders"). Tap a tile to open that topic, *Back* to return. Give your labels a short description (Settings → Areas, labels & zones → Labels) and the tiles explain themselves.
 
@@ -141,6 +150,9 @@ Settings → Devices & services → Houselore → **Configure**:
 | Skip identical lines within | 600 s | Drops exact repeats |
 | Write a line every time an automation runs | off | Noisy for automations that run often |
 | Show warnings in Settings → Repairs | on | The checker, see below |
+| How the cards talk | Plain | *The house speaks* for every card left on `auto` |
+| Intro on the manual card | off | "Hej! I'm <home>. Here's how I look after you." |
+| Right now line in each topic | off | States of labelled devices, next check, last diary line |
 
 The diary is stored in Home Assistant's own storage and survives restarts.
 
@@ -217,6 +229,7 @@ Deleting the integration also deletes the diary's saved days.
 | v0.6 | Scripts (routines) in the manual with an optional Start button; waiting times from settings ("now 10 minutes"); attribute and multi-entity numeric triggers; event triggers by their own name; checker for scripts, names a description no longer uses, and dashboards; checks card for admins |
 | v0.7 | Topic tiles layout for the manual; checker compares dashboard text with the setup |
 | v0.8 | Diary lines today sensor; diary card shows only the newest lines if you like |
+| v0.9 | The house speaks (`tone: house`), intro, Right now line, friendlier empty states |
 | later | See [ROADMAP.md](ROADMAP.md) |
 
 ## Languages

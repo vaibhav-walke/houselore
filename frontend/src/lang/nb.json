@@ -50,5 +50,16 @@
   "back": "Tilbake",
   "earlier": "+ {n} tidligere · vis alle",
   "show_less": "Vis færre",
-  "latest": "Vis bare de nyeste linjene (tomt = alle)"
+  "latest": "Vis bare de nyeste linjene (tomt = alle)",
+  "intro_house": "Hei! Jeg er {home}. Slik passer jeg på dere.",
+  "intro_plain": "Hva automasjonene i {home} gjør, emne for emne.",
+  "right_now": "Akkurat nå",
+  "empty_manual_house": "Ingen har fortalt meg om noen emner ennå. Gi noen automasjoner en etikett, så forklarer jeg dem her.",
+  "empty_diary_house": "Rolig dag: jeg har ikke trengt å gjøre noe ennå.",
+  "tone": "Stemme",
+  "tone_plain": "Nøktern",
+  "tone_house": "Huset snakker (jeg, meg)",
+  "intro": "Intro øverst",
+  "right_now_opt": "Vis hvert emne akkurat nå",
+  "follow_settings": "Som i Houselore-innstillingene"
 }

@@ -50,5 +50,16 @@
   "back": "Zurück",
   "earlier": "+ {n} frühere · alle zeigen",
   "show_less": "Weniger zeigen",
-  "latest": "Nur die neuesten Zeilen zeigen (leer = alle)"
+  "latest": "Nur die neuesten Zeilen zeigen (leer = alle)",
+  "intro_plain": "Was die Automatisierungen von {home} tun, Thema für Thema.",
+  "right_now": "Gerade jetzt",
+  "tone": "Stimme",
+  "tone_plain": "Sachlich",
+  "tone_house": "Das Haus spricht (ich, mich)",
+  "intro": "Einleitung oben",
+  "right_now_opt": "Jedes Thema gerade jetzt zeigen",
+  "intro_house": "Was die Automatisierungen von {home} tun, Thema für Thema.",
+  "empty_manual_house": "Noch keine Themen. Gib einigen Automationen ein Label (Einstellungen → Automationen → ⋮ → Labels); jedes Label wird ein Thema.",
+  "empty_diary_house": "An diesem Tag ist nichts passiert.",
+  "follow_settings": "Wie in den Houselore-Einstellungen"
 }

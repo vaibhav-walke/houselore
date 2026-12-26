@@ -10,7 +10,7 @@ interface Automation {
   last_run: string | null;
   next_run: string | null;
   last_line?: { ts: number; name: string; message: string } | null;
-  explained?: { when: string[]; only_if: string[]; then: string[] } | null;
+  explained?: { when: string[]; only_if: string[]; then: string[]; summary?: string | null } | null;
 }
 
 interface Topic {
@@ -20,6 +20,11 @@ interface Topic {
   color: string | null;
   description: string | null;
   automations: Automation[];
+  now?: {
+    states: { name: string; state: string }[];
+    next: string | null;
+    last: { ts: number; name: string; message: string } | null;
+  };
 }
 
 interface Config {
@@ -31,6 +36,12 @@ interface Config {
   run_buttons?: boolean;
   /** "list" (default): topics open in place. "grid": topic tiles; tap one to open it. */
   layout?: "list" | "grid";
+  /** "plain" (default) or "house": the house talks about itself (I, me). */
+  tone?: "plain" | "house" | "auto";
+  /** true / "on" for the default intro, false / "off" for none, or your own text. Unset or "auto": Houselore's setting. */
+  intro?: boolean | string;
+  /** A "Right now" line in each topic. Unset or "auto": Houselore's setting. */
+  right_now?: boolean | "on" | "off" | "auto";
 }
 
 export class HouseloreManualCard extends LitElement {
@@ -55,6 +66,7 @@ export class HouseloreManualCard extends LitElement {
   private _started?: string;
   private _armTimer?: number;
   private _selected?: string;
+  private _defaults: { tone?: string; intro?: boolean; right_now?: boolean } = {};
 
   static getStubConfig() {
     return {};
@@ -84,11 +96,13 @@ export class HouseloreManualCard extends LitElement {
     if (!this._hass) return;
     this._loadedAt = Date.now();
     try {
-      const res = await this._hass.callWS<{ topics: Topic[] }>({
+      const res = await this._hass.callWS<{ topics: Topic[]; defaults?: { tone?: string; intro?: boolean; right_now?: boolean } }>({
         type: "houselore/manual",
         ...(this._config.labels ? { labels: this._config.labels } : {}),
         ...(haLanguage(this._hass) ? { language: haLanguage(this._hass) } : {}),
+        ...(this._config.tone && this._config.tone !== "auto" ? { tone: this._config.tone } : {}),
       });
+      this._defaults = res.defaults ?? {};
       this._topics = res.topics;
       if (this._config.open && this._open.size === 0)
         this._open = new Set(res.topics.map((x) => x.id));
@@ -109,17 +123,59 @@ export class HouseloreManualCard extends LitElement {
     return html`<ha-card>
       ${this._config.title === "" ? nothing : html`<h2 class="hl-title">${this._config.title ?? t(hass, "manual")}</h2>`}
       <div class="body">
+        ${this._intro()}
         ${this._error
           ? html`<p class="muted">${this._error}</p>`
           : !this._topics
             ? nothing
             : this._topics.length === 0
-              ? html`<p class="muted">${t(hass, "empty_manual")}</p>`
+              ? html`<p class="muted">${t(hass, this._house ? "empty_manual_house" : "empty_manual")}</p>`
               : this._config.layout === "grid"
                 ? this._grid(this._topics)
                 : this._topics.map((topic) => this._topic(topic))}
       </div>
     </ha-card>`;
+  }
+
+  /** A card's own setting wins; otherwise the house-wide one from Houselore → Configure. */
+  private get _house() {
+    const own = this._config.tone && this._config.tone !== "auto" ? this._config.tone : undefined;
+    return (own ?? this._defaults.tone) === "house";
+  }
+
+  /** true / "on", false / "off", or undefined for "use Houselore's setting". */
+  private _flag(value: unknown): boolean | undefined {
+    if (value === true || value === "on") return true;
+    if (value === false || value === "off") return false;
+    return undefined;
+  }
+
+  private _intro() {
+    const raw = this._config.intro;
+    const custom = typeof raw === "string" && !["on", "off", "auto", ""].includes(raw) ? raw : undefined;
+    const intro = custom ?? this._flag(raw) ?? this._defaults.intro;
+    if (!intro) return nothing;
+    const home = this._hass?.config?.location_name || "Home";
+    const text =
+      typeof intro === "string" ? intro : t(this._hass, this._house ? "intro_house" : "intro_plain").replace("{home}", home);
+    return html`<p class="intro">${text}</p>`;
+  }
+
+  /** "Right now: Garage door closed · Next check 23:00 · Last did 20:00: …" from facts only. */
+  private _now(topic: Topic) {
+    const n = topic.now;
+    const hass = this._hass;
+    if (!(this._flag(this._config.right_now) ?? this._defaults.right_now) || !n || (!n.states.length && !n.next && !n.last)) return nothing;
+    const parts = [
+      ...n.states.map((s) => html`<span><b>${s.name}</b> ${s.state}</span>`),
+      ...(n.next ? [html`<span>${t(hass, "next")}: ${when(hass, n.next)}</span>`] : []),
+      ...(n.last
+        ? [html`<span>${t(hass, "last_did")} ${when(hass, new Date(n.last.ts * 1000).toISOString())}: ${n.last.name} ${n.last.message}</span>`]
+        : []),
+    ];
+    return html`<div class="now"><span class="now-h">${t(hass, "right_now")}</span>${parts.map(
+      (p, i) => html`${i ? html`<span class="dot">·</span>` : nothing}${p}`,
+    )}</div>`;
   }
 
   private _color(topic: Topic) {
@@ -141,6 +197,7 @@ export class HouseloreManualCard extends LitElement {
           <span class="name">${open.name}</span>
         </div>
         ${open.description ? html`<p class="muted">${open.description}</p>` : nothing}
+        ${this._now(open)}
         ${open.automations.map((a) => this._item(a))}
       </div>`;
     }
@@ -173,6 +230,7 @@ export class HouseloreManualCard extends LitElement {
       ${open
         ? html`<div class="items">
             ${topic.description ? html`<p class="muted">${topic.description}</p>` : nothing}
+            ${this._now(topic)}
             ${topic.automations.map((a) => this._item(a))}
           </div>`
         : nothing}
@@ -221,7 +279,7 @@ export class HouseloreManualCard extends LitElement {
             <ha-icon .icon=${open ? "mdi:chevron-up" : "mdi:cog-outline"}></ha-icon>${t(hass, "actual")}</button>`
         : html`<div class="ex-note"><ha-icon .icon=${"mdi:cog-outline"}></ha-icon>${t(hass, "from_setup")}</div>`}
       ${open
-        ? html`<div class="ex-body">${part("when_h", ex.when)}${part("only_if_h", ex.only_if)}${part("then_h", ex.then)}</div>`
+        ? html`<div class="ex-body">${ex.summary ? html`<p class="ex-summary">${ex.summary}</p>` : nothing}${part("when_h", ex.when)}${part("only_if_h", ex.only_if)}${part("then_h", ex.then)}</div>`
         : nothing}
     </div>`;
   }
@@ -299,6 +357,13 @@ export class HouseloreManualCard extends LitElement {
     .chip { font-size: 11px; padding: 1px 8px; border-radius: 10px; font-weight: 500; }
     .chip.on { background: color-mix(in srgb, var(--success-color, #4caf50) 20%, transparent); color: var(--success-color, #4caf50); }
     .chip.off { background: color-mix(in srgb, var(--secondary-text-color) 18%, transparent); color: var(--secondary-text-color); }
+    .intro { font-size: 15px; line-height: 1.5; color: var(--primary-text-color); margin: 0 0 10px; }
+    .now { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: baseline; font-size: 13px; line-height: 1.45;
+      color: var(--primary-text-color); margin: 4px 0 8px; padding: 8px 10px; border-radius: 12px;
+      background: color-mix(in srgb, var(--primary-color) 10%, transparent); }
+    .now-h { font-weight: 600; color: var(--primary-color); margin-right: 2px; }
+    .dot { color: var(--secondary-text-color); }
+    .ex-summary { margin: 0 0 8px; font-size: 14px; line-height: 1.5; color: var(--primary-text-color); }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; padding: 4px 0; }
     .tile { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px;
       padding: 12px; border-radius: 16px; border: 1px solid var(--divider-color); min-width: 0; }
@@ -321,8 +386,29 @@ export class HouseloreManualCard extends LitElement {
   `;
 }
 
+const onOff = (hass?: Hass) => [
+  { value: "auto", label: t(hass, "follow_settings") },
+  { value: "on", label: t(hass, "on") },
+  { value: "off", label: t(hass, "off") },
+];
+
 export const HouseloreManualCardEditor = makeEditor((hass) => [
   { name: "title", selector: { text: {} } },
+  {
+    name: "tone",
+    selector: {
+      select: {
+        mode: "dropdown",
+        options: [
+          { value: "auto", label: t(hass, "follow_settings") },
+          { value: "plain", label: t(hass, "tone_plain") },
+          { value: "house", label: t(hass, "tone_house") },
+        ],
+      },
+    },
+  },
+  { name: "intro", selector: { select: { mode: "dropdown", options: onOff(hass) } } },
+  { name: "right_now", label: t(hass, "right_now_opt"), selector: { select: { mode: "dropdown", options: onOff(hass) } } },
   {
     name: "layout",
     selector: {

@@ -50,5 +50,16 @@
   "back": "Tilbage",
   "earlier": "+ {n} tidligere · vis alle",
   "show_less": "Vis færre",
-  "latest": "Vis kun de nyeste linjer (tomt = alle)"
+  "latest": "Vis kun de nyeste linjer (tomt = alle)",
+  "intro_plain": "Hvad automatiseringerne i {home} gør, emne for emne.",
+  "right_now": "Lige nu",
+  "tone": "Stemme",
+  "tone_plain": "Saglig",
+  "tone_house": "Huset taler (jeg, mig)",
+  "intro": "Intro øverst",
+  "right_now_opt": "Vis hvert emne lige nu",
+  "intro_house": "Hvad automatiseringerne i {home} gør, emne for emne.",
+  "empty_manual_house": "Ingen emner endnu. Giv nogle automatiseringer en etiket (Indstillinger → Automatiseringer → ⋮ → Etiketter); hver etiket bliver et emne.",
+  "empty_diary_house": "Der skete ikke noget denne dag.",
+  "follow_settings": "Som i Houselore-indstillingerne"
 }

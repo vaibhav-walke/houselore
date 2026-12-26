@@ -50,5 +50,16 @@
   "back": "Atrás",
   "earlier": "+ {n} anteriores · ver todo",
   "show_less": "Ver menos",
-  "latest": "Mostrar solo las líneas más recientes (vacío = todas)"
+  "latest": "Mostrar solo las líneas más recientes (vacío = todas)",
+  "intro_plain": "Lo que hacen las automatizaciones de {home}, tema por tema.",
+  "right_now": "Ahora mismo",
+  "tone": "Voz",
+  "tone_plain": "Neutra",
+  "tone_house": "La casa habla (yo, me)",
+  "intro": "Introducción arriba",
+  "right_now_opt": "Mostrar cada tema ahora mismo",
+  "intro_house": "Lo que hacen las automatizaciones de {home}, tema por tema.",
+  "empty_manual_house": "Todavía no hay temas. Pon una etiqueta a algunas automatizaciones (Ajustes → Automatizaciones → ⋮ → Etiquetas); cada etiqueta se convierte en un tema.",
+  "empty_diary_house": "Este día no pasó nada.",
+  "follow_settings": "Como en los ajustes de Houselore"
 }

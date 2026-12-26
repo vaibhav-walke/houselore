@@ -50,5 +50,16 @@
   "back": "Terug",
   "earlier": "+ {n} eerder · alles tonen",
   "show_less": "Minder tonen",
-  "latest": "Alleen de nieuwste regels tonen (leeg = alle)"
+  "latest": "Alleen de nieuwste regels tonen (leeg = alle)",
+  "intro_plain": "Wat de automatiseringen van {home} doen, per onderwerp.",
+  "right_now": "Op dit moment",
+  "tone": "Stem",
+  "tone_plain": "Zakelijk",
+  "tone_house": "Het huis spreekt (ik, mij)",
+  "intro": "Intro bovenaan",
+  "right_now_opt": "Elk onderwerp nu tonen",
+  "intro_house": "Wat de automatiseringen van {home} doen, per onderwerp.",
+  "empty_manual_house": "Nog geen onderwerpen. Geef een paar automatiseringen een label (Instellingen → Automatiseringen → ⋮ → Labels); elk label wordt een onderwerp.",
+  "empty_diary_house": "Er is op deze dag niets gebeurd.",
+  "follow_settings": "Zoals in de Houselore-instellingen"
 }

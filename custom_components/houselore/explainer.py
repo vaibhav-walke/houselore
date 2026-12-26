@@ -14,7 +14,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
-from .phrases import T  # one file per language: phrases/<lang>.json
+from .phrases import phrases_for  # phrases/<lang>.json, and <lang>.<tone>.json for a tone
 
 MAX_DEPTH = 3
 
@@ -56,11 +56,12 @@ class Lookup:
     # Current state of an entity, used only to say what a setting is now set to.
     state: Callable[[str], str | None] = lambda entity_id: None
     lang: str = "en"
+    tone: str = "plain"
     trigger_ids: dict[str, str] = field(default_factory=dict)
     _t: dict[str, Any] = field(init=False, repr=False)
 
     def __post_init__(self) -> None:
-        self._t = T.get(self.lang, T["en"])
+        self._t = phrases_for(self.lang, self.tone)
 
     def t(self, key: str, **kw: Any) -> str:
         return self._t[key].format(**kw)
@@ -684,11 +685,46 @@ def explain(lk: Lookup, config: dict[str, Any]) -> dict[str, list[str]]:
         if isinstance(trig, dict) and isinstance(trig.get("id"), str):
             lk.trigger_ids[trig["id"]] = text
         when.append(text)
-    return {
+    out = {
         "when": list(dict.fromkeys(when)),
         "only_if": _safe(lambda: conditions_text(lk, conditions), [lk.raw("custom_cond")]),
         "then": _safe(lambda: actions_text(lk, actions), [lk.raw("do_other")]),
     }
+    if "summary" in lk._t:
+        kinds = {(t.get("trigger") or t.get("platform")) for t in _list(triggers) if isinstance(t, dict)}
+        timed = bool(kinds) and kinds <= {"time", "time_pattern", "sun"}
+        branches = any(isinstance(a, dict) and "choose" in a for a in _list(actions))
+        fallbacks = [lk.raw(k) for k in _FALLBACKS]
+        vague = any(f in line for f in fallbacks for lines in out.values() for line in lines)
+        # One sentence only when it reads well: no "depending on…" branches, nothing vague.
+        out["summary"] = None if branches or vague else _safe(lambda: summary(lk, out, timed), None)
+    return out
+
+
+SUMMARY_MAX_LINES = 3
+SUMMARY_MAX_CHARS = 240
+
+
+def summary(lk: Lookup, parts: dict[str, list[str]], timed: bool = False) -> str | None:
+    """One sentence in the house's own voice: "If X, I message Robin." (tones only).
+
+    Made only from the same When / Only if / Then lines, so it can never say
+    more than they do.
+    """
+    if not parts["then"] or len(parts["then"]) > SUMMARY_MAX_LINES or len(parts["when"]) > SUMMARY_MAX_LINES:
+        return None  # a long automation reads better as the step-by-step lists
+    then = lk.raw("then_join").join(parts["then"])
+    when = f" {lk.raw('or')} ".join(parts["when"])
+    cond = f" {lk.raw('and')} ".join(parts["only_if"])
+    if not when:
+        text = lk.t("summary_routine", then=then)
+    elif timed:  # "Every day at 20:00, I …" reads better than "If every day at 20:00, I …"
+        text = lk.t("summary_time_only" if cond else "summary_time", when=when, cond=cond, then=then)
+    elif cond:
+        text = lk.t("summary_only", when=when, cond=cond, then=then)
+    else:
+        text = lk.t("summary", when=when, then=then)
+    return _cap(text) if len(text) <= SUMMARY_MAX_CHARS else None
 
 
 def _safe(make: Callable[[], Any], fallback: Any) -> Any:

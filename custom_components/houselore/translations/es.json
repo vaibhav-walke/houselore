@@ -13,13 +13,16 @@
   "options": {
     "step": {
       "init": {
-        "title": "Ajustes del diario",
+        "title": "Ajustes",
         "data": {
           "days_kept": "Días que se guardan",
           "merge_window": "Juntar repeticiones de lo mismo dentro de",
           "duplicate_window": "Omitir líneas idénticas dentro de",
           "log_runs": "Escribir una línea cada vez que se ejecuta una automatización",
-          "checker": "Mostrar avisos en Ajustes → Reparaciones (comprobación)"
+          "checker": "Mostrar avisos en Ajustes → Reparaciones (comprobación)",
+          "tone": "Cómo hablan las tarjetas (una tarjeta puede elegir)",
+          "intro": "Introducción en la tarjeta del manual",
+          "right_now": "Línea «Ahora mismo» en cada tema"
         }
       }
     }
@@ -82,6 +85,14 @@
     "sensor": {
       "diary_today": {
         "name": "Líneas del diario hoy"
+      }
+    }
+  },
+  "selector": {
+    "tone": {
+      "options": {
+        "plain": "Neutra",
+        "house": "La casa habla (yo, me)"
       }
     }
   }

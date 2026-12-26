@@ -50,5 +50,16 @@
   "back": "Back",
   "earlier": "+ {n} earlier · show all",
   "show_less": "Show fewer",
-  "latest": "Show only the newest lines (empty = all)"
+  "latest": "Show only the newest lines (empty = all)",
+  "intro_house": "Hej! I'm {home}. Here's how I look after you.",
+  "intro_plain": "What {home}'s automations do, topic by topic.",
+  "right_now": "Right now",
+  "empty_manual_house": "Nobody has told me about any topics yet. Give some automations a label and I'll explain them here.",
+  "empty_diary_house": "Quiet day: I haven't needed to do anything yet.",
+  "tone": "Voice",
+  "tone_plain": "Plain",
+  "tone_house": "The house speaks (I, me)",
+  "intro": "Intro at the top",
+  "right_now_opt": "Show each topic right now",
+  "follow_settings": "Same as Houselore settings"
 }

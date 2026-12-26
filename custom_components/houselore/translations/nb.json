@@ -13,13 +13,16 @@
   "options": {
     "step": {
       "init": {
-        "title": "Innstillinger for dagboken",
+        "title": "Innstillinger",
         "data": {
           "days_kept": "Antall dager å ta vare på",
           "merge_window": "Slå sammen gjentakelser av samme ting innen",
           "duplicate_window": "Hopp over like linjer innen",
           "log_runs": "Skriv en linje hver gang en automasjon kjører",
-          "checker": "Vis varsler under Innstillinger → Reparasjoner (sjekk)"
+          "checker": "Vis varsler under Innstillinger → Reparasjoner (sjekk)",
+          "tone": "Hvordan kortene snakker (et kort kan velge selv)",
+          "intro": "Intro på håndbokkortet",
+          "right_now": "Akkurat nå-linje i hvert emne"
         }
       }
     }
@@ -82,6 +85,14 @@
     "sensor": {
       "diary_today": {
         "name": "Dagboklinjer i dag"
+      }
+    }
+  },
+  "selector": {
+    "tone": {
+      "options": {
+        "plain": "Nøktern",
+        "house": "Huset snakker (jeg, meg)"
       }
     }
   }

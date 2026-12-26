@@ -20,14 +20,21 @@ from .const import (
     CONF_DAYS_KEPT,
     CONF_DUPLICATE_WINDOW,
     CONF_LOG_RUNS,
+    CONF_INTRO,
     CONF_MERGE_WINDOW,
+    CONF_RIGHT_NOW,
+    CONF_TONE,
     DEFAULT_CHECKER,
     DEFAULT_DAYS_KEPT,
     DEFAULT_DUPLICATE_WINDOW,
     DEFAULT_LOG_RUNS,
+    DEFAULT_INTRO,
     DEFAULT_MERGE_WINDOW,
+    DEFAULT_RIGHT_NOW,
+    DEFAULT_TONE,
     DOMAIN,
 )
+from .phrases import TONE_NAMES
 
 
 class HouseloreConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -51,7 +58,7 @@ class HouseloreConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 class HouseloreOptionsFlow(OptionsFlow):
-    """Diary settings."""
+    """Diary, checker and how the cards talk."""
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
@@ -85,6 +92,19 @@ class HouseloreOptionsFlow(OptionsFlow):
                 ): selector.BooleanSelector(),
                 vol.Required(
                     CONF_CHECKER, default=opts.get(CONF_CHECKER, DEFAULT_CHECKER)
+                ): selector.BooleanSelector(),
+                # How the cards talk, for every card that doesn't choose for itself.
+                vol.Required(CONF_TONE, default=opts.get(CONF_TONE, DEFAULT_TONE)): selector.SelectSelector(
+                    selector.SelectSelectorConfig(
+                        options=list(TONE_NAMES), translation_key="tone",
+                        mode=selector.SelectSelectorMode.DROPDOWN,
+                    )
+                ),
+                vol.Required(
+                    CONF_INTRO, default=opts.get(CONF_INTRO, DEFAULT_INTRO)
+                ): selector.BooleanSelector(),
+                vol.Required(
+                    CONF_RIGHT_NOW, default=opts.get(CONF_RIGHT_NOW, DEFAULT_RIGHT_NOW)
                 ): selector.BooleanSelector(),
             }
         )

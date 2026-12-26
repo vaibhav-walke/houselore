@@ -4,6 +4,7 @@ export interface Hass {
   callWS<T>(msg: Record<string, unknown>): Promise<T>;
   callService(domain: string, service: string, data?: Record<string, unknown>): Promise<unknown>;
   user?: { is_admin?: boolean };
+  config?: { location_name?: string };
   connection: {
     subscribeMessage<T>(cb: (msg: T) => void, msg: Record<string, unknown>): Promise<() => void>;
   };
@@ -117,6 +118,6 @@ export const makeEditor = (schema: (hass?: Hass) => Record<string, unknown>[]) =
       this._form.hass = this._hass;
       this._form.data = this._config;
       this._form.schema = schema(this._hass);
-      this._form.computeLabel = (s: { name: TextKey }) => t(this._hass, s.name);
+      this._form.computeLabel = (s: { name: TextKey; label?: string }) => s.label ?? t(this._hass, s.name);
     }
   };

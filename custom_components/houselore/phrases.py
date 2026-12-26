@@ -22,13 +22,34 @@ def _read(path: Path) -> dict[str, Any]:
 
 def load_all(directory: Path = PHRASE_DIR) -> dict[str, dict[str, Any]]:
     """Every language in the folder, each filled up with English."""
-    raw = {path.stem: _read(path) for path in sorted(directory.glob("*.json"))}
+    raw = {path.stem: _read(path) for path in sorted(directory.glob("*.json")) if "." not in path.stem}
     base = raw[FALLBACK]
     return {lang: {**base, **texts} for lang, texts in raw.items()}
 
 
+def load_tones(plain: dict[str, dict[str, Any]], directory: Path = PHRASE_DIR) -> dict[tuple[str, str], dict[str, Any]]:
+    """Tones ("house": the house speaks for itself) as <lang>.<tone>.json over that language.
+
+    A sentence a tone file lacks stays in the language's plain wording, never
+    in another language. A language without the tone file simply stays plain.
+    """
+    out: dict[tuple[str, str], dict[str, Any]] = {}
+    for path in sorted(directory.glob("*.*.json")):
+        lang, tone = path.stem.split(".", 1)
+        if lang in plain:
+            out[(lang, tone)] = {**plain[lang], **_read(path)}
+    return out
+
+
 T: dict[str, dict[str, Any]] = load_all()
+TONES: dict[tuple[str, str], dict[str, Any]] = load_tones(T)
 LANGUAGES: tuple[str, ...] = tuple(sorted(T))
+TONE_NAMES: tuple[str, ...] = ("plain", *sorted({tone for _, tone in TONES}))
+
+
+def phrases_for(lang: str, tone: str = "plain") -> dict[str, Any]:
+    """The sentences for a language and tone (plain when the tone isn't there)."""
+    return TONES.get((lang, tone)) or T.get(lang, T[FALLBACK])
 
 
 def icon_keywords() -> list[tuple[str, str]]:

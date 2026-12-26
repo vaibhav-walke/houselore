@@ -69,7 +69,7 @@ async def async_prepare(hass: HomeAssistant, language: str | None) -> str:
     return lang
 
 
-def make_lookup(hass: HomeAssistant, language: str) -> Lookup:
+def make_lookup(hass: HomeAssistant, language: str, tone: str = "plain") -> Lookup:
     """Names and words from this house, in the user's language."""
     area_reg = ar.async_get(hass)
     label_reg = lr.async_get(hass)
@@ -111,7 +111,7 @@ def make_lookup(hass: HomeAssistant, language: str) -> Lookup:
 
     return Lookup(
         name=name, state_word=state_word, unit=unit, area=area, label=label,
-        state=current, lang=phrase_language(language),
+        state=current, lang=phrase_language(language), tone=tone,
     )
 
 
@@ -120,7 +120,9 @@ def script_as_automation(config: dict[str, Any]) -> dict[str, Any]:
     return {"actions": config.get("sequence") or []}
 
 
-def describe(hass: HomeAssistant, entity_id: str, language: str | None = None) -> dict[str, Any] | None:
+def describe(
+    hass: HomeAssistant, entity_id: str, language: str | None = None, tone: str = "plain"
+) -> dict[str, Any] | None:
     """One automation or script as the family sees it."""
     state = hass.states.get(entity_id)
     if state is None:
@@ -130,7 +132,8 @@ def describe(hass: HomeAssistant, entity_id: str, language: str | None = None) -
     is_script = entity_id.startswith("script.")
     explained = None
     if config:
-        explained = explain(make_lookup(hass, lang), script_as_automation(config) if is_script else config)
+        lookup = make_lookup(hass, lang, tone)
+        explained = explain(lookup, script_as_automation(config) if is_script else config)
     return {
         "explained": explained,
         "entity_id": entity_id,
@@ -146,9 +149,9 @@ def describe(hass: HomeAssistant, entity_id: str, language: str | None = None) -
 
 
 def build_manual(
-    hass: HomeAssistant, labels: list[str] | None = None, language: str | None = None
+    hass: HomeAssistant, labels: list[str] | None = None, language: str | None = None, tone: str = "plain"
 ) -> list[dict[str, Any]]:
-    """Topics, one per label, each with its described automations."""
+    """Topics, one per label, each with its described automations and a "right now" summary."""
     ent_reg = er.async_get(hass)
     label_reg = lr.async_get(hass)
     topics: dict[str, dict[str, Any]] = {}
@@ -156,7 +159,7 @@ def build_manual(
     for entry in ent_reg.entities.values():
         if entry.domain not in MANUAL_DOMAINS or entry.disabled_by or not entry.labels:
             continue
-        item = describe(hass, entry.entity_id, language)
+        item = describe(hass, entry.entity_id, language, tone)
         if item is None:
             continue
         for label_id in entry.labels:
@@ -182,10 +185,42 @@ def build_manual(
         topics.values(),
         key=lambda t: labels.index(t["id"]) if labels else t["name"].lower(),
     )
+    lookup = make_lookup(hass, language or hass.config.language or "en", tone)
     for topic in ordered:
         # Routines (scripts) first: they are what the family can start themselves.
         topic["automations"].sort(key=lambda a: (a["kind"] != "script", a["name"].lower()))
+        topic["now"] = _right_now(hass, ent_reg, lookup, topic)
     return ordered
+
+
+RIGHT_NOW_MAX = 3
+
+
+def _right_now(hass: HomeAssistant, ent_reg: er.EntityRegistry, lookup: Lookup, topic: dict[str, Any]) -> dict[str, Any]:
+    """What the topic looks like right now, from facts only.
+
+    States come only from devices the admin gave the same label (nothing is
+    picked by guessing), plus the soonest next check and the newest diary line
+    among the topic's automations.
+    """
+    states = []
+    for entry in ent_reg.entities.values():
+        if topic["id"] not in entry.labels or entry.domain in MANUAL_DOMAINS or entry.disabled_by:
+            continue
+        state = hass.states.get(entry.entity_id)
+        if state is None or state.state in ("unknown", "unavailable"):
+            continue
+        unit = state.attributes.get("unit_of_measurement")
+        value = f"{state.state} {unit}" if unit else lookup.state_word(entry.entity_id, state.state)
+        states.append({"name": lookup.name(entry.entity_id), "state": value})
+    states.sort(key=lambda x: x["name"].lower())
+    nexts = [a["next_run"] for a in topic["automations"] if a.get("next_run")]
+    lasts = [a["last_line"] for a in topic["automations"] if a.get("last_line")]
+    return {
+        "states": states[:RIGHT_NOW_MAX],
+        "next": min(nexts) if nexts else None,
+        "last": max(lasts, key=lambda line: line.get("ts", 0)) if lasts else None,
+    }
 
 
 def _last_lines(hass: HomeAssistant) -> dict[str, dict[str, Any]]:
