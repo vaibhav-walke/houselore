@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0 — Chapter Five
+
+**Diary lines today.** A new sensor, `sensor.houselore_diary_lines_today`, counts today's diary lines, for a dashboard line such as "Things I did for you today: 12". It starts again at 0 at midnight. Only the number: the lines themselves stay in the cards.
+
+**Show only the newest lines.** The diary card has a new option, `latest: 5`: it shows the 5 newest lines and a "+ 7 earlier · show all" button for the rest, so the diary fits a wall tablet without scrolling. Picking another day folds it again.
+
+All new texts are in all 8 languages.
+
 ## 0.7.0 — Chapter Four
 
 **Topic tiles.** The manual card has a new layout, `layout: grid`: one tile per topic with its icon, colour and the label's description as a subtitle. Tap a tile to open that topic (routines first), and *Back* to return. Nothing extra to write: the tiles use what your labels already have. The old layout stays the default.

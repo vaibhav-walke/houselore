@@ -47,5 +47,8 @@
   "layout": "Layout",
   "layout_list": "List",
   "layout_grid": "Topic tiles",
-  "back": "Back"
+  "back": "Back",
+  "earlier": "+ {n} earlier · show all",
+  "show_less": "Show fewer",
+  "latest": "Show only the newest lines (empty = all)"
 }

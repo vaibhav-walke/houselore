@@ -47,5 +47,8 @@
   "layout": "Layout",
   "layout_list": "Liste",
   "layout_grid": "Themenkacheln",
-  "back": "Zurück"
+  "back": "Zurück",
+  "earlier": "+ {n} frühere · alle zeigen",
+  "show_less": "Weniger zeigen",
+  "latest": "Nur die neuesten Zeilen zeigen (leer = alle)"
 }

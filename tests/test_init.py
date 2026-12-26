@@ -291,3 +291,14 @@ async def test_checker_covers_scripts_and_dashboards(hass: HomeAssistant) -> Non
     text_issue = issues.async_get_issue(DOMAIN, "dashboard_text_numbers.phones")
     assert text_issue is not None
     assert text_issue.translation_placeholders["values"] == "Office: 45"
+
+
+async def test_diary_today_sensor_counts_lines(hass: HomeAssistant) -> None:
+    """sensor.houselore_diary_lines_today counts today's lines and updates with the diary."""
+    await _setup(hass)
+    state = hass.states.get("sensor.houselore_diary_lines_today")
+    assert state is not None and state.state == "0"
+    await hass.services.async_call(DOMAIN, "add_entry", {"name": "Garage", "message": "closed"}, blocking=True)
+    await hass.services.async_call(DOMAIN, "add_entry", {"name": "Porch light", "message": "on"}, blocking=True)
+    await hass.async_block_till_done()
+    assert hass.states.get("sensor.houselore_diary_lines_today").state == "2"

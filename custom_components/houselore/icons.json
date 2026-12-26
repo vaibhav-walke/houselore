@@ -1,0 +1,14 @@
+{
+  "entity": {
+    "sensor": {
+      "diary_today": {
+        "default": "mdi:notebook-outline"
+      }
+    }
+  },
+  "services": {
+    "add_entry": {
+      "service": "mdi:notebook-plus-outline"
+    }
+  }
+}

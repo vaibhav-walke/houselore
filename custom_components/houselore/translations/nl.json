@@ -77,5 +77,12 @@
       "title": "Dashboard “{name}”: tekst is misschien verouderd",
       "description": "De tekst op het dashboard **{name}** noemt **{values}**, maar geen automatisering, script of instelling in huis heeft dat. Is er iets veranderd, werk dan de tekst bij zodat het gezin leest wat klopt (open met *Meer informatie*).\n\nWas het alleen een voorbeeld? Negeer de waarschuwing. Ze verdwijnt vanzelf zodra ze overeenkomen."
     }
+  },
+  "entity": {
+    "sensor": {
+      "diary_today": {
+        "name": "Dagboekregels vandaag"
+      }
+    }
   }
 }

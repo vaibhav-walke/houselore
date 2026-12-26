@@ -10,6 +10,10 @@ Scripts in the manual, waiting times from settings, attribute and multi-entity n
 
 Topic tiles for the manual (`layout: grid`) and a checker rule for dashboard text that no longer matches the setup. See [CHANGELOG.md](CHANGELOG.md).
 
+## 0.8 — done (Chapter Five)
+
+A sensor that counts today's diary lines, and a diary card option to show only the newest lines. See [CHANGELOG.md](CHANGELOG.md).
+
 ## Later
 
 - Checker: **dashboard style rules**, set per house (for example "every on/off setting uses the same card"). Style differs from house to house, so this needs a way to write the rules down first; 0.6 only checks dashboards for missing entities.

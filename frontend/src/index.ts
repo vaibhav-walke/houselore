@@ -29,4 +29,4 @@ for (const [tag, cls, name, description] of cards) {
     window.customCards.push({ type: tag, name, description, preview: true });
 }
 
-console.info("%c HOUSELORE %c v0.7.0 ", "background:#378ADD;color:#fff", "");
+console.info("%c HOUSELORE %c v0.8.0 ", "background:#378ADD;color:#fff", "");

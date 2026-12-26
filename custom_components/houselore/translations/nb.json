@@ -77,5 +77,12 @@
       "title": "Dashbordet «{name}»: teksten kan være utdatert",
       "description": "Teksten på dashbordet **{name}** nevner **{values}**, men ingen automasjon, skript eller innstilling i huset har det. Har noe endret seg, oppdater teksten så familien leser det som stemmer (åpne med *Les mer*).\n\nVar det bare et eksempel? Ignorer varselet. Det forsvinner av seg selv når de stemmer overens."
     }
+  },
+  "entity": {
+    "sensor": {
+      "diary_today": {
+        "name": "Dagboklinjer i dag"
+      }
+    }
   }
 }

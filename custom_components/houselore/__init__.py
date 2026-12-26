@@ -24,6 +24,7 @@ from .const import CARD_URL, CONF_CHECKER, DEFAULT_CHECKER, DOMAIN, SERVICE_ADD_
 from .diary import STORAGE_KEY, STORAGE_VERSION, Diary, person_name
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+PLATFORMS = ["sensor"]
 
 ADD_ENTRY_SCHEMA = vol.Schema(
     {
@@ -66,12 +67,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         diary.async_add(call.data["name"], call.data["message"], cause, icon=call.data.get("icon"))
 
     hass.services.async_register(DOMAIN, SERVICE_ADD_ENTRY, handle_add_entry, ADD_ENTRY_SCHEMA)
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_reload))
     return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a config entry."""
+    if not await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
+        return False
     data = hass.data.get(DOMAIN, {})
     diary: Diary | None = data.pop("diary", None)
     if diary is not None:

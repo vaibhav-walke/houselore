@@ -47,5 +47,8 @@
   "layout": "Layout",
   "layout_list": "Lista",
   "layout_grid": "Ämnesrutor",
-  "back": "Tillbaka"
+  "back": "Tillbaka",
+  "earlier": "+ {n} tidigare · visa alla",
+  "show_less": "Visa färre",
+  "latest": "Visa bara de senaste raderna (tomt = alla)"
 }

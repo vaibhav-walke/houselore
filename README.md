@@ -104,6 +104,14 @@ Both cards have a visual editor (title, labels, height), so no YAML is needed.
 type: custom:houselore-diary-card
 title: What the house did        # optional; "" hides the title
 max_height: 320px                # optional: scrolls inside this height
+latest: 5                        # optional: only the 5 newest lines, "+ N earlier" for the rest
+```
+
+**How busy was the house?** `sensor.houselore_diary_lines_today` counts today's diary lines (0 again at midnight), for a line on your own dashboard:
+
+```yaml
+type: markdown
+content: "📋 Things I did for you today: {{ states('sensor.houselore_diary_lines_today') }}"
 ```
 
 The diary collects:
@@ -208,6 +216,7 @@ Deleting the integration also deletes the diary's saved days.
 | v0.5 | 8 languages, own icon, diagnostics |
 | v0.6 | Scripts (routines) in the manual with an optional Start button; waiting times from settings ("now 10 minutes"); attribute and multi-entity numeric triggers; event triggers by their own name; checker for scripts, names a description no longer uses, and dashboards; checks card for admins |
 | v0.7 | Topic tiles layout for the manual; checker compares dashboard text with the setup |
+| v0.8 | Diary lines today sensor; diary card shows only the newest lines if you like |
 | later | See [ROADMAP.md](ROADMAP.md) |
 
 ## Languages

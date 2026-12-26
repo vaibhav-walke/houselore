@@ -77,5 +77,12 @@
       "title": "Panel «{name}»: el texto puede estar desactualizado",
       "description": "El texto del panel **{name}** menciona **{values}**, pero ninguna automatización, script ni ajuste de la casa lo tiene. Si algo cambió, actualiza el texto para que la familia lea lo correcto (ábrelo con *Más información*).\n\n¿Era solo un ejemplo? Ignora este aviso. Desaparece solo cuando coincidan."
     }
+  },
+  "entity": {
+    "sensor": {
+      "diary_today": {
+        "name": "Líneas del diario hoy"
+      }
+    }
   }
 }

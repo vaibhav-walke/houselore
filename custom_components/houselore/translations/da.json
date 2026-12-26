@@ -77,5 +77,12 @@
       "title": "Dashboardet “{name}”: teksten kan være forældet",
       "description": "Teksten på dashboardet **{name}** nævner **{values}**, men ingen automatisering, script eller indstilling i huset har det. Hvis noget er ændret, så opdater teksten, så familien læser det rigtige (åbn med *Læs mere*).\n\nVar det kun et eksempel? Ignorer advarslen. Den forsvinder af sig selv, når de passer sammen."
     }
+  },
+  "entity": {
+    "sensor": {
+      "diary_today": {
+        "name": "Dagbogslinjer i dag"
+      }
+    }
   }
 }

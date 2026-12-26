@@ -47,5 +47,8 @@
   "layout": "Indeling",
   "layout_list": "Lijst",
   "layout_grid": "Onderwerptegels",
-  "back": "Terug"
+  "back": "Terug",
+  "earlier": "+ {n} eerder · alles tonen",
+  "show_less": "Minder tonen",
+  "latest": "Alleen de nieuwste regels tonen (leeg = alle)"
 }

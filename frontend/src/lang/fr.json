@@ -47,5 +47,8 @@
   "layout": "Disposition",
   "layout_list": "Liste",
   "layout_grid": "Tuiles par sujet",
-  "back": "Retour"
+  "back": "Retour",
+  "earlier": "+ {n} plus tôt · tout afficher",
+  "show_less": "Afficher moins",
+  "latest": "Afficher seulement les lignes les plus récentes (vide = toutes)"
 }

@@ -15,6 +15,8 @@ interface Config {
   type: string;
   title?: string;
   max_height?: string;
+  /** Show only the newest N lines, with a "+N earlier" button for the rest. */
+  latest?: number;
 }
 
 export class HouseloreDiaryCard extends LitElement {
@@ -25,6 +27,7 @@ export class HouseloreDiaryCard extends LitElement {
     _error: { state: true },
     _openTs: { state: true },
     _why: { state: true },
+    _showAll: { state: true },
   };
 
   private _hass?: Hass;
@@ -36,6 +39,7 @@ export class HouseloreDiaryCard extends LitElement {
   private _unsub?: Promise<() => void>;
   private _openTs?: number;
   private _why: Record<string, string> = {};
+  private _showAll = false;
 
   static getStubConfig() {
     return {};
@@ -104,6 +108,7 @@ export class HouseloreDiaryCard extends LitElement {
 
   private _pick(day: string) {
     this._day = day;
+    this._showAll = false;
     this._entries = undefined;
     this._load();
   }
@@ -133,9 +138,23 @@ export class HouseloreDiaryCard extends LitElement {
                 ? nothing
                 : this._entries.length === 0
                   ? html`<p class="muted">${t(hass, "empty_diary")}</p>`
-                  : this._entries.map((e) => this._line(e))}
+                  : this._lines(this._entries)}
             </div>`}
     </ha-card>`;
+  }
+
+  /** All lines, or the newest `latest` lines plus a button for the rest. */
+  private _lines(entries: Entry[]) {
+    const limit = Number(this._config.latest) || 0;
+    if (!limit || this._showAll || entries.length <= limit) {
+      return html`${entries.map((e) => this._line(e))}${this._showAll && limit && entries.length > limit
+        ? html`<button class="more" @click=${() => (this._showAll = false)}>${t(this._hass, "show_less")}</button>`
+        : nothing}`;
+    }
+    const more = entries.length - limit;
+    return html`${entries.slice(0, limit).map((e) => this._line(e))}
+      <button class="more" @click=${() => (this._showAll = true)}>
+        ${t(this._hass, "earlier").replace("{n}", String(more))}</button>`;
   }
 
   private async _toggle(e: Entry) {
@@ -215,6 +234,10 @@ export class HouseloreDiaryCard extends LitElement {
     .why { margin: 0 0 10px 48px; padding: 10px 12px; border-radius: 12px;
       background: color-mix(in srgb, var(--primary-color) 12%, transparent); }
     .why-title { display: flex; gap: 6px; align-items: center; font-weight: 500; font-size: 13px; margin-bottom: 4px; --mdc-icon-size: 16px; }
+    .more { all: unset; box-sizing: border-box; cursor: pointer; display: block; width: 100%; margin-top: 8px; padding: 8px;
+      border-radius: 12px; text-align: center; font-size: 13px; font-weight: 500; color: var(--primary-color);
+      background: color-mix(in srgb, var(--primary-text-color) 6%, transparent); }
+    .more:focus-visible { outline: 2px solid var(--primary-color); }
     .why-text { white-space: pre-wrap; font-size: 13px; line-height: 1.45; color: var(--primary-text-color); }
   `;
 }
@@ -222,4 +245,5 @@ export class HouseloreDiaryCard extends LitElement {
 export const HouseloreDiaryCardEditor = makeEditor(() => [
   { name: "title", selector: { text: {} } },
   { name: "max_height", selector: { text: {} } },
+  { name: "latest", selector: { number: { min: 1, max: 50, mode: "box" } } },
 ]);

@@ -47,5 +47,8 @@
   "layout": "Oppsett",
   "layout_list": "Liste",
   "layout_grid": "Emnefliser",
-  "back": "Tilbake"
+  "back": "Tilbake",
+  "earlier": "+ {n} tidligere · vis alle",
+  "show_less": "Vis færre",
+  "latest": "Vis bare de nyeste linjene (tomt = alle)"
 }

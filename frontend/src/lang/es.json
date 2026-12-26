@@ -47,5 +47,8 @@
   "layout": "Diseño",
   "layout_list": "Lista",
   "layout_grid": "Mosaicos por tema",
-  "back": "Atrás"
+  "back": "Atrás",
+  "earlier": "+ {n} anteriores · ver todo",
+  "show_less": "Ver menos",
+  "latest": "Mostrar solo las líneas más recientes (vacío = todas)"
 }
